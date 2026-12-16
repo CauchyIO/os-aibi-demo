@@ -1,0 +1,6 @@
+command: ["uv", "run", "--no-project", "--active", "-m", "bookdesk"]
+env:
+  - name: BANK_PROFILE
+    value: "cauchy"
+  - name: AGENT_SCHEDULER
+    value: "off"

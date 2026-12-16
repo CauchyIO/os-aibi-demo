@@ -1,0 +1,23 @@
+{
+  "key": "cauchy",
+  "bankName": "Cauchy Bank",
+  "shortName": "Cauchy",
+  "country": "NL",
+  "currency": "EUR",
+  "locale": "nl-NL",
+  "headline": "Are savers staying, and who is making Cauchy Bank their main bank?",
+  "window": {
+    "from": "2024-10",
+    "to": "2026-09"
+  },
+  "searchExample": "Schipper or C-000740",
+  "devPort": 5176,
+  "brand": {
+    "appName": "Book Desk",
+    "tagline": "Cauchy Bank's book, read every month by agents that say what changed and what to do about it.",
+    "display": "Nunito",
+    "text": "Nunito",
+    "primary": "#F24B37",
+    "secondary": "#1A1A1A"
+  }
+}

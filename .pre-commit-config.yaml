@@ -1,0 +1,111 @@
+# Cauchy pre-commit baseline. Copied into a repo by /cauchy:git-setup-repo; append the
+# python.yaml and terraform.yaml blocks from the same directory as the project needs.
+# Install: `uvx pre-commit install --install-hooks` (or `uv run pre-commit install` in a Python repo).
+# Check a repo against it: /cauchy:git-validate-repo
+# commit-msg is needed for the Conventional Commits hook; `pre-commit install` reads this list.
+default_install_hook_types: [pre-commit, commit-msg]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch          # DEVOPS.md: never commit to main
+        args: [--branch, main]
+      - id: check-merge-conflict
+      - id: check-added-large-files      # 1 MB ceiling; allowlist real assets with `exclude:` and a comment
+        args: [--maxkb=1000]
+      - id: forbid-new-submodules
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: detect-private-key
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+        exclude: ^src/apps/[^/]+/ui/public/brand/[^/]+-logo\.svg$   # the banks' official files, byte for byte (CAU-2216)
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # Hygiene baseline (CAU-1537): what must never enter a repo, blocked when staged. A .gitignore
+  # rule is documentation; only a hook that inspects the index is enforcement.
+  - repo: local
+    hooks:
+      - id: forbid-vendored-dirs
+        name: forbid vendored and cache directories
+        entry: vendored or cache directory staged; unstage it and make sure .gitignore covers it
+        language: fail
+        files: (^|/)(\.terraform|node_modules|\.venv|venv|__pycache__)/
+      - id: forbid-state-and-credential-files
+        name: forbid state and credential files
+        entry: state or credential file staged (tfstate, tfvars, pem, key, p12, pfx, .env); these never enter a repo
+        language: fail
+        files: (\.tfstate(\.backup|\.\d+)?|\.tfvars|\.pem|\.key|\.p12|\.pfx|(^|/)\.env(\.[^/]+)?)$
+        exclude: (^|/)\.env\.(example|template|sample)$
+      - id: forbid-service-account-json
+        name: forbid service-account key files
+        entry: '"type":\s*"service_account"'
+        language: pygrep
+        types: [json]
+      - id: forbid-binaries
+        name: forbid compiled binaries
+        entry: a binary is staged; if it is a legitimate asset, add its type to this hook's exclude with a comment
+        language: fail
+        types: [binary]
+        exclude: \.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf)$   # media and fonts; size-capped above
+
+  # Conventional Commits with the types NAMING.md § 2 allows.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.4.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [feat, fix, docs, refactor, test, chore, perf, style, ci, sec]
+  # TypeScript (FRONTEND.md § 10): the compiler on the whole client when a source or the config
+  # changes, Biome on the staged client files and scripts, and the vitest tests related to the staged
+  # files (MODEL_PROVIDER=none: tests never call a model). The client tooling lives in src/ (package.json,
+  # node_modules); each hook runs there, `npm ci` in src/ first on a fresh clone.
+  - repo: local
+    hooks:
+      - id: tsc
+        name: tsc --noEmit (the whole client)
+        entry: bash -c 'cd src && npx tsc -p tsconfig.json --noEmit'
+        language: system
+        pass_filenames: false
+        files: ^src/(ui|apps/[^/]+/ui)/.*\.(ts|tsx)$|^src/apps/[^/]+/profile\.json$|^src/[^/]+\.(ts|json)$
+      - id: biome
+        name: biome check (lint and format, check only)
+        entry: bash -c 'cd src && files=(); for f in "$@"; do case "$f" in src/*) files+=("${f#src/}");; *) files+=("../$f");; esac; done; npx biome check "${files[@]}"' --
+        language: system
+        files: ^src/(ui|apps/[^/]+/ui)/.*\.(ts|tsx|json|css)$|^src/[^/]+\.(ts|json)$|^scripts/[^/]+\.mjs$
+        exclude: ^src/apps/[^/]+/ui/public/
+      - id: vitest-related
+        name: vitest related (the staged scope)
+        entry: bash -c 'cd src && files=(); for f in "$@"; do files+=("${f#src/}"); done; MODEL_PROVIDER=none npx vitest related --run --passWithNoTests "${files[@]}"' --
+        language: system
+        files: ^src/(ui|apps/[^/]+/ui)/.*\.(ts|tsx)$
+  # Python (PYTHON.md): ruff lints and formats, mypy type-checks. Append under `repos:`.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      - id: ruff
+        args: [--fix, --show-fixes]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.3.1
+    hooks:
+      - id: mypy
+        args: [--config-file=src/bankgen/pyproject.toml, --ignore-missing-imports, --strict]
+        files: ^(src/bankgen|src/bookdesk|src/apps|src/jobs|tests/bookdesk|tests/apps|tests/jobs)/.*\.py$|^scripts/[^/]+\.py$
+        additional_dependencies:
+          - numpy==2.5.4
+          - pyarrow-stubs>=20
+          - duckdb==1.5.6
+          # the bookdesk package's typed dependencies, so --strict sees their classes rather than Any;
+          # the SDK is checked at the scripts' pin (0.154.0), above the package's runtime pin (0.122.0)
+          - pydantic==2.13.3
+          - fastapi==0.136.3
+          - anthropic==1.15.0
+          - mlflow-skinny==3.17.1
+          - databricks-sdk==0.154.0
+          - azure-identity==1.26.0
+          - mcp==1.30.0  # the Genie One client (CAU-2218)
+          - pytest>=9.1,<10

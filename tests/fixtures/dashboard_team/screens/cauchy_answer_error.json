@@ -1,0 +1,68 @@
+{
+ "bank": "cauchy",
+ "question": "How many customers does each branch have?",
+ "answers": [],
+ "model": "claude-sonnet-5-5",
+ "recorded_at": "2026-10-20T18:39:36+00:00",
+ "outcome": "answer",
+ "derived_from": "routing/cauchy_fraud_cost_september.json",
+ "about": "Derived by hand for the screenshot of a chat answer whose query fails (CAU-2210): the recorded interpreter turns of the source (their reason and purpose reworded for this question), then Ask's SQL naming a column the book does not have, twice; in the replay mode the query runs on the real data and fails there. Not a routing recording.",
+ "turns": [
+  {
+   "agent": "interpreter",
+   "calls": [
+    {
+     "name": "write_brief",
+     "input": {
+      "purpose": "How many customers each branch has",
+      "audience": "Fraud and payments management",
+      "decision": "Whether the September 2026 fraud loss is in line with recent months and needs action.",
+      "reading": "I read \"cost\" as the loss after recovery for fraud cases in September 2026, the latest data month, across all fraud types. The data cannot show indirect costs such as handling effort or customer goodwill.",
+      "metrics": [
+       {
+        "key": "fraud_loss_sep",
+        "name": "Fraud loss after recovery, September 2026",
+        "definition": "Sum of fraud case losses minus amounts recovered, for cases in September 2026, all fraud types and accounts.",
+        "window": "September 2026",
+        "unit": "money",
+        "grain": "snapshot",
+        "saved_query": "fraud_cases_by_month"
+       }
+      ],
+      "form": "answer",
+      "form_reason": "One short list of customers per branch answers it, so it fits in the chat.",
+      "assumptions": [
+       "Cost means loss after recovery, not gross loss.",
+       "All fraud types are included."
+      ]
+     }
+    }
+   ],
+   "input_tokens": 8261,
+   "output_tokens": 486
+  },
+  {
+   "agent": "ask",
+   "kind": "complete_json",
+   "calls": [],
+   "value": {
+    "sql": "SELECT branch_id, COUNT(*) AS customers FROM customers GROUP BY 1 ORDER BY 2 DESC",
+    "note": "Read as the number of customers per branch, from the customers table."
+   },
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "agent": "ask",
+   "kind": "complete_json",
+   "calls": [],
+   "value": {
+    "sql": "SELECT branch_id, COUNT(*) AS customers FROM customers GROUP BY 1 ORDER BY 2 DESC",
+    "note": "Read as the number of customers per branch, from the customers table."
+   },
+   "input_tokens": 0,
+   "output_tokens": 0
+  }
+ ],
+ "statements": []
+}

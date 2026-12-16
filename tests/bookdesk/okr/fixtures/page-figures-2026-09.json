@@ -1,0 +1,2393 @@
+{
+ "meta": {
+  "source": "okr-2026-09.json",
+  "as_of": "2026-09",
+  "captured": "2026-10-20"
+ },
+ "banks": {
+  "cauchy": {
+   "deposits": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "€ -666.466",
+     "baseline": "€ -233.753",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "€ -300.000",
+     "breached_at": "€ -900.000",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "€ -300.000"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "€ 0"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Savings net flow, average of the last three months: € 366.466 below the € -300.000 on-track level at Sep 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "0,55%",
+     "baseline": "0,55%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "0,45%",
+     "breached_at": "0,60%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "0,45%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "0,35%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Savings rate gap to the competitor: 0,10 points above the 0,45% on-track level at Sep 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "1,42%",
+     "baseline": "1,43%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "1,50%",
+     "breached_at": "1,80%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "1,50%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "1,60%"
+      }
+     ],
+     "progress": null,
+     "status": "On track",
+     "headline": "Cost of deposits, annualised, investment balances excluded: 0,08 points below the 1,50% on-track level at Sep 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "14,0%",
+     "baseline": "13,8%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "14,9%",
+     "breached_at": "1,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "16,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "22,0%"
+      }
+     ],
+     "progress": "2%",
+     "status": "Behind",
+     "headline": "Share of savings held by payment-account holders: 0,9 points below the 14,9% line at Sep 2026; target 16,0% for Dec 2026"
+    },
+    {
+     "key": "kr5",
+     "as_of": "Sep 2026",
+     "value": "€ 17,6 mln.",
+     "baseline": "€ 18 mln.",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "€ 17,9 mln.",
+     "breached_at": "€ 17,3 mln.",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "€ 18,2 mln."
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "€ 32,1 mln."
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Balance kept by the accounts that moved money out in the rate-cut months: € 259.220 below the € 17,9 mln. on-track level at Sep 2026; target € 18,2 mln. for Dec 2026"
+    }
+   ],
+   "loans": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "0,28%",
+     "baseline": "0,29%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "0,30%",
+     "breached_at": "0,50%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "0,30%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "0,25%"
+      }
+     ],
+     "progress": "29%",
+     "status": "On track",
+     "headline": "Mortgage balance 30 or more days past due, trailing twelve months: 0,02 points below the 0,30% on-track level at Sep 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "13,6 bps",
+     "baseline": "19,3 bps",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "12 bps",
+     "breached_at": "20 bps",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "12 bps"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "5 bps"
+      }
+     ],
+     "progress": "40%",
+     "status": "Behind",
+     "headline": "Charge-offs in basis points of the average book, trailing twelve months: 1,6 bps above the 12 bps on-track level at Sep 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "€ 12,7 mln.",
+     "baseline": "€ 12,3 mln.",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "€ 11,9 mln.",
+     "breached_at": "€ 600.000",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "€ 11,5 mln."
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "€ 6,5 mln."
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Balance with interest-only borrowers who cannot carry a 30-year annuity at maturity: € 755.150 above the € 11,9 mln. line at Sep 2026; target € 11,5 mln. for Dec 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "2,07%",
+     "baseline": "2,03%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "2,00%",
+     "breached_at": "3,00%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "2,00%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "1,75%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Consumer loan balance 30 or more days past due, trailing twelve months: 0,07 points above the 2,00% on-track level at Sep 2026"
+    }
+   ],
+   "primary-bank": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "1.410",
+     "baseline": "1.291",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "1.471",
+     "breached_at": "50",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "1.650"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "2.450"
+      }
+     ],
+     "progress": "10%",
+     "status": "Breached",
+     "headline": "Customers who use Cauchy as their income account: 61 below the 1.471 line at Sep 2026; target 1.650 for Dec 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "35",
+     "baseline": "50",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "90",
+     "breached_at": "30",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "90"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "120"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Payment accounts opened in the month: 55 below the 90 on-track level at Sep 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "2.631",
+     "baseline": "2.468",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "2.500",
+     "breached_at": "50",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "2.531"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "2.105"
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Salary-switch candidates still without a payment account: 131 above the 2.500 line at Sep 2026; target 2.531 for Dec 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "19,7%",
+     "baseline": "19,7%",
+     "baseline_as_of": "Sep 2026",
+     "on_track_at": "19,7%",
+     "breached_at": "0,5%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "21,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "28,0%"
+      }
+     ],
+     "progress": "0%",
+     "status": "At baseline",
+     "headline": "Savings holders who also hold the payment account: 19,7% at Sep 2026, the baseline; target 21,0% for Dec 2026"
+    },
+    {
+     "key": "kr5",
+     "as_of": "Sep 2026",
+     "value": "2,17",
+     "baseline": "2,17",
+     "baseline_as_of": "Sep 2026",
+     "on_track_at": "2,17",
+     "breached_at": "0,05",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "2,21"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "2,26"
+      }
+     ],
+     "progress": "0%",
+     "status": "At baseline",
+     "headline": "Other products held by payment-account adopters: 2,17 at Sep 2026, the baseline; target 2,21 for Dec 2026"
+    }
+   ],
+   "mortgages": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "18",
+     "baseline": "17",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "17",
+     "breached_at": "2",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "16"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "6"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Interest-only borrowers past pension age who cannot carry the interest alone at maturity: 1 above the 17 line at Sep 2026; target 16 for Dec 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "50",
+     "baseline": "49",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "45",
+     "breached_at": "3",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "40"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "0"
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Failing borrowers above 50% payment-to-income: 5 above the 45 line at Sep 2026; target 40 for Dec 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "26,1%",
+     "baseline": "26,1%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "26,6%",
+     "breached_at": "0,5%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "27,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "28,5%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Share of mortgages with energy label A: 0,5 points below the 26,6% line at Sep 2026; target 27,0% for Dec 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "994",
+     "baseline": "973",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "967",
+     "breached_at": "20",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "960"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "900"
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Mortgages on energy label E, F or G: 27 above the 967 line at Sep 2026; target 960 for Dec 2026"
+    },
+    {
+     "key": "kr5",
+     "as_of": "Sep 2026",
+     "value": "4,8%",
+     "baseline": "5,4%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "5,0%",
+     "breached_at": "10,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "5,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "5,0%"
+      }
+     ],
+     "progress": "100%",
+     "status": "On track",
+     "headline": "Interest-only share of new mortgages, trailing twelve months (a guardrail): 0,2 points below the 5,0% on-track level at Sep 2026"
+    }
+   ],
+   "fraud": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "1,6 per 1.000",
+     "baseline": "10,78 per 1.000",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "2 per 1.000",
+     "breached_at": "4 per 1.000",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "2 per 1.000"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "1,5 per 1.000"
+      }
+     ],
+     "progress": "99%",
+     "status": "Behind",
+     "headline": "Scam cases per 1.000 open payment accounts, per month: behind in Aug 2026 at 3,25 per 1.000 against the 2 per 1.000 on-track level; 1,6 per 1.000 at Sep 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "€ 8.458",
+     "baseline": "€ 31.209",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "€ 10.000",
+     "breached_at": "€ 25.000",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "€ 10.000"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "€ 8.333"
+      }
+     ],
+     "progress": "99%",
+     "status": "On track",
+     "headline": "Loss after recovery per month, average of the last three months: € 1.542 below the € 10.000 on-track level at Sep 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "53,1%",
+     "baseline": "52,8%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "43,9%",
+     "breached_at": "5,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "35,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "25,0%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Share of cases reported by the customer, trailing twelve months: 9,2 points above the 43,9% line at Sep 2026; target 35,0% for Dec 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "26,8%",
+     "baseline": "28,3%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "31,7%",
+     "breached_at": "3,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "35,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "45,0%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Breached",
+     "headline": "Recovery rate, trailing twelve months: 4,9 points below the 31,7% line at Sep 2026; target 35,0% for Dec 2026"
+    },
+    {
+     "key": "kr5",
+     "as_of": "Sep 2026",
+     "value": "46,3%",
+     "baseline": "47,0%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "38,5%",
+     "breached_at": "5,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "30,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "25,0%"
+      }
+     ],
+     "progress": "3%",
+     "status": "Breached",
+     "headline": "Bank-helpdesk scam share of loss, trailing twelve months: 7,8 points above the 38,5% line at Sep 2026; target 30,0% for Dec 2026"
+    }
+   ],
+   "customers": [
+    {
+     "key": "kr1",
+     "as_of": "Sep 2026",
+     "value": "9.157",
+     "baseline": "9.153",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "9.167",
+     "breached_at": "20",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "9.180"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "9.450"
+      }
+     ],
+     "progress": "1%",
+     "status": "Behind",
+     "headline": "Customers with the bank at month end: 10 below the 9.167 line at Sep 2026; target 9.180 for Dec 2026"
+    },
+    {
+     "key": "kr2",
+     "as_of": "Sep 2026",
+     "value": "452",
+     "baseline": "447",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "439",
+     "breached_at": "20",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "430"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "370"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Customers who left, trailing twelve months: 13 above the 439 line at Sep 2026; target 430 for Dec 2026"
+    },
+    {
+     "key": "kr3",
+     "as_of": "Sep 2026",
+     "value": "8,7%",
+     "baseline": "8,5%",
+     "baseline_as_of": "Jun 2026",
+     "on_track_at": "8,0%",
+     "breached_at": "12,0%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "8,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "6,5%"
+      }
+     ],
+     "progress": "0%",
+     "status": "Behind",
+     "headline": "Attrition of young customers, trailing twelve months: 0,7 points above the 8,0% on-track level at Sep 2026"
+    },
+    {
+     "key": "kr4",
+     "as_of": "Sep 2026",
+     "value": "79,7%",
+     "baseline": "79,7%",
+     "baseline_as_of": "Sep 2026",
+     "on_track_at": "79,7%",
+     "breached_at": "0,5%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "81,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "85,0%"
+      }
+     ],
+     "progress": "0%",
+     "status": "At baseline",
+     "headline": "Customers holding two or more products: 79,7% at Sep 2026, the baseline; target 81,0% for Dec 2026"
+    },
+    {
+     "key": "kr5",
+     "as_of": "Sep 2026",
+     "value": "18,8%",
+     "baseline": "18,8%",
+     "baseline_as_of": "Sep 2026",
+     "on_track_at": "18,8%",
+     "breached_at": "0,5%",
+     "targets": [
+      {
+       "horizon": "Dec 2026",
+       "value": "21,0%"
+      },
+      {
+       "horizon": "Dec 2027",
+       "value": "26,0%"
+      }
+     ],
+     "progress": "0%",
+     "status": "At baseline",
+     "headline": "Young customers with an active insurance policy: 18,8% at Sep 2026, the baseline; target 21,0% for Dec 2026"
+    }
+   ]
+  }
+ },
+ "probes": {
+  "cauchy": [
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 0,
+    "text": "€ 0"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 0.004,
+    "text": "€ 0"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 0.05,
+    "text": "€ 0"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 0.125,
+    "text": "€ 0"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 0.5,
+    "text": "€ 1"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 1,
+    "text": "€ 1"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 1.25,
+    "text": "€ 1"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 2.345,
+    "text": "€ 2"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 9.995,
+    "text": "€ 10"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 12,
+    "text": "€ 12"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 99.5,
+    "text": "€ 100"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 1234.5,
+    "text": "€ 1.235"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": -0.5,
+    "text": "€ -1"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": -12.25,
+    "text": "€ -12"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": -668390,
+    "text": "€ -668.390"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 999999,
+    "text": "€ 999.999"
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 9999999,
+    "text": "€ 10 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 10000000,
+    "text": "€ 10 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 12345678,
+    "text": "€ 12,3 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": -15349999,
+    "text": "€ -15,3 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 99950000,
+    "text": "€ 100 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 999949999,
+    "text": "€ 999,9 mln."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": 1250000000,
+    "text": "€ 1,3 mld."
+   },
+   {
+    "unit": "money",
+    "digits": null,
+    "value": -2500000000,
+    "text": "€ -2,5 mld."
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 0,
+    "text": "0"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 0.004,
+    "text": "0"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 0.05,
+    "text": "0"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 0.125,
+    "text": "0"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 0.5,
+    "text": "1"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 1,
+    "text": "1"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 1.25,
+    "text": "1"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 2.345,
+    "text": "2"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 9.995,
+    "text": "10"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 12,
+    "text": "12"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 99.5,
+    "text": "100"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 1234.5,
+    "text": "1.235"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": -0.5,
+    "text": "-1"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": -12.25,
+    "text": "-12"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": -668390,
+    "text": "-668.390"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 999999,
+    "text": "999.999"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 9999999,
+    "text": "9.999.999"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 10000000,
+    "text": "10.000.000"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 12345678,
+    "text": "12.345.678"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": -15349999,
+    "text": "-15.349.999"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 99950000,
+    "text": "99.950.000"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 999949999,
+    "text": "999.949.999"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": 1250000000,
+    "text": "1.250.000.000"
+   },
+   {
+    "unit": "count",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-2.500.000.000"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 0,
+    "text": "0,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 0.004,
+    "text": "0,4%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 0.05,
+    "text": "5,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 0.125,
+    "text": "12,5%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 0.5,
+    "text": "50,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 1,
+    "text": "100,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 1.25,
+    "text": "125,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 2.345,
+    "text": "234,5%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 9.995,
+    "text": "999,5%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 12,
+    "text": "1.200,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 99.5,
+    "text": "9.950,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 1234.5,
+    "text": "123.450,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": -0.5,
+    "text": "-50,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": -12.25,
+    "text": "-1.225,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": -668390,
+    "text": "-66.839.000,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 999999,
+    "text": "99.999.900,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 9999999,
+    "text": "999.999.900,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 10000000,
+    "text": "1.000.000.000,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 12345678,
+    "text": "1.234.567.800,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": -15349999,
+    "text": "-1.534.999.900,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 99950000,
+    "text": "9.995.000.000,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 999949999,
+    "text": "99.994.999.900,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": 1250000000,
+    "text": "125.000.000.000,0%"
+   },
+   {
+    "unit": "share",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-250.000.000.000,0%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 0,
+    "text": "0%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 0.004,
+    "text": "0%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 0.05,
+    "text": "5%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 0.125,
+    "text": "13%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 0.5,
+    "text": "50%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 1,
+    "text": "100%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 1.25,
+    "text": "125%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 2.345,
+    "text": "235%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 9.995,
+    "text": "1.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 12,
+    "text": "1.200%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 99.5,
+    "text": "9.950%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 1234.5,
+    "text": "123.450%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": -0.5,
+    "text": "-50%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": -12.25,
+    "text": "-1.225%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": -668390,
+    "text": "-66.839.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 999999,
+    "text": "99.999.900%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 9999999,
+    "text": "999.999.900%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 10000000,
+    "text": "1.000.000.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 12345678,
+    "text": "1.234.567.800%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": -15349999,
+    "text": "-1.534.999.900%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 99950000,
+    "text": "9.995.000.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 999949999,
+    "text": "99.994.999.900%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": 1250000000,
+    "text": "125.000.000.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 0,
+    "value": -2500000000,
+    "text": "-250.000.000.000%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 0,
+    "text": "0,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 0.004,
+    "text": "0,40%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 0.05,
+    "text": "5,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 0.125,
+    "text": "12,50%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 0.5,
+    "text": "50,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 1,
+    "text": "100,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 1.25,
+    "text": "125,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 2.345,
+    "text": "234,50%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 9.995,
+    "text": "999,50%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 12,
+    "text": "1.200,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 99.5,
+    "text": "9.950,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 1234.5,
+    "text": "123.450,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": -0.5,
+    "text": "-50,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": -12.25,
+    "text": "-1.225,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": -668390,
+    "text": "-66.839.000,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 999999,
+    "text": "99.999.900,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 9999999,
+    "text": "999.999.900,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 10000000,
+    "text": "1.000.000.000,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 12345678,
+    "text": "1.234.567.800,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": -15349999,
+    "text": "-1.534.999.900,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 99950000,
+    "text": "9.995.000.000,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 999949999,
+    "text": "99.994.999.900,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": 1250000000,
+    "text": "125.000.000.000,00%"
+   },
+   {
+    "unit": "share",
+    "digits": 2,
+    "value": -2500000000,
+    "text": "-250.000.000.000,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 0,
+    "text": "0,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 0.004,
+    "text": "0,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 0.05,
+    "text": "0,05%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 0.125,
+    "text": "0,13%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 0.5,
+    "text": "0,50%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 1,
+    "text": "1,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 1.25,
+    "text": "1,25%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 2.345,
+    "text": "2,35%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 9.995,
+    "text": "10,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 12,
+    "text": "12,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 99.5,
+    "text": "99,50%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 1234.5,
+    "text": "1.234,50%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": -0.5,
+    "text": "-0,50%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": -12.25,
+    "text": "-12,25%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": -668390,
+    "text": "-668.390,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 999999,
+    "text": "999.999,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 9999999,
+    "text": "9.999.999,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 10000000,
+    "text": "10.000.000,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 12345678,
+    "text": "12.345.678,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": -15349999,
+    "text": "-15.349.999,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 99950000,
+    "text": "99.950.000,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 999949999,
+    "text": "999.949.999,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": 1250000000,
+    "text": "1.250.000.000,00%"
+   },
+   {
+    "unit": "points",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-2.500.000.000,00%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 0,
+    "text": "0,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 0.004,
+    "text": "0,004%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 0.05,
+    "text": "0,050%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 0.125,
+    "text": "0,125%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 0.5,
+    "text": "0,500%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 1,
+    "text": "1,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 1.25,
+    "text": "1,250%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 2.345,
+    "text": "2,345%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 9.995,
+    "text": "9,995%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 12,
+    "text": "12,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 99.5,
+    "text": "99,500%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 1234.5,
+    "text": "1.234,500%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": -0.5,
+    "text": "-0,500%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": -12.25,
+    "text": "-12,250%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": -668390,
+    "text": "-668.390,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 999999,
+    "text": "999.999,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 9999999,
+    "text": "9.999.999,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 10000000,
+    "text": "10.000.000,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 12345678,
+    "text": "12.345.678,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": -15349999,
+    "text": "-15.349.999,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 99950000,
+    "text": "99.950.000,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 999949999,
+    "text": "999.949.999,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": 1250000000,
+    "text": "1.250.000.000,000%"
+   },
+   {
+    "unit": "points",
+    "digits": 3,
+    "value": -2500000000,
+    "text": "-2.500.000.000,000%"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 0,
+    "text": "0 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 0.004,
+    "text": "0,0 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 0.05,
+    "text": "0,05 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 0.125,
+    "text": "0,13 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 0.5,
+    "text": "0,5 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 1,
+    "text": "1 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 1.25,
+    "text": "1,25 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 2.345,
+    "text": "2,35 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 9.995,
+    "text": "10,0 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 12,
+    "text": "12 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 99.5,
+    "text": "99,5 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 1234.5,
+    "text": "1.234,5 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": -0.5,
+    "text": "-0,5 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": -12.25,
+    "text": "-12,25 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": -668390,
+    "text": "-668.390 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 999999,
+    "text": "999.999 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 9999999,
+    "text": "9.999.999 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 10000000,
+    "text": "10.000.000 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 12345678,
+    "text": "12.345.678 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": -15349999,
+    "text": "-15.349.999 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 99950000,
+    "text": "99.950.000 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 999949999,
+    "text": "999.949.999 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": 1250000000,
+    "text": "1.250.000.000 per 1.000"
+   },
+   {
+    "unit": "per_1000",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-2.500.000.000 per 1.000"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 0,
+    "text": "0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 0.004,
+    "text": "0,0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 0.05,
+    "text": "0,1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 0.125,
+    "text": "0,1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 0.5,
+    "text": "0,5 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 1,
+    "text": "1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 1.25,
+    "text": "1,3 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 2.345,
+    "text": "2,3 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 9.995,
+    "text": "10,0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 12,
+    "text": "12 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 99.5,
+    "text": "99,5 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 1234.5,
+    "text": "1.234,5 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": -0.5,
+    "text": "-0,5 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": -12.25,
+    "text": "-12,3 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": -668390,
+    "text": "-668.390 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 999999,
+    "text": "999.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 9999999,
+    "text": "9.999.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 10000000,
+    "text": "10.000.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 12345678,
+    "text": "12.345.678 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": -15349999,
+    "text": "-15.349.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 99950000,
+    "text": "99.950.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 999949999,
+    "text": "999.949.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": 1250000000,
+    "text": "1.250.000.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-2.500.000.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 0,
+    "text": "0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 0.004,
+    "text": "0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 0.05,
+    "text": "0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 0.125,
+    "text": "0 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 0.5,
+    "text": "1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 1,
+    "text": "1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 1.25,
+    "text": "1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 2.345,
+    "text": "2 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 9.995,
+    "text": "10 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 12,
+    "text": "12 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 99.5,
+    "text": "100 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 1234.5,
+    "text": "1.235 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": -0.5,
+    "text": "-1 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": -12.25,
+    "text": "-12 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": -668390,
+    "text": "-668.390 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 999999,
+    "text": "999.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 9999999,
+    "text": "9.999.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 10000000,
+    "text": "10.000.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 12345678,
+    "text": "12.345.678 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": -15349999,
+    "text": "-15.349.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 99950000,
+    "text": "99.950.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 999949999,
+    "text": "999.949.999 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": 1250000000,
+    "text": "1.250.000.000 bps"
+   },
+   {
+    "unit": "bps",
+    "digits": 0,
+    "value": -2500000000,
+    "text": "-2.500.000.000 bps"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 0,
+    "text": "0"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 0.004,
+    "text": "0,0"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 0.05,
+    "text": "0,05"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 0.125,
+    "text": "0,13"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 0.5,
+    "text": "0,5"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 1,
+    "text": "1"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 1.25,
+    "text": "1,25"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 2.345,
+    "text": "2,35"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 9.995,
+    "text": "10,0"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 12,
+    "text": "12"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 99.5,
+    "text": "99,5"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 1234.5,
+    "text": "1.234,5"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": -0.5,
+    "text": "-0,5"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": -12.25,
+    "text": "-12,25"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": -668390,
+    "text": "-668.390"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 999999,
+    "text": "999.999"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 9999999,
+    "text": "9.999.999"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 10000000,
+    "text": "10.000.000"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 12345678,
+    "text": "12.345.678"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": -15349999,
+    "text": "-15.349.999"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 99950000,
+    "text": "99.950.000"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 999949999,
+    "text": "999.949.999"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": 1250000000,
+    "text": "1.250.000.000"
+   },
+   {
+    "unit": "number",
+    "digits": null,
+    "value": -2500000000,
+    "text": "-2.500.000.000"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 0,
+    "text": "0"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 0.004,
+    "text": "0"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 0.05,
+    "text": "0"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 0.125,
+    "text": "0"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 0.5,
+    "text": "1"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 1,
+    "text": "1"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 1.25,
+    "text": "1"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 2.345,
+    "text": "2"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 9.995,
+    "text": "10"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 12,
+    "text": "12"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 99.5,
+    "text": "100"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 1234.5,
+    "text": "1.235"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": -0.5,
+    "text": "-1"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": -12.25,
+    "text": "-12"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": -668390,
+    "text": "-668.390"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 999999,
+    "text": "999.999"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 9999999,
+    "text": "9.999.999"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 10000000,
+    "text": "10.000.000"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 12345678,
+    "text": "12.345.678"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": -15349999,
+    "text": "-15.349.999"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 99950000,
+    "text": "99.950.000"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 999949999,
+    "text": "999.949.999"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": 1250000000,
+    "text": "1.250.000.000"
+   },
+   {
+    "unit": "number",
+    "digits": 0,
+    "value": -2500000000,
+    "text": "-2.500.000.000"
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+# CI on every pull request and on main: the client in src/ (Biome, the compiler, both builds, vitest), the
+# package (uv from the lock, pytest with the state tests on DuckDB and on a throwaway Postgres 17
+# container, the pre-commit hooks) and, on a push to main only, the bundle (validate against acc by OIDC,
+# in the `acc` environment so the token's subject is the one the federation policy names). Actions are pinned by commit SHA with the tag beside them, the container image by digest with
+# its tag (DEVOPS.md § Pipelines); no secret anywhere.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20 # GitHub's default is six hours
+    # The Postgres the state tests run on besides DuckDB (CAU-2181): Lakebase's major version
+    # (resources/lakebase.yml, pg_version: 17), reachable only from this job and gone with it, so trust
+    # authentication and no password. The runner waits for the health check before the first step.
+    services:
+      postgres:
+        image: postgres:17.11-trixie@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: src/.nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+      # the client tooling lives with the client sources in src/ (package.json, node_modules)
+      - run: npm ci
+        working-directory: src
+      - run: npm run lint
+        working-directory: src
+      - run: npm run typecheck
+        working-directory: src
+      - run: npm run build
+        working-directory: src
+      - run: npm test
+        working-directory: src
+        env:
+          MODEL_PROVIDER: none
+      - run: uv sync --frozen
+      # -rs lists every skip with its reason; the state tests (tests/bookdesk/state) run on the
+      # container above, each in a throwaway schema, and the job-role test creates and drops a login role
+      - run: uv run pytest -rs
+        env:
+          MODEL_PROVIDER: none
+          BOOKDESK_TEST_POSTGRES: host=localhost port=5432 user=postgres dbname=postgres
+          BOOKDESK_TEST_POSTGRES_ROLES: "1"
+      # the build and grants scripts: their tests and mypy run in an ephemeral environment with
+      # the SDK version the grants script pins (the root project pins the serverless one)
+      - run: uv run --python 3.12 --no-project --with pytest --with databricks-sdk==0.154.0 --with ./src/bankgen pytest -p no:cacheprovider -m unit scripts/tests
+      - run: >-
+          uvx --python 3.12 --from "mypy>=2.4,<3" --with databricks-sdk==0.154.0 --with "pytest>=9.1,<10" --with ./src/bankgen
+          mypy --config-file pyproject.toml --strict scripts/setup_acc.py scripts/setup_acc_apps.py scripts/build_apps.py scripts/publish_data.py scripts/tests
+      # no-commit-to-branch guards local commits; on a push to main the checkout IS main, so the
+      # hook would fail the run that tests what was just merged. Every other hook still runs.
+      # Python 3.12 for the hooks' own environments: the mypy hook installs the data generator's
+      # numpy==2.5.4 (3.12 or later), which the project's 3.11 cannot (ACTIVE-CONTEXT OA-043).
+      - run: uvx --python 3.12 pre-commit run --all-files --show-diff-on-failure
+        env:
+          SKIP: no-commit-to-branch
+
+  # Validate needs a workspace identity (it reads the current user and resolves the lookups). It
+  # signs in by OIDC as sp-deploy-aibi-demo-app-acc, like deploy.yml, in the same `acc` environment
+  # (subject repo:CauchyIO@230841692/aibi-demo-app@1418019430:environment:acc). The environment's
+  # protection admits main only, and on purpose: the principal is a workspace admin, so a pull
+  # request, whose workflow files its author controls, never gets its token. A pull request's
+  # bundle is validated by the push to main that merges it, ahead of deploy.yml's own validate
+  # (PR #71, run 40421834001: "Branch refs/pull/71/merge is not allowed to deploy to acc").
+  bundle:
+    if: github.event_name == 'push' && vars.DATABRICKS_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: acc
+    permissions:
+      contents: read
+      id-token: write # the OIDC token the CLI exchanges for a workspace token
+    env:
+      DATABRICKS_AUTH_TYPE: github-oidc
+      DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: src/.nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: databricks/setup-cli@2bf4520fd10723ed5a22eca62a8c8a63714a7ba9 # v1.21.0
+        with:
+          version: 1.21.0
+      # the app folders built as a deploy builds them, so validate sees the files the deploy uploads
+      - run: npm ci
+        working-directory: src
+      - run: uv run scripts/build_apps.py
+      - run: databricks current-user me --output json | jq '{userName, displayName}'
+      - run: databricks bundle validate -t acc

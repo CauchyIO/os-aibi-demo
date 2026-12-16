@@ -1,0 +1,28 @@
+# The expected figure of each of CAU-2210's twelve recorded questions (tests/fixtures/dashboard_team/routing/),
+# for scripts/genie_vs_ask.py (CAU-2218). Each is one of the bank's saved queries run on the local DuckDB file
+# with these parameters, its rows filtered by `where` (a value, a list of values, or a `prefix`), then reduced:
+# `sum` of one column, or `ratio` of two summed columns; with `group_by`, the group whose figure is largest. No SQL here: the saved queries are the contract (CLAUDE.md). `says` is what the figure is.
+figures:
+  cauchy_customers:
+    query: customers_by_month
+    where: {month: "2026-09"}
+    sum: active
+    says: customers on the book at the end of September 2026
+  cauchy_savings_outflow_january:
+    query: outflow_summary
+    parameters: {month_from: "2026-01", month_to: "2026-01", product: savings}
+    sum: moved_out
+    says: savings moved to competitors in January 2026
+  cauchy_fraud_cost_september:
+    query: fraud_cases_by_month
+    where: {month: "2026-09"}
+    sum: loss
+    says: fraud loss in September 2026
+  cauchy_deposit_outflow:
+    query: outflow_summary
+    sum: moved_out
+    says: savings moved to competitors from November 2025 to January 2026, the window after the rate cut
+  cauchy_fraud_cost_payment_accounts:
+    query: fraud_cases_by_month
+    sum: loss
+    says: fraud loss over the whole window, October 2024 to September 2026

@@ -1,0 +1,67 @@
+# The OKR mail (CAU-2155, in the bundle since CAU-2211): one job for the bank, run by hand only (no
+# schedule: OA-071, Victor, 2026-10-20). The task builds the bank's report with `bookdesk.okr.report`
+# (the queries on the warehouse against book_desk_<bank>.<bank>, the narrative from the shared narrator
+# with Databricks-hosted Claude through Unity Gateway as the run-as identity, CAU-2386) and sends it
+# in-process through the mail adapter as noreply@cauchy.io, the token from the `mailsender` service
+# credential: no secret for Graph anywhere.
+#
+# It runs as the managed mail sender, `mail_run_as_application_id` (databricks.yml), whose catalog,
+# warehouse and code grants are scripts/setup_acc.py --job-principal's (docs/RUNBOOK.md § Email); its
+# EXECUTE on `system.ai.claude-sonnet-5-5` comes with `account users` (CAU-2386).
+# The task's sources reach the workspace through the bundle's sync (src/bookdesk, src/jobs, config/queries).
+resources:
+  jobs:
+    okr_report_cauchy:
+      name: book-desk okr report cauchy
+      description: Cauchy Bank's OKR summary by mail, one section per domain, run by hand; to the job parameter `to` (victor@cauchy.io by default).
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      run_as:
+        service_principal_name: ${var.mail_run_as_application_id}
+      email_notifications:
+        on_failure:
+          - victor@cauchy.io
+      # Serverless only: environment 6 (service credentials need 3 or later) with the package's own
+      # runtime pins from pyproject.toml, so the job runs the versions the app and the tests run.
+      environments:
+        - environment_key: okr
+          spec:
+            environment_version: "6"
+            dependencies: &okr_dependencies
+              - fastapi==0.136.3
+              - pydantic==2.13.3
+              - mlflow-skinny==3.17.1
+              - databricks-sdk==0.122.0
+              - anthropic==1.15.0
+              - uvicorn==0.54.0
+              - duckdb==1.5.6
+              - numpy==2.3.4
+              - pandas==2.3.3
+              - azure-identity==1.26.0
+              - pyyaml==6.0.3
+              - psycopg==3.3.6
+              - psycopg-binary==3.3.6
+              - mcp==1.30.0
+      parameters:
+        - name: as_of
+          default: ""
+        - name: to
+          default: victor@cauchy.io
+      tasks:
+        - task_key: okr_report
+          environment_key: okr
+          # one mail per run at most: no task retry, no serverless auto-optimization retry (CAU-2211)
+          max_retries: 0
+          retry_on_timeout: false
+          disable_auto_optimization: true
+          spark_python_task:
+            python_file: ../src/jobs/okr_report.py
+            parameters:
+              - "--bank"
+              - "cauchy"
+              - "--warehouse-id"
+              - "${var.warehouse_id}"
+              - "--as-of"
+              - "{{job.parameters.as_of}}"
+              - "--to"
+              - "{{job.parameters.to}}"

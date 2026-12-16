@@ -1,0 +1,176 @@
+<div class="dg dg-agent-run-sequence">
+<style>.dg-agent-run-sequence{margin:0}.dg-agent-run-sequence svg.agent-run-sequence-svg{display:block;width:100%;max-width:1040px;height:auto}.dg-agent-run-sequence .agent-run-sequence-label{paint-order:stroke}.dg-agent-run-sequence .agent-run-sequence-mono{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}</style>
+<svg class="diagram agent-run-sequence-svg" viewBox="0 0 1040 958.5" role="img" aria-label="An agent run computes every figure with rules over the saved queries, lets the model rewrite only the wording under a number guard, and stores the finding with who wrote it." font-family="Nunito, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="agent-run-sequence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="agent-run-sequence-lane">
+<rect x="8" y="8" width="189" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="20" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Trigger</text>
+<text class="agent-run-sequence-heading" x="20" y="46" font-size="11" font-weight="400" fill="#6b6b6b">and the Findings inbox</text>
+<line x1="18" y1="69" x2="187" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="203" y="8" width="133" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="215" y="31" font-size="12" font-weight="600" fill="#1a1a1a">AgentRunner</text>
+<text class="agent-run-sequence-heading" x="215" y="46" font-size="11" font-weight="400" fill="#6b6b6b">one MLflow trace</text>
+<text class="agent-run-sequence-heading" x="215" y="61" font-size="11" font-weight="400" fill="#6b6b6b">per run</text>
+<line x1="213" y1="69" x2="326" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="342" y="8" width="127" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="354" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Agent rules</text>
+<text class="agent-run-sequence-heading" x="354" y="46" font-size="11" font-weight="400" fill="#6b6b6b">registry: seven</text>
+<text class="agent-run-sequence-heading" x="354" y="61" font-size="11" font-weight="400" fill="#6b6b6b">agents</text>
+<line x1="352" y1="69" x2="459" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="475" y="8" width="125" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="487" y="31" font-size="12" font-weight="600" fill="#1a1a1a">QueryService</text>
+<text class="agent-run-sequence-heading" x="487" y="46" font-size="11" font-weight="400" fill="#6b6b6b">DuckDB or the</text>
+<text class="agent-run-sequence-heading" x="487" y="61" font-size="11" font-weight="400" fill="#6b6b6b">warehouse</text>
+<line x1="485" y1="69" x2="590" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="606" y="8" width="145" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="618" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Narrator + model</text>
+<text class="agent-run-sequence-heading" x="618" y="46" font-size="11" font-weight="400" fill="#6b6b6b">Anthropic</text>
+<line x1="616" y1="69" x2="741" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="757" y="8" width="135" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="769" y="31" font-size="12" font-weight="600" fill="#1a1a1a">FindingsStore</text>
+<line x1="767" y1="69" x2="882" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="agent-run-sequence-lane">
+<rect x="898" y="8" width="134" height="914.5" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="agent-run-sequence-heading" x="910" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Reports</text>
+<line x1="908" y1="69" x2="1022" y2="69" stroke="#e0dfdd"/>
+</g>
+<path class="agent-run-sequence-edge" d="M185 109.5 L185 243 L213 243" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M171 109.5 L185 109.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="agent-run-sequence-edge" d="M171 198.5 L185 198.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="agent-run-sequence-edge" d="M171 287.5 L185 287.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="agent-run-sequence-edge" d="M171 355.5 L185 355.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path class="agent-run-sequence-edge" d="M185 355.5 L185 243" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="agent-run-sequence-edge" d="M326 243 L405.5 243 L405.5 267" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M459 299.5 L537.5 299.5 L537.5 323.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M485 364 L405.5 364 L405.5 388" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M459 434.5 L678.5 434.5 L678.5 458.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M678.5 537.5 L678.5 567.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M678.5 674.5 L678.5 759 L767 759" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M882 759 L965 759 L965 783" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<path class="agent-run-sequence-edge" d="M824.5 827.5 L824.5 876 L171 876" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#agent-run-sequence-arrow)"/>
+<circle class="agent-run-sequence-dot" cx="185" cy="109.5" r="2.5" fill="#6b6b6b"/>
+<circle class="agent-run-sequence-dot" cx="185" cy="198.5" r="2.5" fill="#6b6b6b"/>
+<circle class="agent-run-sequence-dot" cx="185" cy="287.5" r="2.5" fill="#6b6b6b"/>
+<circle class="agent-run-sequence-dot" cx="185" cy="355.5" r="2.5" fill="#6b6b6b"/>
+<circle class="agent-run-sequence-dot" cx="185" cy="243" r="2.5" fill="#6b6b6b"/>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="18" y="77" width="153" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="28" y="99" font-size="12" font-weight="600" fill="#1a1a1a">Findings page</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="116" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">POST</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="130" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">/api/agents/run</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="18" y="152" width="153" height="93" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="28" y="174" font-size="12" font-weight="600" fill="#1a1a1a">Agents CLI</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="191" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">python -m</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="205" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">bookdesk.agents.cli</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="219" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">--profile &lt;bank&gt;</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="233" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">--as-of &lt;month&gt;</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="18" y="255" width="153" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="28" y="277" font-size="12" font-weight="600" fill="#1a1a1a">In-process scheduler</text>
+<text class="agent-run-sequence-text" x="28" y="294" font-size="11" font-weight="400" fill="#6b6b6b">laptop only; off on acc:</text>
+<text class="agent-run-sequence-text agent-run-sequence-mono" x="28" y="308" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">AGENT_SCHEDULER=off</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-proposed">
+<rect x="18" y="330" width="153" height="51" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="agent-run-sequence-text" x="28" y="352" font-size="12" font-weight="600" fill="#1a1a1a">Job per agent on acc</text>
+<text class="agent-run-sequence-text" x="28" y="369" font-size="11" font-weight="400" fill="#6b6b6b">no Linear key yet</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="213" y="196.5" width="113" height="93" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="223" y="218.5" font-size="12" font-weight="600" fill="#1a1a1a">AgentRunner</text>
+<text class="agent-run-sequence-text" x="223" y="235.5" font-size="11" font-weight="400" fill="#6b6b6b">through the</text>
+<text class="agent-run-sequence-text" x="223" y="249.5" font-size="11" font-weight="400" fill="#6b6b6b">MLflow</text>
+<text class="agent-run-sequence-text" x="223" y="263.5" font-size="11" font-weight="400" fill="#6b6b6b">ResponsesAgent</text>
+<text class="agent-run-sequence-text" x="223" y="277.5" font-size="11" font-weight="400" fill="#6b6b6b">face</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="352" y="267" width="107" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="362" y="289" font-size="12" font-weight="600" fill="#1a1a1a">Agent&#x27;s rules</text>
+<text class="agent-run-sequence-text" x="362" y="306" font-size="11" font-weight="400" fill="#6b6b6b">one of the</text>
+<text class="agent-run-sequence-text" x="362" y="320" font-size="11" font-weight="400" fill="#6b6b6b">seven</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="485" y="323.5" width="105" height="81" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="495" y="345.5" font-size="12" font-weight="600" fill="#1a1a1a">Saved</text>
+<text class="agent-run-sequence-text" x="495" y="361.5" font-size="12" font-weight="600" fill="#1a1a1a">queries</text>
+<text class="agent-run-sequence-text" x="495" y="378.5" font-size="11" font-weight="400" fill="#6b6b6b">on DuckDB or</text>
+<text class="agent-run-sequence-text" x="495" y="392.5" font-size="11" font-weight="400" fill="#6b6b6b">the warehouse</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="352" y="388" width="107" height="93" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="362" y="410" font-size="12" font-weight="600" fill="#1a1a1a">Computes</text>
+<text class="agent-run-sequence-text" x="362" y="427" font-size="11" font-weight="400" fill="#6b6b6b">figures,</text>
+<text class="agent-run-sequence-text" x="362" y="441" font-size="11" font-weight="400" fill="#6b6b6b">severity,</text>
+<text class="agent-run-sequence-text" x="362" y="455" font-size="11" font-weight="400" fill="#6b6b6b">explanation,</text>
+<text class="agent-run-sequence-text" x="362" y="469" font-size="11" font-weight="400" fill="#6b6b6b">proposal</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="616" y="458.5" width="125" height="79" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="626" y="480.5" font-size="12" font-weight="600" fill="#1a1a1a">Narrator</text>
+<text class="agent-run-sequence-text" x="626" y="497.5" font-size="11" font-weight="400" fill="#6b6b6b">asks the model to</text>
+<text class="agent-run-sequence-text" x="626" y="511.5" font-size="11" font-weight="400" fill="#6b6b6b">rewrite explanation</text>
+<text class="agent-run-sequence-text" x="626" y="525.5" font-size="11" font-weight="400" fill="#6b6b6b">and proposal</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="616" y="567.5" width="125" height="107" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="626" y="589.5" font-size="12" font-weight="600" fill="#1a1a1a">Number guard</text>
+<text class="agent-run-sequence-text" x="626" y="606.5" font-size="11" font-weight="400" fill="#6b6b6b">a rewrite with a</text>
+<text class="agent-run-sequence-text" x="626" y="620.5" font-size="11" font-weight="400" fill="#6b6b6b">figure not in the</text>
+<text class="agent-run-sequence-text" x="626" y="634.5" font-size="11" font-weight="400" fill="#6b6b6b">evidence is</text>
+<text class="agent-run-sequence-text" x="626" y="648.5" font-size="11" font-weight="400" fill="#6b6b6b">rejected; the rules</text>
+<text class="agent-run-sequence-text" x="626" y="662.5" font-size="11" font-weight="400" fill="#6b6b6b">text stays</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="767" y="690.5" width="115" height="137" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="777" y="712.5" font-size="12" font-weight="600" fill="#1a1a1a">Writes the</text>
+<text class="agent-run-sequence-text" x="777" y="728.5" font-size="12" font-weight="600" fill="#1a1a1a">finding</text>
+<text class="agent-run-sequence-text" x="777" y="745.5" font-size="11" font-weight="400" fill="#6b6b6b">DuckDB or</text>
+<text class="agent-run-sequence-text" x="777" y="759.5" font-size="11" font-weight="400" fill="#6b6b6b">Lakebase,</text>
+<text class="agent-run-sequence-text" x="777" y="773.5" font-size="11" font-weight="400" fill="#6b6b6b">one state seam</text>
+<text class="agent-run-sequence-text" x="777" y="787.5" font-size="11" font-weight="400" fill="#6b6b6b">(CAU-2161)</text>
+<text class="agent-run-sequence-text" x="777" y="801.5" font-size="11" font-weight="400" fill="#6b6b6b">authoredBy: rules</text>
+<text class="agent-run-sequence-text" x="777" y="815.5" font-size="11" font-weight="400" fill="#6b6b6b">or model</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="908" y="783" width="114" height="79" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="918" y="805" font-size="12" font-weight="600" fill="#1a1a1a">Report HTML</text>
+<text class="agent-run-sequence-text" x="918" y="822" font-size="11" font-weight="400" fill="#6b6b6b">one per finding, a</text>
+<text class="agent-run-sequence-text" x="918" y="836" font-size="11" font-weight="400" fill="#6b6b6b">digest per run, in</text>
+<text class="agent-run-sequence-text" x="918" y="850" font-size="11" font-weight="400" fill="#6b6b6b">data/out/reports/</text>
+</g>
+<g class="agent-run-sequence-card agent-run-sequence-auto">
+<rect x="18" y="843.5" width="153" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-text" x="28" y="865.5" font-size="12" font-weight="600" fill="#1a1a1a">Findings inbox</text>
+<text class="agent-run-sequence-text" x="28" y="882.5" font-size="11" font-weight="400" fill="#6b6b6b">reads</text>
+<text class="agent-run-sequence-text" x="28" y="896.5" font-size="11" font-weight="400" fill="#6b6b6b">/api/agents/findings</text>
+</g>
+<text class="agent-run-sequence-label" x="362.41" y="237" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">calls</text>
+<text class="agent-run-sequence-label" x="494.47" y="293.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">runs</text>
+<text class="agent-run-sequence-label" x="448.52" y="358" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">rows</text>
+<text class="agent-run-sequence-label" x="565.59" y="428.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">draft</text>
+<text class="agent-run-sequence-label" x="685.5" y="556.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">rewrite</text>
+<text class="agent-run-sequence-label" x="718.41" y="753" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">finding</text>
+<text class="agent-run-sequence-label" x="922.09" y="753" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">renders</text>
+<text class="agent-run-sequence-label" x="501.85" y="870" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lists</text>
+<g class="agent-run-sequence-legend">
+<rect x="8" y="936.5" width="24" height="13" rx="4" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="agent-run-sequence-legend-text" x="39" y="946.5" font-size="11" font-weight="400" fill="#6b6b6b">Automated: built and running on main</text>
+<rect x="264.48" y="936.5" width="24" height="13" rx="4" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="agent-run-sequence-legend-text" x="295.48" y="946.5" font-size="11" font-weight="400" fill="#6b6b6b">Proposed: planned, Linear key named</text>
+</g>
+</svg>
+</div>

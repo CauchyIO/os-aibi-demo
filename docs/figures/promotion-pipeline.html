@@ -1,0 +1,126 @@
+<div class="dg dg-promotion-pipeline">
+<style>.dg-promotion-pipeline{margin:0}.dg-promotion-pipeline svg.promotion-pipeline-svg{display:block;width:100%;max-width:1040px;height:auto}.dg-promotion-pipeline .promotion-pipeline-label{paint-order:stroke}.dg-promotion-pipeline .promotion-pipeline-mono{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}</style>
+<svg class="diagram promotion-pipeline-svg" viewBox="0 0 1040 770" role="img" aria-label="Every change reaches acc through a pull request and main: CI checks the branch, and deploy.yml builds each app folder and deploys both apps as a deploy identity that signs in by GitHub OIDC and holds no secret." font-family="Nunito, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="promotion-pipeline-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path class="promotion-pipeline-edge" d="M156 34 L220 34" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M420 34 L484 34" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M624 34 L700 34" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M320 129 L320 165" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 115 L858 145" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 196 L858 226" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 277 L858 307" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 414 L858 444" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 479 L858 509" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 544 L858 574" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M858 625 L858 655" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M590 526.5 L700 526.5" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="0.1 4" stroke-linecap="round" marker-end="url(#promotion-pipeline-arrow)"/>
+<path class="promotion-pipeline-edge" d="M700 360.5 L590 360.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#promotion-pipeline-arrow)"/>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="16" y="8" width="140" height="63" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<use href="#icon-github" x="26" y="40" width="18" height="18"/>
+<text class="promotion-pipeline-text" x="26" y="30" font-size="12" font-weight="600" fill="#1a1a1a">Pull request</text>
+<text class="promotion-pipeline-text" x="50" y="53" font-size="11" font-weight="500" fill="#6b6b6b">GitHub</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="220" y="8" width="200" height="121" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<use href="#icon-githubactions" x="230" y="98" width="18" height="18"/>
+<text class="promotion-pipeline-text" x="230" y="30" font-size="12" font-weight="600" fill="#1a1a1a">ci.yml</text>
+<text class="promotion-pipeline-text" x="230" y="47" font-size="11" font-weight="400" fill="#6b6b6b">Biome, tsc, both client builds,</text>
+<text class="promotion-pipeline-text" x="230" y="61" font-size="11" font-weight="400" fill="#6b6b6b">vitest, pytest (state tests also on</text>
+<text class="promotion-pipeline-text" x="230" y="75" font-size="11" font-weight="400" fill="#6b6b6b">a Postgres 17 service), scripts&#x27;</text>
+<text class="promotion-pipeline-text" x="230" y="89" font-size="11" font-weight="400" fill="#6b6b6b">tests and mypy, pre-commit</text>
+<text class="promotion-pipeline-text" x="254" y="111" font-size="11" font-weight="500" fill="#6b6b6b">GitHub Actions</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-manual">
+<rect x="484" y="8" width="140" height="51" rx="8" fill="#faf6f0" stroke="#8a7556" stroke-width="2" stroke-dasharray="0.1 4" stroke-linecap="round"/>
+<text class="promotion-pipeline-text" x="494" y="30" font-size="12" font-weight="600" fill="#1a1a1a">Merge to main</text>
+<text class="promotion-pipeline-text" x="494" y="47" font-size="11" font-weight="400" fill="#6b6b6b">Victor, merge commit</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="8" width="316" height="107" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<use href="#icon-githubactions" x="710" y="84" width="18" height="18"/>
+<text class="promotion-pipeline-text" x="710" y="30" font-size="12" font-weight="600" fill="#1a1a1a">deploy.yml</text>
+<text class="promotion-pipeline-text" x="710" y="47" font-size="11" font-weight="400" fill="#6b6b6b">on a push to main touching the bundle</text>
+<text class="promotion-pipeline-text" x="710" y="61" font-size="11" font-weight="400" fill="#6b6b6b">sign-in fails until CAU-2179:</text>
+<text class="promotion-pipeline-text" x="710" y="75" font-size="11" font-weight="400" fill="#6b6b6b">five runs failed on 2026-10-19</text>
+<text class="promotion-pipeline-text" x="734" y="97" font-size="11" font-weight="500" fill="#6b6b6b">GitHub Actions</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="220" y="165" width="200" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text" x="230" y="187" font-size="12" font-weight="600" fill="#1a1a1a">Bundle validate job</text>
+<text class="promotion-pipeline-text" x="230" y="204" font-size="11" font-weight="400" fill="#6b6b6b">skipped until the repository</text>
+<text class="promotion-pipeline-text" x="230" y="218" font-size="11" font-weight="400" fill="#6b6b6b">variables exist</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="145" width="316" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="167" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">npm ci</text>
+<text class="promotion-pipeline-text" x="710" y="184" font-size="11" font-weight="400" fill="#6b6b6b">the client tooling in src/</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="226" width="316" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="248" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">scripts/build_apps.py</text>
+<text class="promotion-pipeline-text" x="710" y="265" font-size="11" font-weight="400" fill="#6b6b6b">builds each src/apps/&lt;bank&gt; in place</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-proposed">
+<rect x="700" y="307" width="316" height="107" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="promotion-pipeline-text" x="710" y="329" font-size="12" font-weight="600" fill="#1a1a1a">Sign in by GitHub OIDC</text>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="346" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">DATABRICKS_AUTH_TYPE=github-oidc</text>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="360" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">sp-deploy-aibi-demo</text>
+<text class="promotion-pipeline-text" x="710" y="374" font-size="11" font-weight="400" fill="#6b6b6b">declared in CauchyIO/databricks</text>
+<text class="promotion-pipeline-text" x="710" y="388" font-size="11" font-weight="400" fill="#6b6b6b">federation policy subject: main of this repo</text>
+<text class="promotion-pipeline-text" x="710" y="402" font-size="11" font-weight="400" fill="#6b6b6b">CAU-2179</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="444" width="316" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="466" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">databricks bundle validate -t acc</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="509" width="316" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="531" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">bundle deploy -t acc</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="574" width="316" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="596" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">bundle run</text>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="613" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">book_desk_cauchy</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-auto">
+<rect x="700" y="655" width="316" height="79" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<use href="#icon-databricks" x="710" y="703" width="18" height="18"/>
+<text class="promotion-pipeline-text" x="710" y="677" font-size="12" font-weight="600" fill="#1a1a1a">App RUNNING</text>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="710" y="694" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">book-desk-cauchy</text>
+<text class="promotion-pipeline-text" x="734" y="716" font-size="11" font-weight="500" fill="#6b6b6b">Databricks Apps</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-manual">
+<rect x="330" y="494" width="260" height="65" rx="8" fill="#faf6f0" stroke="#8a7556" stroke-width="2" stroke-dasharray="0.1 4" stroke-linecap="round"/>
+<text class="promotion-pipeline-text" x="340" y="516" font-size="12" font-weight="600" fill="#1a1a1a">Until CAU-2179</text>
+<text class="promotion-pipeline-text" x="340" y="533" font-size="11" font-weight="400" fill="#6b6b6b">Victor deploys by hand with</text>
+<text class="promotion-pipeline-text promotion-pipeline-mono" x="340" y="547" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">--profile aibi-acc</text>
+</g>
+<g class="promotion-pipeline-card promotion-pipeline-proposed">
+<rect x="330" y="335" width="260" height="51" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="promotion-pipeline-text" x="340" y="357" font-size="12" font-weight="600" fill="#1a1a1a">End state</text>
+<text class="promotion-pipeline-text" x="340" y="374" font-size="11" font-weight="400" fill="#6b6b6b">azure-foundation vending</text>
+</g>
+<text class="promotion-pipeline-label" x="183.47" y="28" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">runs</text>
+<text class="promotion-pipeline-label" x="448.05" y="28" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">checks</text>
+<text class="promotion-pipeline-label" x="658.36" y="28" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">triggers</text>
+<text class="promotion-pipeline-label" x="327" y="151" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">also runs</text>
+<text class="promotion-pipeline-label" x="865" y="134" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">runs</text>
+<text class="promotion-pipeline-label" x="865" y="215" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="promotion-pipeline-label" x="865" y="296" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="promotion-pipeline-label" x="865" y="433" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">signed in</text>
+<text class="promotion-pipeline-label" x="865" y="498" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="promotion-pipeline-label" x="865" y="563" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="promotion-pipeline-label" x="865" y="644" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">starts</text>
+<text class="promotion-pipeline-label" x="640.78" y="520.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">today</text>
+<text class="promotion-pipeline-label" x="648.82" y="354.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">end state</text>
+<g class="promotion-pipeline-legend">
+<rect x="8" y="748" width="24" height="13" rx="4" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="promotion-pipeline-legend-text" x="39" y="758" font-size="11" font-weight="400" fill="#6b6b6b">Automated: built and running on main</text>
+<rect x="264.48" y="748" width="24" height="13" rx="4" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="promotion-pipeline-legend-text" x="295.48" y="758" font-size="11" font-weight="400" fill="#6b6b6b">Proposed: planned, Linear key named</text>
+<rect x="520.74" y="748" width="24" height="13" rx="4" fill="#faf6f0" stroke="#8a7556" stroke-width="2" stroke-dasharray="0.1 4" stroke-linecap="round"/>
+<text class="promotion-pipeline-legend-text" x="551.74" y="758" font-size="11" font-weight="400" fill="#6b6b6b">Manual: done by a person</text>
+</g>
+</svg>
+</div>

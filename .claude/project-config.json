@@ -1,0 +1,18 @@
+{
+  "_comment": "Tracker and repo identity live ONLY here — no agent, skill or prompt may hardcode them.",
+  "tracker": {
+    "kind": "linear",
+    "workspace": "cauchyio",
+    "teamKey": "CAU",
+    "project": "Cauchy Bank AI/BI demo app",
+    "_comment_project": "Optional. Leave empty to work across the whole team."
+  },
+  "repository": "aibi-demo-app",
+  "targetBranch": "main",
+  "_comment_naming": "Authoritative source is docs/coding-standards/NAMING.md § 1. Issue branches use Linear's generated gitBranchName verbatim — never hand-roll a slug. issueBranchFormat records the shape Linear produces so a skill can check it; it is not a template to render.",
+  "issueBranchFormat": "{user}/{team-key-lower}-{number}-{slug}",
+  "prTitleFormat": "[{ISSUE_KEY}] {description}",
+  "memoryBankDir": "memory-bank/",
+  "createdAt": "2026-10-13",
+  "updatedAt": "2026-10-19"
+}

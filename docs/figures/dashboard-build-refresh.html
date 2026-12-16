@@ -1,0 +1,152 @@
+<div class="dg dg-dashboard-build-refresh">
+<style>.dg-dashboard-build-refresh{margin:0}.dg-dashboard-build-refresh svg.dashboard-build-refresh-svg{display:block;width:100%;max-width:1040px;height:auto}.dg-dashboard-build-refresh .dashboard-build-refresh-label{paint-order:stroke}.dg-dashboard-build-refresh .dashboard-build-refresh-mono{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}</style>
+<svg class="diagram dashboard-build-refresh-svg" viewBox="0 0 1040 1008" role="img" aria-label="A user asks for a dashboard, the senior agent writes a JSON specification the app renders, and the user keeps it and schedules its interpretation (built; the app reaches the agent with CAU-2184); an hourly job refreshes it and emails what it means (planned, CAU-2164)." font-family="Nunito, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dashboard-build-refresh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="dashboard-build-refresh-lane">
+<rect x="8" y="8" width="147" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="20" y="31" font-size="12" font-weight="600" fill="#1a1a1a">User</text>
+<line x1="18" y1="69" x2="145" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="dashboard-build-refresh-lane">
+<rect x="161" y="8" width="161" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="173" y="31" font-size="12" font-weight="600" fill="#1a1a1a">App</text>
+<text class="dashboard-build-refresh-heading" x="173" y="46" font-size="11" font-weight="400" fill="#6b6b6b">My dashboards</text>
+<text class="dashboard-build-refresh-heading" x="173" y="61" font-size="11" font-weight="400" fill="#6b6b6b">CAU-2163</text>
+<line x1="171" y1="69" x2="312" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="dashboard-build-refresh-lane">
+<rect x="328" y="8" width="176" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="340" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Senior agent</text>
+<text class="dashboard-build-refresh-heading" x="340" y="46" font-size="11" font-weight="400" fill="#6b6b6b">and domain sub-agents</text>
+<text class="dashboard-build-refresh-heading" x="340" y="61" font-size="11" font-weight="400" fill="#6b6b6b">CAU-2162</text>
+<line x1="338" y1="69" x2="494" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="dashboard-build-refresh-lane">
+<rect x="510" y="8" width="173" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="522" y="31" font-size="12" font-weight="600" fill="#1a1a1a">App state store</text>
+<text class="dashboard-build-refresh-heading" x="522" y="46" font-size="11" font-weight="400" fill="#6b6b6b">CAU-2161: Lakebase</text>
+<text class="dashboard-build-refresh-heading" x="522" y="61" font-size="11" font-weight="400" fill="#6b6b6b">in acc, DuckDB in dev</text>
+<line x1="520" y1="69" x2="673" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="dashboard-build-refresh-lane">
+<rect x="689" y="8" width="176" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="701" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Refresh job</text>
+<text class="dashboard-build-refresh-heading" x="701" y="46" font-size="11" font-weight="400" fill="#6b6b6b">hourly, CAU-2164</text>
+<line x1="699" y1="69" x2="855" y2="69" stroke="#e0dfdd"/>
+</g>
+<g class="dashboard-build-refresh-lane">
+<rect x="871" y="8" width="161" height="964" rx="12" fill="#f6f5f3" stroke="#e0dfdd" stroke-width="1"/>
+<text class="dashboard-build-refresh-heading" x="883" y="31" font-size="12" font-weight="600" fill="#1a1a1a">Mail</text>
+<text class="dashboard-build-refresh-heading" x="883" y="46" font-size="11" font-weight="400" fill="#6b6b6b">mailsender, Graph</text>
+<line x1="881" y1="69" x2="1022" y2="69" stroke="#e0dfdd"/>
+</g>
+<path class="dashboard-build-refresh-edge" d="M145 102.5 L416 102.5 L416 126.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M416 177.5 L416 207.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M416 258.5 L416 288.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M338 321 L241.5 321 L241.5 345" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M171 378.5 L81.5 378.5 L81.5 402.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M145 420 L596.5 420 L596.5 444" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M81.5 437.5 L81.5 467.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M145 508 L596.5 508 L596.5 532" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M673 549.5 L777 549.5 L777 573.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M777 640.5 L777 670.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M777 737.5 L777 767.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M855 800 L951.5 800 L951.5 824" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<path class="dashboard-build-refresh-edge" d="M951.5 875 L951.5 924.5 L145 924.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#dashboard-build-refresh-arrow)"/>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="18" y="77" width="127" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="28" y="99" font-size="12" font-weight="600" fill="#1a1a1a">Asks a question</text>
+<text class="dashboard-build-refresh-text" x="28" y="116" font-size="11" font-weight="400" fill="#6b6b6b">for a dashboard</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="338" y="126.5" width="156" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="348" y="148.5" font-size="12" font-weight="600" fill="#1a1a1a">Plans and delegates</text>
+<text class="dashboard-build-refresh-text" x="348" y="165.5" font-size="11" font-weight="400" fill="#6b6b6b">to domain sub-agents</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="338" y="207.5" width="156" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="348" y="229.5" font-size="12" font-weight="600" fill="#1a1a1a">Runs each tile&#x27;s SQL</text>
+<text class="dashboard-build-refresh-text" x="348" y="246.5" font-size="11" font-weight="400" fill="#6b6b6b">through the guard</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="338" y="288.5" width="156" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="348" y="310.5" font-size="12" font-weight="600" fill="#1a1a1a">JSON specification</text>
+<text class="dashboard-build-refresh-text" x="348" y="327.5" font-size="11" font-weight="400" fill="#6b6b6b">tiles and a hidden</text>
+<text class="dashboard-build-refresh-text" x="348" y="341.5" font-size="11" font-weight="400" fill="#6b6b6b">context section</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="171" y="345" width="141" height="67" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="181" y="367" font-size="12" font-weight="600" fill="#1a1a1a">Renders the</text>
+<text class="dashboard-build-refresh-text" x="181" y="383" font-size="12" font-weight="600" fill="#1a1a1a">dashboard</text>
+<text class="dashboard-build-refresh-text" x="181" y="400" font-size="11" font-weight="400" fill="#6b6b6b">from the specification</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="18" y="402.5" width="127" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="28" y="424.5" font-size="12" font-weight="600" fill="#1a1a1a">Keeps it</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="520" y="444" width="153" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="530" y="466" font-size="12" font-weight="600" fill="#1a1a1a">Dashboard saved</text>
+<text class="dashboard-build-refresh-text" x="530" y="483" font-size="11" font-weight="400" fill="#6b6b6b">the specification</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="18" y="467.5" width="127" height="81" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="28" y="489.5" font-size="12" font-weight="600" fill="#1a1a1a">Schedules the</text>
+<text class="dashboard-build-refresh-text" x="28" y="505.5" font-size="12" font-weight="600" fill="#1a1a1a">interpretation</text>
+<text class="dashboard-build-refresh-text" x="28" y="522.5" font-size="11" font-weight="400" fill="#6b6b6b">frequency,</text>
+<text class="dashboard-build-refresh-text" x="28" y="536.5" font-size="11" font-weight="400" fill="#6b6b6b">recipients</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-auto">
+<rect x="520" y="532" width="153" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-text" x="530" y="554" font-size="12" font-weight="600" fill="#1a1a1a">Schedule saved</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-proposed">
+<rect x="699" y="573.5" width="156" height="67" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-text" x="709" y="595.5" font-size="12" font-weight="600" fill="#1a1a1a">Picks up due</text>
+<text class="dashboard-build-refresh-text" x="709" y="611.5" font-size="12" font-weight="600" fill="#1a1a1a">schedules</text>
+<text class="dashboard-build-refresh-text" x="709" y="628.5" font-size="11" font-weight="400" fill="#6b6b6b">every hour</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-proposed">
+<rect x="699" y="670.5" width="156" height="67" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-text" x="709" y="692.5" font-size="12" font-weight="600" fill="#1a1a1a">Re-runs every tile&#x27;s</text>
+<text class="dashboard-build-refresh-text" x="709" y="708.5" font-size="12" font-weight="600" fill="#1a1a1a">SQL</text>
+<text class="dashboard-build-refresh-text" x="709" y="725.5" font-size="11" font-weight="400" fill="#6b6b6b">on the warehouse</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-proposed">
+<rect x="699" y="767.5" width="156" height="65" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-text" x="709" y="789.5" font-size="12" font-weight="600" fill="#1a1a1a">Interpretation agent</text>
+<text class="dashboard-build-refresh-text" x="709" y="806.5" font-size="11" font-weight="400" fill="#6b6b6b">reads the context and the</text>
+<text class="dashboard-build-refresh-text" x="709" y="820.5" font-size="11" font-weight="400" fill="#6b6b6b">figures, number guard</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-proposed">
+<rect x="881" y="824" width="141" height="51" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-text" x="891" y="846" font-size="12" font-weight="600" fill="#1a1a1a">Email with the link</text>
+<text class="dashboard-build-refresh-text" x="891" y="863" font-size="11" font-weight="400" fill="#6b6b6b">noreply@cauchy.io</text>
+</g>
+<g class="dashboard-build-refresh-card dashboard-build-refresh-proposed">
+<rect x="18" y="891" width="127" height="67" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-text" x="28" y="913" font-size="12" font-weight="600" fill="#1a1a1a">Opens the</text>
+<text class="dashboard-build-refresh-text" x="28" y="929" font-size="12" font-weight="600" fill="#1a1a1a">refreshed</text>
+<text class="dashboard-build-refresh-text" x="28" y="945" font-size="12" font-weight="600" fill="#1a1a1a">dashboard</text>
+</g>
+<text class="dashboard-build-refresh-label" x="244.92" y="96.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">asks in the app: CAU-2184</text>
+<text class="dashboard-build-refresh-label" x="423" y="196.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="dashboard-build-refresh-label" x="423" y="277.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">writes</text>
+<text class="dashboard-build-refresh-label" x="293.59" y="315" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">renders</text>
+<text class="dashboard-build-refresh-label" x="130.62" y="372.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">shows</text>
+<text class="dashboard-build-refresh-label" x="366.17" y="414" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">saves</text>
+<text class="dashboard-build-refresh-label" x="88.5" y="456.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">later</text>
+<text class="dashboard-build-refresh-label" x="366.17" y="502" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">saves</text>
+<text class="dashboard-build-refresh-label" x="721.74" y="543.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">reads</text>
+<text class="dashboard-build-refresh-label" x="784" y="659.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="dashboard-build-refresh-label" x="784" y="756.5" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">then</text>
+<text class="dashboard-build-refresh-label" x="898.63" y="794" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sends</text>
+<text class="dashboard-build-refresh-label" x="552.22" y="918.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">link</text>
+<g class="dashboard-build-refresh-legend">
+<rect x="8" y="986" width="24" height="13" rx="4" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="dashboard-build-refresh-legend-text" x="39" y="996" font-size="11" font-weight="400" fill="#6b6b6b">Automated: built and running on main</text>
+<rect x="264.48" y="986" width="24" height="13" rx="4" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="dashboard-build-refresh-legend-text" x="295.48" y="996" font-size="11" font-weight="400" fill="#6b6b6b">Proposed: planned, Linear key named</text>
+</g>
+</svg>
+</div>

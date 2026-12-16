@@ -1,0 +1,156 @@
+@import "@databricks/appkit-ui/styles.css";
+
+/*
+ * Book Desk. A banker's desk, not a dashboard: one surface, ink for text, tabular figures for
+ * every number, and the bank's own identity carried by type, accent and the sidebar. The tokens
+ * every desk shares are here; each bank's folder sets its surface, ink, type, accent, sidebar and
+ * chart colours in its ui/skin.css, under html[data-bank], with its fonts beside it (ui/public/fonts).
+ * Charts use the bank's primary for "ours", its secondary and greys for the rest, and red only for
+ * money that is late or lost. Components read the tokens and never a bank's value.
+ */
+
+/* Tailwind finds the classes in the shared UI and in every bank's folder (a bank's build has its own Vite root). */
+@source "./";
+@source "../apps/*/ui/**/*.{ts,tsx,html}";
+
+/* The desk is light whatever the OS prefers. AppKit keys its dark theme on :root:not(.light); the
+   app adds .light to <html> before first paint, so only the light token set is defined here.
+   What is common to every desk sits in :root; each bank's ui/skin.css sets surface, ink, type,
+   accent, sidebar and chart colours. */
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --primary: var(--bank-accent);
+  --ring: var(--bank-accent);
+
+  /* Semantic: late or lost money, something to watch, something that improved */
+  --destructive: oklch(0.5 0.17 28);
+  --destructive-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.62 0.14 70);
+  --warning-foreground: oklch(0.2 0.03 70);
+  --success: oklch(0.5 0.11 155);
+  --success-foreground: oklch(0.99 0 0);
+
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-primary: var(--bank-accent);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: var(--bank-accent);
+
+  /* Chart colours are hex because ECharts draws to canvas and cannot parse oklch.
+     cat-1 is the bank's primary ("ours"), cat-2 its secondary; the rest are restrained. */
+  --chart-accent: var(--bank-chart-accent);
+  --chart-bad: #b5411f;
+  --chart-warn: #b7791f;
+  --chart-good: #3b7a57;
+  --chart-cat-1: var(--chart-accent);
+  --chart-cat-2: var(--chart-ink);
+  --chart-cat-3: var(--chart-muted);
+  --chart-tooltip-bg: #ffffff;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1;
+}
+
+/* Page questions carry the bank's headline face; everything below them stays in the text face. */
+h1 {
+  font-family: var(--font-display);
+}
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Every number on the desk lines up */
+.num,
+table,
+.kpi-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one display size: a KPI value. Headings follow the four-role scale (2xl / base / sm / xs). */
+.kpi-value {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rule {
+  border-top: 1px solid var(--border);
+}
+.accent-rail {
+  border-left: 3px solid var(--bank-accent);
+}
+.sidebar-rail {
+  border-left: 3px solid var(--sidebar-rail);
+}
+.text-sidebar-muted {
+  color: var(--sidebar-muted);
+}
+
+/* Landing page: the band behind the bank's question, and the navigation tiles */
+.brand-band {
+  background: var(--bank-band);
+  color: var(--bank-band-foreground);
+  border-bottom: 1px solid var(--border);
+}
+.brand-band .muted {
+  color: var(--bank-band-muted);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.tile:hover {
+  border-color: var(--bank-accent-2);
+  box-shadow: inset 3px 0 0 var(--bank-accent);
+}
+.tile:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.tile-icon {
+  color: var(--muted-foreground);
+}
+.tile:hover .tile-icon {
+  color: var(--bank-accent);
+}
+
+/* Keyboard focus is visible on everything interactive */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over every animation token */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: same */
+    transition: none !important;
+  }
+}

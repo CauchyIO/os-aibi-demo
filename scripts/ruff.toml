@@ -1,0 +1,3 @@
+# The script and its tests share the generator's ruff settings (src/bankgen) (line length, rule set) until the root
+# pyproject.toml exists (CAU-2165); ruff reads the nearest config, and scripts/ had none.
+extend = "../src/bankgen/pyproject.toml"

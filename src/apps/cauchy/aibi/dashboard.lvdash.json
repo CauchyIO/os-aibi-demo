@@ -1,0 +1,1350 @@
+{
+  "datasets": [
+    {
+      "name": "deposits_book",
+      "displayName": "Deposit book by product and month",
+      "queryLines": [
+        "SELECT q.*,\n",
+        "       CAST(q.month || '-01' AS DATE) AS month_date\n",
+        "FROM (\n",
+        "SELECT month, product,\n",
+        "       ROUND(SUM(end_balance)) AS balance,\n",
+        "       ROUND(SUM(interest_paid)) AS interest_paid,\n",
+        "       SUM(accounts) AS accounts\n",
+        "FROM v_monthly_deposits\n",
+        "WHERE month BETWEEN '2024-10' AND '2026-09'\n",
+        "GROUP BY ALL\n",
+        "ORDER BY 1, 2\n",
+        ") q\n"
+      ],
+      "columns": [
+        {
+          "displayName": "cost_rate",
+          "description": "Interest paid over month-end balance, annualised, in percent",
+          "expression": "SUM(`interest_paid`) * 1200 / SUM(`balance`)"
+        }
+      ]
+    },
+    {
+      "name": "deposit_flows",
+      "displayName": "Net flow by product and month",
+      "queryLines": [
+        "SELECT q.*,\n",
+        "       CAST(q.month || '-01' AS DATE) AS month_date,\n",
+        "       CASE q.product WHEN 'savings' THEN 'Savings' WHEN 'payment' THEN 'Payment account' WHEN 'bank_annuity' THEN 'Bank annuity' WHEN 'investment' THEN 'Investment' ELSE q.product END AS product_label\n",
+        "FROM (\n",
+        "SELECT b.month, a.product, ROUND(SUM(b.net_flow)) AS net_flow, ROUND(SUM(b.end_balance)) AS end_balance,\n",
+        "       COUNT(*) AS accounts\n",
+        "FROM account_balances_monthly b JOIN accounts a ON a.account_id = b.account_id\n",
+        "GROUP BY ALL\n",
+        "ORDER BY 1, 2\n",
+        ") q\n"
+      ]
+    },
+    {
+      "name": "savings_gap",
+      "displayName": "Savings net flow against the two rates",
+      "queryLines": [
+        "SELECT q.*,\n",
+        "       CAST(q.month || '-01' AS DATE) AS month_date\n",
+        "FROM (\n",
+        "SELECT f.month, ROUND(f.net_flow) AS net_flow, s.rate_pct AS savings_rate, m.rate_pct AS market_rate,\n",
+        "       ROUND(m.rate_pct - s.rate_pct, 2) AS rate_gap\n",
+        "FROM (\n",
+        "  SELECT b.month, SUM(b.net_flow) AS net_flow\n",
+        "  FROM account_balances_monthly b JOIN accounts a ON a.account_id = b.account_id\n",
+        "  WHERE a.product = 'savings' GROUP BY 1\n",
+        ") f\n",
+        "JOIN interest_rates s ON s.month = f.month AND s.rate_key = 'savings'\n",
+        "JOIN interest_rates m ON m.month = f.month AND m.rate_key = 'market_savings'\n",
+        "ORDER BY 1\n",
+        ") q\n"
+      ]
+    },
+    {
+      "name": "rates",
+      "displayName": "Rates by month",
+      "queryLines": [
+        "SELECT q.*,\n",
+        "       CAST(q.month || '-01' AS DATE) AS month_date,\n",
+        "       CASE q.rate_key WHEN 'savings' THEN 'Cauchy savings' WHEN 'market_savings' THEN 'Competitor savings rate' WHEN 'ecb_dfr' THEN 'ECB deposit facility' WHEN 'annuity' THEN 'Cauchy bank annuity' WHEN 'mortgage_10y' THEN '10-year mortgage' ELSE q.rate_key END AS rate_key_label\n",
+        "FROM (\n",
+        "SELECT month, rate_key, rate_pct, is_policy_rate\n",
+        "FROM interest_rates\n",
+        "ORDER BY 1, 2\n",
+        ") q\n"
+      ]
+    },
+    {
+      "name": "io_cohort",
+      "displayName": "Interest-only lending by maturity and age at maturity",
+      "queryLines": [
+        "SELECT CASE WHEN l.age_at_maturity >= 67 THEN 'past pension age at maturity' ELSE 'working age at maturity' END AS cohort,\n",
+        "       CASE WHEN l.maturity_date <= DATE '2032-12-31' THEN 'by 2032'\n",
+        "            WHEN l.maturity_date <= DATE '2038-12-31' THEN '2033 to 2038'\n",
+        "            WHEN l.maturity_date <= DATE '2045-12-31' THEN '2039 to 2045' ELSE 'after 2045' END AS maturity_period,\n",
+        "       COUNT(*) AS loans, ROUND(SUM(m.outstanding_balance)) AS exposure\n",
+        "FROM loans l JOIN loan_balances_monthly m ON m.loan_id = l.loan_id AND m.month = '2026-09'\n",
+        "WHERE l.product = 'mortgage' AND l.is_interest_only AND m.outstanding_balance > 0\n",
+        "GROUP BY ALL\n",
+        "ORDER BY 2, 1\n"
+      ]
+    },
+    {
+      "name": "io_tiers",
+      "displayName": "The interest-only affordability tiers",
+      "queryLines": [
+        "WITH rate AS (SELECT rate_pct FROM interest_rates WHERE rate_key = 'mortgage_10y' AND month = '2026-09'),\n",
+        "bal AS (SELECT loan_id, outstanding_balance FROM loan_balances_monthly WHERE month = '2026-09'),\n",
+        "tested AS (\n",
+        "  SELECT l.loan_id, l.fixed_rate_period_end, b.outstanding_balance,\n",
+        "         b.outstanding_balance * (rate.rate_pct / 100) / NULLIF(l.income_at_maturity, 0) AS interest_to_income,\n",
+        "         12 * b.outstanding_balance * (rate.rate_pct / 1200) / (1 - POWER(1 + rate.rate_pct / 1200, -360)) / NULLIF(l.income_at_maturity, 0) AS annuity_30y_to_income,\n",
+        "         12 * b.outstanding_balance * (rate.rate_pct / 1200) / (1 - POWER(1 + rate.rate_pct / 1200, -180)) / NULLIF(l.income_at_maturity, 0) AS payment_to_income\n",
+        "  FROM loans l JOIN bal b ON b.loan_id = l.loan_id CROSS JOIN rate\n",
+        "  WHERE l.product = 'mortgage' AND l.is_interest_only AND l.matures_after_pension_age AND l.maturity_date <= DATE '2040-12-31'\n",
+        "    AND b.outstanding_balance > 0\n",
+        ")\n",
+        "SELECT COUNT(*) AS tested,\n",
+        "       ROUND(SUM(outstanding_balance)) AS tested_balance,\n",
+        "       SUM(CASE WHEN interest_to_income > 0.3 THEN 1 ELSE 0 END) AS failing_interest_only,\n",
+        "       ROUND(SUM(CASE WHEN interest_to_income > 0.3 THEN outstanding_balance ELSE 0 END)) AS failing_interest_only_balance,\n",
+        "       SUM(CASE WHEN annuity_30y_to_income > 0.3 THEN 1 ELSE 0 END) AS failing_annuity_30y,\n",
+        "       ROUND(SUM(CASE WHEN annuity_30y_to_income > 0.3 THEN outstanding_balance ELSE 0 END)) AS failing_annuity_30y_balance,\n",
+        "       SUM(CASE WHEN payment_to_income > 0.3 THEN 1 ELSE 0 END) AS failing,\n",
+        "       ROUND(SUM(CASE WHEN payment_to_income > 0.3 THEN outstanding_balance ELSE 0 END)) AS failing_balance,\n",
+        "       SUM(CASE WHEN payment_to_income > 0.5 THEN 1 ELSE 0 END) AS failing_above_50,\n",
+        "       SUM(CASE WHEN payment_to_income > 0.3 AND fixed_rate_period_end IS NOT NULL\n",
+        "                 AND substr(CAST(fixed_rate_period_end AS STRING), 1, 7) > '2026-09'\n",
+        "                 AND fixed_rate_period_end <= CAST('2026-09' || '-01' AS DATE) + INTERVAL 24 MONTH THEN 1 ELSE 0 END) AS failing_reset_24m\n",
+        "FROM tested\n"
+      ]
+    },
+    {
+      "name": "io_affordability",
+      "displayName": "Interest-only borrowers past pension age at maturity, the affordability test",
+      "queryLines": [
+        "WITH rate AS (SELECT rate_pct FROM interest_rates WHERE rate_key = 'mortgage_10y' AND month = '2026-09'),\n",
+        "bal AS (SELECT loan_id, outstanding_balance, interest_rate_pct FROM loan_balances_monthly WHERE month = '2026-09')\n",
+        "SELECT l.loan_id, c.customer_id, c.first_name, c.last_name, c.age, l.age_at_maturity, r.region_name,\n",
+        "       COALESCE(p.partner_name, 'no intermediary on record') AS intermediary,\n",
+        "       ROUND(b.outstanding_balance) AS outstanding, l.maturity_date, l.energy_label, l.current_ltv,\n",
+        "       b.interest_rate_pct AS current_coupon_pct, l.fixed_rate_period_end,\n",
+        "       ROUND(l.income_at_maturity) AS income_at_maturity,\n",
+        "       ROUND(12 * b.outstanding_balance * (rate.rate_pct / 1200) / (1 - POWER(1 + rate.rate_pct / 1200, -180))) AS annual_payment_after_conversion,\n",
+        "       ROUND(12 * b.outstanding_balance * (rate.rate_pct / 1200) / (1 - POWER(1 + rate.rate_pct / 1200, -180)) / NULLIF(l.income_at_maturity, 0), 3) AS payment_to_income\n",
+        "FROM loans l\n",
+        "JOIN bal b ON b.loan_id = l.loan_id\n",
+        "JOIN customers c ON c.customer_id = l.customer_id\n",
+        "JOIN regions r ON r.region_id = c.region_id\n",
+        "LEFT JOIN partners p ON p.partner_id = c.partner_id\n",
+        "CROSS JOIN rate\n",
+        "WHERE l.product = 'mortgage' AND l.is_interest_only AND l.matures_after_pension_age AND l.maturity_date <= DATE '2040-12-31'\n",
+        "  AND b.outstanding_balance > 0\n",
+        "ORDER BY payment_to_income DESC\n",
+        "LIMIT 500\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "savings",
+      "displayName": "Savings outflow",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "savings-00-text",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Did the savings rate cut earn its margin, or did it cost the relationships?\n",
+                "\n",
+                "Net flow against Cauchy's savings rate, the competitor's and the ECB's, and what savings cost Cauchy, October 2024 to September 2026: the same saved queries as the Book Desk app's deposits page. The ECB deposit facility follows the published 2026 path (2.25% from June 2026, 2.50% from 16 September 2026); Cauchy's and the competitor's savings rates are synthetic and hold at 1.20% and 1.75% through the 2026 rises.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-01-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "deposits_book",
+                  "fields": [
+                    {
+                      "name": "sum(balance)",
+                      "expression": "SUM(`balance`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`month` = '2026-09' AND `product` <> 'investment'"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(balance)",
+                  "displayName": "Funding on deposit",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "EUR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Funding on deposit",
+                "showDescription": true,
+                "description": "Month-end balance, September 2026; investment balances left out (securities, not funding)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-02-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "deposit_flows",
+                  "fields": [
+                    {
+                      "name": "avg(net_flow)",
+                      "expression": "AVG(`net_flow`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`product` = 'savings' AND `month` >= '2026-07'"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(net_flow)",
+                  "displayName": "Savings net flow, monthly mean",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "EUR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Savings net flow, monthly mean",
+                "showDescription": true,
+                "description": "July 2026 to September 2026, interest excluded"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-03-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "deposits_book",
+                  "fields": [
+                    {
+                      "name": "measure(cost_rate)",
+                      "expression": "MEASURE(`cost_rate`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`month` = '2026-09' AND `product` = 'savings'"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(cost_rate)",
+                  "displayName": "What savings cost Cauchy",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "What savings cost Cauchy",
+                "showDescription": true,
+                "description": "Interest paid over balance, annualised, September 2026"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-04-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "savings_gap",
+                  "fields": [
+                    {
+                      "name": "max(rate_gap)",
+                      "expression": "MAX(`rate_gap`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(rate_gap)",
+                  "displayName": "Widest gap to the market",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} pp"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Widest gap to the market",
+                "showDescription": true,
+                "description": "Competitor savings rate minus Cauchy's, the widest month"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-05-line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "savings_gap",
+                  "fields": [
+                    {
+                      "name": "month_date",
+                      "expression": "`month_date`"
+                    },
+                    {
+                      "name": "sum(net_flow)",
+                      "expression": "SUM(`net_flow`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "EUR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
+                  "fieldName": "sum(net_flow)",
+                  "displayName": "Net flow"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Savings net flow per month",
+                "showDescription": true,
+                "description": "Money in minus money out of savings, interest excluded"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-06-line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rates",
+                  "fields": [
+                    {
+                      "name": "month_date",
+                      "expression": "`month_date`"
+                    },
+                    {
+                      "name": "max(rate_pct)",
+                      "expression": "MAX(`rate_pct`)"
+                    },
+                    {
+                      "name": "rate_key_label",
+                      "expression": "`rate_key_label`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`rate_key` IN ('savings', 'market_savings', 'ecb_dfr')"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "fieldName": "max(rate_pct)",
+                  "displayName": "Rate"
+                },
+                "color": {
+                  "fieldName": "rate_key_label",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Cauchy savings",
+                        "color": "#f24b37"
+                      },
+                      {
+                        "value": "Competitor savings rate",
+                        "color": "#1a1a1a"
+                      },
+                      {
+                        "value": "ECB deposit facility",
+                        "color": "#8d8d8d"
+                      }
+                    ]
+                  },
+                  "displayName": "Rate"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cauchy's savings rate against the competitor's and the ECB's",
+                "showDescription": true,
+                "description": "Percent per year, month by month; the ECB rate on the published 2026 path, the savings rates synthetic"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-07-line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "deposits_book",
+                  "fields": [
+                    {
+                      "name": "month_date",
+                      "expression": "`month_date`"
+                    },
+                    {
+                      "name": "measure(cost_rate)",
+                      "expression": "MEASURE(`cost_rate`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`product` = 'savings'"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "fieldName": "measure(cost_rate)",
+                  "displayName": "Cost of savings"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "What savings cost Cauchy per month",
+                "showDescription": true,
+                "description": "Interest paid over month-end balance, annualised, in percent"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "savings-08-line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "deposit_flows",
+                  "fields": [
+                    {
+                      "name": "month_date",
+                      "expression": "`month_date`"
+                    },
+                    {
+                      "name": "sum(net_flow)",
+                      "expression": "SUM(`net_flow`)"
+                    },
+                    {
+                      "name": "product_label",
+                      "expression": "`product_label`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "filters": [
+                    {
+                      "expression": "`product` <> 'investment'"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "month_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "EUR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
+                  "fieldName": "sum(net_flow)",
+                  "displayName": "Net flow"
+                },
+                "color": {
+                  "fieldName": "product_label",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Savings",
+                        "color": "#f24b37"
+                      },
+                      {
+                        "value": "Payment account",
+                        "color": "#1a1a1a"
+                      },
+                      {
+                        "value": "Bank annuity",
+                        "color": "#8d8d8d"
+                      }
+                    ]
+                  },
+                  "displayName": "Product"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net flow per month by product",
+                "showDescription": true,
+                "description": "Interest excluded, investment left out; savings carries Cauchy's colour"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 11,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "interest_only",
+      "displayName": "Interest-only cohort",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "interest_only-00-text",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Which mortgage borrowers need a conversation before the loan does, and which can stay interest-only?\n",
+                "\n",
+                "Interest-only (aflossingsvrij) loans on the book at September 2026 whose borrower is past pension age at maturity, maturing by 2040, in three tiers at the 10-year mortgage rate of September 2026 and a flat 30% payment-to-income proxy: cannot carry the interest alone, cannot carry a 30-year annuity, cannot carry a 15-year annuity (the outreach list). Income at maturity is modelled (70% of current income, 60% for business customers, at least a state-pension floor), so the list is a prioritisation, not a file-level test.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-01-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_tiers",
+                  "fields": [
+                    {
+                      "name": "max(tested)",
+                      "expression": "MAX(`tested`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(tested)",
+                  "displayName": "On the book, past pension age at maturity",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "On the book, past pension age at maturity",
+                "showDescription": true,
+                "description": "Interest-only, maturing by 2040, September 2026"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-02-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_tiers",
+                  "fields": [
+                    {
+                      "name": "max(failing_interest_only)",
+                      "expression": "MAX(`failing_interest_only`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(failing_interest_only)",
+                  "displayName": "Cannot carry the interest alone",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cannot carry the interest alone",
+                "showDescription": true,
+                "description": "Interest above 30% of income at maturity"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-03-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_tiers",
+                  "fields": [
+                    {
+                      "name": "max(failing_annuity_30y)",
+                      "expression": "MAX(`failing_annuity_30y`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(failing_annuity_30y)",
+                  "displayName": "Cannot carry a 30-year annuity",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cannot carry a 30-year annuity",
+                "showDescription": true,
+                "description": "Above 30% of income at maturity"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-04-counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_tiers",
+                  "fields": [
+                    {
+                      "name": "max(failing)",
+                      "expression": "MAX(`failing`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(failing)",
+                  "displayName": "Outreach list",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Outreach list",
+                "showDescription": true,
+                "description": "A 15-year annuity above 30% of income at maturity"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 3,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-05-table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_tiers",
+                  "fields": [
+                    {
+                      "name": "tested_balance",
+                      "expression": "`tested_balance`"
+                    },
+                    {
+                      "name": "failing_interest_only_balance",
+                      "expression": "`failing_interest_only_balance`"
+                    },
+                    {
+                      "name": "failing_annuity_30y_balance",
+                      "expression": "`failing_annuity_30y_balance`"
+                    },
+                    {
+                      "name": "failing_balance",
+                      "expression": "`failing_balance`"
+                    },
+                    {
+                      "name": "failing_above_50",
+                      "expression": "`failing_above_50`"
+                    },
+                    {
+                      "name": "failing_reset_24m",
+                      "expression": "`failing_reset_24m`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "tested_balance",
+                    "displayName": "On the book",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "failing_interest_only_balance",
+                    "displayName": "Interest alone fails",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "failing_annuity_30y_balance",
+                    "displayName": "30-year annuity fails",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "failing_balance",
+                    "displayName": "Outreach list",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "failing_above_50",
+                    "displayName": "Outreach list above 50%"
+                  },
+                  {
+                    "fieldName": "failing_reset_24m",
+                    "displayName": "Outreach list with a rate reset within 24 months"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "The tiers and their balance",
+                "showDescription": true,
+                "description": "Outstanding balance at September 2026; the last two columns count the outreach list"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-06-bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_cohort",
+                  "fields": [
+                    {
+                      "name": "maturity_period",
+                      "expression": "`maturity_period`"
+                    },
+                    {
+                      "name": "sum(exposure)",
+                      "expression": "SUM(`exposure`)"
+                    },
+                    {
+                      "name": "cohort",
+                      "expression": "`cohort`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "EUR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
+                  "fieldName": "sum(exposure)",
+                  "displayName": "Original amount"
+                },
+                "y": {
+                  "fieldName": "maturity_period",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "by 2032",
+                        "2033 to 2038",
+                        "2039 to 2045",
+                        "after 2045"
+                      ]
+                    }
+                  },
+                  "displayName": "Maturity"
+                },
+                "color": {
+                  "fieldName": "cohort",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "past pension age at maturity",
+                        "color": "#b5411f"
+                      },
+                      {
+                        "value": "working age at maturity",
+                        "color": "#1a1a1a"
+                      }
+                    ]
+                  },
+                  "displayName": "Age at maturity"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Interest-only lending by maturity period",
+                "showDescription": true,
+                "description": "Original amount of every interest-only loan in the data, repaid ones included, by the borrower's age at maturity"
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "interest_only-07-table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "io_affordability",
+                  "fields": [
+                    {
+                      "name": "customer_id",
+                      "expression": "`customer_id`"
+                    },
+                    {
+                      "name": "last_name",
+                      "expression": "`last_name`"
+                    },
+                    {
+                      "name": "payment_to_income",
+                      "expression": "`payment_to_income`"
+                    },
+                    {
+                      "name": "income_at_maturity",
+                      "expression": "`income_at_maturity`"
+                    },
+                    {
+                      "name": "outstanding",
+                      "expression": "`outstanding`"
+                    },
+                    {
+                      "name": "current_ltv",
+                      "expression": "`current_ltv`"
+                    },
+                    {
+                      "name": "maturity_date",
+                      "expression": "`maturity_date`"
+                    },
+                    {
+                      "name": "age_at_maturity",
+                      "expression": "`age_at_maturity`"
+                    },
+                    {
+                      "name": "fixed_rate_period_end",
+                      "expression": "`fixed_rate_period_end`"
+                    },
+                    {
+                      "name": "energy_label",
+                      "expression": "`energy_label`"
+                    },
+                    {
+                      "name": "intermediary",
+                      "expression": "`intermediary`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "filters": [
+                    {
+                      "expression": "`payment_to_income` > 0.3"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "customer_id",
+                    "displayName": "Customer"
+                  },
+                  {
+                    "fieldName": "last_name",
+                    "displayName": "Name"
+                  },
+                  {
+                    "fieldName": "payment_to_income",
+                    "displayName": "Payment to income",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "income_at_maturity",
+                    "displayName": "Income at maturity",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "outstanding",
+                    "displayName": "Outstanding",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "EUR",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "current_ltv",
+                    "displayName": "Current LTV",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "maturity_date",
+                    "displayName": "Matures"
+                  },
+                  {
+                    "fieldName": "age_at_maturity",
+                    "displayName": "Age at maturity"
+                  },
+                  {
+                    "fieldName": "fixed_rate_period_end",
+                    "displayName": "Fixed until"
+                  },
+                  {
+                    "fieldName": "energy_label",
+                    "displayName": "Energy label"
+                  },
+                  {
+                    "fieldName": "intermediary",
+                    "displayName": "Intermediary"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Outreach list, highest payment-to-income first",
+                "showDescription": true,
+                "description": "A 15-year annuity above 30% of modelled income at maturity; 'direct' means no adviser on file in the data; synthetic customers"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#f6f5f3",
+        "dark": "#1f272d"
+      },
+      "widgetBackgroundColor": {
+        "light": "#ffffff",
+        "dark": "#11171c"
+      },
+      "widgetBorderColor": {
+        "light": "#e0dfdd",
+        "dark": "#11171c"
+      },
+      "fontColor": {
+        "light": "#1a1a1a",
+        "dark": "#e8ecf0"
+      },
+      "selectionColor": {
+        "light": "#f24b37",
+        "dark": "#f24b37"
+      },
+      "visualizationColors": [
+        "#f24b37",
+        "#1a1a1a",
+        "#8d8d8d",
+        "#cac7c7",
+        "#4881be",
+        "#538b4c",
+        "#7caad6",
+        "#404040"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

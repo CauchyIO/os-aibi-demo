@@ -1,0 +1,45 @@
+{
+  "spec_version": 1,
+  "profile": "cauchy",
+  "title": "The scam cases of this month, largest first",
+  "question": "Which scam cases did we open this month?",
+  "tiles": [
+    {
+      "tile_id": "scam_cases",
+      "title": "Phishing and bank-helpdesk scam cases opened this month",
+      "chart": "table",
+      "query_key": "fraud_cases_in_month",
+      "parameters": { "month": "{as_of}", "family": "scam", "limit": 25 },
+      "encoding": { "columns": ["case_id", "last_name", "product", "fraud_type", "amount", "loss_amount", "detected_by"] },
+      "format": { "unit": "text", "column_units": { "amount": "money", "loss_amount": "money" } },
+      "max_rows": 25,
+      "provenance": {
+        "written_by": "user",
+        "author": "victor@cauchy.io",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["fraud_cases_in_month"],
+        "built_as_of": "2026-09"
+      },
+      "context": {
+        "computed": "Every fraud case of the scam family opened in the month, ordered by amount.",
+        "columns": ["case_id", "last_name", "product", "fraud_type", "amount", "loss_amount", "detected_by"],
+        "window": "The run's month only.",
+        "unit": "One row per case; amount and loss in the bank's currency.",
+        "direction": "neither",
+        "how_to_read": "A case stays on the list for the month it was opened; a shorter list is not by itself a quieter month.",
+        "caveats": ["At most 25 cases are shown."]
+      }
+    }
+  ],
+  "layout": [{ "tiles": ["scam_cases"] }],
+  "context": {
+    "purpose": "For the fraud analyst following the scam wave on payment accounts: the cases to review this month.",
+    "how_to_read": "Start at the top: the largest cases.",
+    "caveats": []
+  },
+  "provenance": {
+    "written_by": "user",
+    "author": "victor@cauchy.io",
+    "built_at": "2026-10-19T20:00:00.000Z"
+  }
+}

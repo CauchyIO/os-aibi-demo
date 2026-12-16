@@ -1,0 +1,30 @@
+# The fraud-ring demo's overlay on acc (CAU-2332, design: docs/fraud-ring-explorer-prototype.md): a
+# schema `fraud_overlay` in Cauchy Bank's catalog, beside the book it extends. It holds the receiving side of
+# Cauchy Bank's fraud that the synthetic book leaves out: the seeded mule accounts, where each fraudulent
+# payment went, and the payments into the ring nobody has reported. The overlay script
+# (src/demos/ontobricks-fraud/build_overlay.py, CAU-2333) writes the tables; the OntoBricks
+# playground app reads them, with the book, to build its knowledge graph.
+#
+# Why a schema of its own, not `cauchy`: the Book Desk's dashboards, Genie space and Ask surface read every
+# table of the data schema (resources/aibi.yml, src/bookdesk/genie/schema.py), and the overlay is not
+# bank data; here it stays out of their sight.
+#
+# Who reads and writes: the person who builds the demo creates and rewrites the tables (CREATE TABLE,
+# MODIFY); the OntoBricks app principal reads them, as OntoBricks runs every data query as its app;
+# the target's account group reads them, as on the `traces` schemas. Reading also needs USE CATALOG on
+# `book_desk_cauchy`, which each of them already holds. The direct engine sets a schema's grants as listed
+# and revokes any other principal's, so every grant the schema needs is listed here.
+resources:
+  schemas:
+    fraud_overlay_cauchy:
+      catalog_name: book_desk_cauchy
+      name: fraud_overlay
+      comment: "The fraud-ring demo's overlay on Cauchy Bank's book: seeded mule accounts and the payments that reach them, synthetic (resources/fraud_overlay.yml)"
+      # account groups and principals only: the workspace-local `admins` group cannot hold a Unity Catalog grant
+      grants:
+        - principal: CauchyAdmin
+          privileges: [USE_SCHEMA, SELECT]
+        - principal: pablo@cauchy.io
+          privileges: [USE_SCHEMA, CREATE_TABLE, SELECT, MODIFY]
+        - principal: ${var.ontobricks_playground_application_id}
+          privileges: [USE_SCHEMA, SELECT]

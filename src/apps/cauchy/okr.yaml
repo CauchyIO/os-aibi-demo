@@ -1,0 +1,1083 @@
+# Fictional Cauchy Bank objectives. Baselines use its seeded synthetic book.
+bank: cauchy
+written: '2026-10-19'
+report:
+  recipients:
+  - victor@cauchy.io
+  app_url: https://book-desk-cauchy-971256932836835.15.azure.databricksapps.com
+  timezone: Europe/Amsterdam
+  style:
+    paper: '#f6f5f3'
+    ink: '#1a1a1a'
+    muted: '#6d6d6d'
+    rule: '#e0dfdd'
+    band: '#fff0e9'
+    heading_font: '''Segoe UI'', ''Helvetica Neue'', Arial, sans-serif'
+    body_font: '''Segoe UI'', ''Helvetica Neue'', Arial, sans-serif'
+domains:
+- domain: deposits
+  title: Deposits and margin
+  page: /deposits
+  objective: 'By September 2027 the savings book funds the mortgage book at a rate below the market without losing
+    primary-bank relationships: savings balances are back above the pre-cut level, the cost of deposits (investment
+    balances excluded) stays under 1,60% with the ECB at 2,50%, and no single rate step moves more than 0,4% of
+    the savings book in a month.'
+  impediments:
+  - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+  key_results:
+  - key: kr1
+    title: Savings net flow, average of the last three months
+    unit: money
+    direction: higher
+    baseline:
+      value: -574479.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: -300000
+    - horizon: 2027-12
+      value: 0
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: -300000
+      breached_at: -900000
+    formula:
+      kind: measure
+      query: deposit_net_flow_by_product_month
+      month_column: month
+      filters:
+      - column: product
+        equals: savings
+      measure:
+        column: net_flow
+        aggregate: mean
+      window:
+        kind: last_months
+        months: 3
+    caveats:
+    - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+    how_to_read: Compare savings net flow, average of the last three months with the baseline and the target for
+      the selected period.
+    agent: deposit_outflow_watch
+  - key: kr2
+    title: Savings rate gap to the competitor
+    unit: points
+    digits: 2
+    direction: lower
+    baseline:
+      value: 0.55
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.45
+    - horizon: 2027-12
+      value: 0.35
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 0.45
+      breached_at: 0.6
+    formula:
+      kind: measure
+      query: savings_flow_vs_rate_gap
+      month_column: month
+      measure:
+        column: rate_gap
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+    how_to_read: Compare savings rate gap to the competitor with the baseline and the target for the selected period.
+    agent: rate_gap_watch
+  - key: kr3
+    title: Cost of deposits, annualised, investment balances excluded
+    unit: points
+    digits: 2
+    direction: lower
+    baseline:
+      value: 1.4281538084114853
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 1.5
+    - horizon: 2027-12
+      value: 1.6
+    status_rule:
+      kind: threshold
+      months: 3
+      judge: each
+      on_track_at: 1.5
+      breached_at: 1.8
+    formula:
+      kind: ratio
+      query: deposits_by_product_month
+      month_column: month
+      filters:
+      - column: product
+        not_in:
+        - investment
+      numerator:
+        column: interest_paid
+      denominator:
+        column: balance
+      window:
+        kind: point
+      scale: 1200
+    caveats:
+    - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+    how_to_read: Compare cost of deposits, annualised, investment balances excluded with the baseline and the target
+      for the selected period.
+  - key: kr4
+    title: Share of savings held by payment-account holders
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.154
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.16
+    - horizon: 2027-12
+      value: 0.22
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.01
+    formula:
+      kind: measure
+      query: savings_tier_cost_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      filters:
+      - column: tier
+        equals: transactional-account holders
+      measure:
+        column: share_of_savings
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+    how_to_read: Compare share of savings held by payment-account holders with the baseline and the target for the
+      selected period.
+  - key: kr5
+    title: Balance kept by the accounts that moved money out in the rate-cut months
+    unit: money
+    direction: higher
+    baseline:
+      value: 17861171.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 18200000
+    - horizon: 2027-12
+      value: 32100000
+    status_rule:
+      kind: threshold
+      months: 3
+      judge: each
+      on_track_at: 17900000
+      breached_at: 17300000
+    formula:
+      kind: measure
+      query: outflow_movers_balance_by_month
+      parameters:
+        month_from: 2025-11
+        month_to: 2026-01
+        as_of: '{as_of}'
+        product: savings
+      month_column: month
+      measure:
+        column: balance_now
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Retaining savings can raise funding costs. Compare flows with the competitor rate gap.
+    how_to_read: Compare balance kept by the accounts that moved money out in the rate-cut months with the baseline
+      and the target for the selected period.
+    agent: deposit_outflow_watch
+- domain: loans
+  title: Loans and credit
+  page: /loans
+  objective: Grow the mortgage book without adding credit cost, and move every interest-only borrower who cannot
+    carry the loan at maturity to an advised, affordable structure before their fixed-rate reset, not after.
+  impediments:
+  - Review delinquency alongside scheduled rate resets and borrower affordability.
+  key_results:
+  - key: kr1
+    title: Mortgage balance 30 or more days past due, trailing twelve months
+    unit: share
+    digits: 2
+    direction: lower
+    baseline:
+      value: 0.002134007014316748
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.003
+    - horizon: 2027-12
+      value: 0.0025
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 0.003
+      breached_at: 0.005
+    formula:
+      kind: ratio
+      query: delinquency_by_origin_product_month
+      month_column: month
+      filters:
+      - column: product
+        equals: mortgage
+      numerator:
+        column: delinquent
+      denominator:
+        column: balance
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Review delinquency alongside scheduled rate resets and borrower affordability.
+    how_to_read: Compare mortgage balance 30 or more days past due, trailing twelve months with the baseline and
+      the target for the selected period.
+  - key: kr2
+    title: Charge-offs in basis points of the average book, trailing twelve months
+    unit: bps
+    digits: 1
+    direction: lower
+    baseline:
+      value: 7.865338508995901
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 12
+    - horizon: 2027-12
+      value: 5
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 12
+      breached_at: 20
+    formula:
+      kind: ratio
+      query: loans_by_product_month
+      month_column: month
+      numerator:
+        column: charged_off
+        aggregate: sum
+      denominator:
+        column: balance
+        aggregate: mean
+      window:
+        kind: last_months
+        months: 12
+      scale: 10000
+    caveats:
+    - Review delinquency alongside scheduled rate resets and borrower affordability.
+    how_to_read: Compare charge-offs in basis points of the average book, trailing twelve months with the baseline
+      and the target for the selected period.
+  - key: kr3
+    title: Balance with interest-only borrowers who cannot carry a 30-year annuity at maturity
+    unit: money
+    direction: lower
+    baseline:
+      value: 13935700.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 11500000
+    - horizon: 2027-12
+      value: 6500000
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 600000
+    formula:
+      kind: measure
+      query: interest_only_affordability_summary_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      measure:
+        column: failing_annuity_30y_balance
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Review delinquency alongside scheduled rate resets and borrower affordability.
+    how_to_read: Compare balance with interest-only borrowers who cannot carry a 30-year annuity at maturity with
+      the baseline and the target for the selected period.
+    agent: interest_only_affordability_watch
+  - key: kr4
+    title: Consumer loan balance 30 or more days past due, trailing twelve months
+    unit: share
+    digits: 2
+    direction: lower
+    baseline:
+      value: 0.020565383034157687
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.02
+    - horizon: 2027-12
+      value: 0.0175
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 0.02
+      breached_at: 0.03
+    formula:
+      kind: ratio
+      query: delinquency_by_origin_product_month
+      month_column: month
+      filters:
+      - column: product
+        equals: consumer_loan
+      numerator:
+        column: delinquent
+      denominator:
+        column: balance
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Review delinquency alongside scheduled rate resets and borrower affordability.
+    how_to_read: Compare consumer loan balance 30 or more days past due, trailing twelve months with the baseline
+      and the target for the selected period.
+- domain: primary-bank
+  title: Primary bank
+  page: /primary-bank
+  objective: 'Make Cauchy the main bank for the customers who already hold their mortgage or savings with it: turn
+    the payment account from an entry product for light customers into the income account of multi-product customers,
+    so that the relationship, not the savings rate, holds the book.'
+  impediments:
+  - A payment account becomes the primary account only when the customer uses it regularly.
+  key_results:
+  - key: kr1
+    title: Customers who use Cauchy as their income account
+    unit: count
+    direction: higher
+    baseline:
+      value: 1320.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 1650
+    - horizon: 2027-12
+      value: 2450
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 50
+    formula:
+      kind: measure
+      query: primary_bank_behaviour_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      measure:
+        column: primary_users
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - A payment account becomes the primary account only when the customer uses it regularly.
+    how_to_read: Compare customers who use cauchy as their income account with the baseline and the target for the
+      selected period.
+    agent: primary_bank_watch
+  - key: kr2
+    title: Payment accounts opened in the month
+    unit: count
+    direction: higher
+    baseline:
+      value: 73.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 90
+    - horizon: 2027-12
+      value: 120
+    status_rule:
+      kind: threshold
+      months: 3
+      judge: each
+      on_track_at: 90
+      breached_at: 30
+    formula:
+      kind: measure
+      query: payment_adoption_by_month
+      month_column: month
+      measure:
+        column: accounts_opened
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - A payment account becomes the primary account only when the customer uses it regularly.
+    how_to_read: Compare payment accounts opened in the month with the baseline and the target for the selected
+      period.
+    agent: primary_bank_watch
+  - key: kr3
+    title: Salary-switch candidates still without a payment account
+    unit: count
+    direction: lower
+    baseline:
+      value: 2465.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 2531
+    - horizon: 2027-12
+      value: 2105
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 50
+    formula:
+      kind: measure
+      query: primary_bank_candidate_count_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      measure:
+        column: candidates
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - A payment account becomes the primary account only when the customer uses it regularly.
+    how_to_read: Compare salary-switch candidates still without a payment account with the baseline and the target
+      for the selected period.
+    agent: primary_bank_watch
+  - key: kr4
+    title: Savings holders who also hold the payment account
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.208
+      as_of: 2026-09
+    targets:
+    - horizon: 2026-12
+      value: 0.21
+    - horizon: 2027-12
+      value: 0.28
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.005
+    formula:
+      kind: measure
+      query: product_holder_profile
+      month_column: null
+      filters:
+      - column: product
+        equals: savings
+      measure:
+        column: transactional_share
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - A payment account becomes the primary account only when the customer uses it regularly.
+    how_to_read: Compare savings holders who also hold the payment account with the baseline and the target for
+      the selected period.
+  - key: kr5
+    title: Other products held by payment-account adopters
+    unit: number
+    digits: 2
+    direction: higher
+    baseline:
+      value: 2.11
+      as_of: 2026-09
+    targets:
+    - horizon: 2026-12
+      value: 2.21
+    - horizon: 2027-12
+      value: 2.26
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.05
+    formula:
+      kind: measure
+      query: adoption_vs_products
+      month_column: null
+      filters:
+      - column: cohort
+        equals: payment account
+      measure:
+        column: avg_other_products
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - A payment account becomes the primary account only when the customer uses it regularly.
+    how_to_read: Compare other products held by payment-account adopters with the baseline and the target for the
+      selected period.
+- domain: mortgages
+  title: Mortgages
+  page: /mortgages
+  objective: 'Work the interest-only book before the regulator or the maturity date does: by end-2027 every interest-only
+    borrower who reaches pension age before maturity has a tested, recorded and, where it fails, restructured plan
+    agreed through the originating intermediary (or continued interest-only where the test passes), the resets ahead
+    are repriced without losing the loan, and the D-to-G collateral with headroom has been offered an upgrade.'
+  impediments:
+  - Intermediaries need borrower-level information before discussing refinancing.
+  key_results:
+  - key: kr1
+    title: Interest-only borrowers past pension age who cannot carry the interest alone at maturity
+    unit: count
+    direction: lower
+    baseline:
+      value: 18.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 16
+    - horizon: 2027-12
+      value: 6
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 2
+    formula:
+      kind: measure
+      query: interest_only_affordability_summary_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      measure:
+        column: failing_interest_only
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Intermediaries need borrower-level information before discussing refinancing.
+    how_to_read: Compare interest-only borrowers past pension age who cannot carry the interest alone at maturity
+      with the baseline and the target for the selected period.
+    agent: interest_only_affordability_watch
+  - key: kr2
+    title: Failing borrowers above 50% payment-to-income
+    unit: count
+    direction: lower
+    baseline:
+      value: 57.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 40
+    - horizon: 2027-12
+      value: 0
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 3
+    formula:
+      kind: measure
+      query: interest_only_affordability_summary_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      measure:
+        column: failing_above_50
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Intermediaries need borrower-level information before discussing refinancing.
+    how_to_read: Compare failing borrowers above 50% payment-to-income with the baseline and the target for the
+      selected period.
+    agent: interest_only_affordability_watch
+  - key: kr3
+    title: Share of mortgages with energy label A
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.25677863213273977
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.27
+    - horizon: 2027-12
+      value: 0.285
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.005
+    formula:
+      kind: ratio
+      query: energy_label_book_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      numerator:
+        column: loans
+        filters:
+        - column: energy_label
+          equals: A
+      denominator:
+        column: loans
+      window:
+        kind: point
+    caveats:
+    - Intermediaries need borrower-level information before discussing refinancing.
+    how_to_read: Compare share of mortgages with energy label a with the baseline and the target for the selected
+      period.
+  - key: kr4
+    title: Mortgages on energy label E, F or G
+    unit: count
+    direction: lower
+    baseline:
+      value: 978.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 960
+    - horizon: 2027-12
+      value: 900
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 20
+    formula:
+      kind: measure
+      query: energy_label_book_by_month
+      parameters:
+        as_of: '{as_of}'
+      month_column: month
+      filters:
+      - column: energy_label
+        in:
+        - E
+        - F
+        - G
+      measure:
+        column: loans
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Intermediaries need borrower-level information before discussing refinancing.
+    how_to_read: Compare mortgages on energy label e, f or g with the baseline and the target for the selected period.
+  - key: kr5
+    title: Interest-only share of new mortgages, trailing twelve months (a guardrail)
+    unit: share
+    digits: 1
+    direction: lower
+    baseline:
+      value: 0.02711864406779661
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.05
+    - horizon: 2027-12
+      value: 0.05
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 0.05
+      breached_at: 0.1
+    formula:
+      kind: ratio
+      query: mortgage_originations_by_month
+      month_column: month
+      numerator:
+        column: interest_only
+      denominator:
+        column: loans
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Intermediaries need borrower-level information before discussing refinancing.
+    how_to_read: Compare interest-only share of new mortgages, trailing twelve months (a guardrail) with the baseline
+      and the target for the selected period.
+- domain: fraud
+  title: Fraud
+  page: /fraud
+  objective: 'Make the payment account safe to scale: bring scam losses on payment accounts back to the pre-wave
+    rate and keep them there while the account base grows, with more cases caught by the bank than reported by the
+    customer.'
+  impediments:
+  - Reported fraud can lag the month of the transaction.
+  key_results:
+  - key: kr1
+    title: Scam cases per 1.000 open payment accounts, per month
+    unit: per_1000
+    digits: 2
+    direction: lower
+    baseline:
+      value: 13.631406761177754
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 2.0
+    - horizon: 2027-12
+      value: 1.5
+    status_rule:
+      kind: threshold
+      months: 3
+      judge: each
+      on_track_at: 2.0
+      breached_at: 4.0
+    formula:
+      kind: ratio
+      query: fraud_rate_by_cohort
+      month_column: month
+      filters:
+      - column: family
+        equals: scam
+      - column: cohort
+        in:
+        - payment account under 6 months
+        - payment account 6 months or older
+      numerator:
+        column: cases
+      denominator:
+        column: open_accounts
+      window:
+        kind: point
+      scale: 1000
+    caveats:
+    - Reported fraud can lag the month of the transaction.
+    how_to_read: Compare scam cases per 1.000 open payment accounts, per month with the baseline and the target
+      for the selected period.
+    agent: fraud_wave_watch
+  - key: kr2
+    title: Loss after recovery per month, average of the last three months
+    unit: money
+    direction: lower
+    baseline:
+      value: 36874.666666666664
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 10000
+    - horizon: 2027-12
+      value: 8333
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 10000
+      breached_at: 25000
+    formula:
+      kind: measure
+      query: fraud_cases_by_month
+      month_column: month
+      measure:
+        column: loss
+        aggregate: mean
+      window:
+        kind: last_months
+        months: 3
+    caveats:
+    - Reported fraud can lag the month of the transaction.
+    how_to_read: Compare loss after recovery per month, average of the last three months with the baseline and the
+      target for the selected period.
+    agent: fraud_wave_watch
+  - key: kr3
+    title: Share of cases reported by the customer, trailing twelve months
+    unit: share
+    digits: 1
+    direction: lower
+    baseline:
+      value: 0.44155844155844154
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.35
+    - horizon: 2027-12
+      value: 0.25
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.05
+    formula:
+      kind: ratio
+      query: fraud_rate_by_cohort
+      month_column: month
+      numerator:
+        column: customer_reported
+      denominator:
+        column: cases
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Reported fraud can lag the month of the transaction.
+    how_to_read: Compare share of cases reported by the customer, trailing twelve months with the baseline and the
+      target for the selected period.
+  - key: kr4
+    title: Recovery rate, trailing twelve months
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.2956816030745992
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.35
+    - horizon: 2027-12
+      value: 0.45
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.03
+    formula:
+      kind: ratio
+      query: fraud_cases_by_month
+      month_column: month
+      numerator:
+        column: recovered
+      denominator:
+        column: attempted
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Reported fraud can lag the month of the transaction.
+    how_to_read: Compare recovery rate, trailing twelve months with the baseline and the target for the selected
+      period.
+  - key: kr5
+    title: Bank-helpdesk scam share of loss, trailing twelve months
+    unit: share
+    digits: 1
+    direction: lower
+    baseline:
+      value: 0.39832228202222025
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.3
+    - horizon: 2027-12
+      value: 0.25
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.05
+    formula:
+      kind: ratio
+      query: fraud_by_month_type
+      month_column: month
+      numerator:
+        column: loss
+        filters:
+        - column: fraud_type
+          equals: bank_helpdesk_scam
+      denominator:
+        column: loss
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Reported fraud can lag the month of the transaction.
+    how_to_read: Compare bank-helpdesk scam share of loss, trailing twelve months with the baseline and the target
+      for the selected period.
+    agent: fraud_wave_watch
+- domain: customers
+  title: Customers
+  page: /customers
+  objective: 'Turn a one-product, intermediary-sourced book into primary-bank relationships: hold the customer count,
+    halve the attrition of single-product and young customers, and make the payment account the door to a second
+    and third product rather than a stand-alone app.'
+  impediments:
+  - Customers with several products can still move savings away.
+  key_results:
+  - key: kr1
+    title: Customers with the bank at month end
+    unit: count
+    direction: higher
+    baseline:
+      value: 9116.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 9180
+    - horizon: 2027-12
+      value: 9450
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 20
+    formula:
+      kind: measure
+      query: customers_by_month
+      month_column: month
+      measure:
+        column: active
+        aggregate: last
+      window:
+        kind: point
+    caveats:
+    - Customers with several products can still move savings away.
+    how_to_read: Compare customers with the bank at month end with the baseline and the target for the selected
+      period.
+  - key: kr2
+    title: Customers who left, trailing twelve months
+    unit: count
+    direction: lower
+    baseline:
+      value: 481.0
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 430
+    - horizon: 2027-12
+      value: 370
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 20
+    formula:
+      kind: measure
+      query: customers_by_month
+      month_column: month
+      measure:
+        column: churned
+        aggregate: sum
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Customers with several products can still move savings away.
+    how_to_read: Compare customers who left, trailing twelve months with the baseline and the target for the selected
+      period.
+  - key: kr3
+    title: Attrition of young customers, trailing twelve months
+    unit: share
+    digits: 1
+    direction: lower
+    baseline:
+      value: 0.08122884665451706
+      as_of: 2026-06
+    targets:
+    - horizon: 2026-12
+      value: 0.08
+    - horizon: 2027-12
+      value: 0.065
+    status_rule:
+      kind: threshold
+      months: 1
+      judge: each
+      on_track_at: 0.08
+      breached_at: 0.12
+    formula:
+      kind: ratio
+      query: customers_by_month
+      month_column: month
+      filters:
+      - column: segment
+        equals: young
+      numerator:
+        column: churned
+        aggregate: sum
+      denominator:
+        column: active
+        aggregate: mean
+      window:
+        kind: last_months
+        months: 12
+    caveats:
+    - Customers with several products can still move savings away.
+    how_to_read: Compare attrition of young customers, trailing twelve months with the baseline and the target for
+      the selected period.
+  - key: kr4
+    title: Customers holding two or more products
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.7967
+      as_of: 2026-09
+    targets:
+    - horizon: 2026-12
+      value: 0.81
+    - horizon: 2027-12
+      value: 0.85
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.005
+    formula:
+      kind: ratio
+      query: products_per_customer
+      month_column: null
+      numerator:
+        column: customers
+        filters:
+        - column: distinct_products
+          gte: 2
+      denominator:
+        column: customers
+      window:
+        kind: point
+    caveats:
+    - Customers with several products can still move savings away.
+    how_to_read: Compare customers holding two or more products with the baseline and the target for the selected
+      period.
+  - key: kr5
+    title: Young customers with an active insurance policy
+    unit: share
+    digits: 1
+    direction: higher
+    baseline:
+      value: 0.1992619926199262
+      as_of: 2026-09
+    targets:
+    - horizon: 2026-12
+      value: 0.21
+    - horizon: 2027-12
+      value: 0.26
+    status_rule:
+      kind: glide
+      months: 1
+      judge: each
+      tolerance: 0.005
+    formula:
+      kind: ratio
+      query: insurance_cross_sell
+      month_column: null
+      filters:
+      - column: segment
+        equals: young
+      numerator:
+        column: with_policy
+      denominator:
+        column: customers
+      window:
+        kind: point
+    caveats:
+    - Customers with several products can still move savings away.
+    how_to_read: Compare young customers with an active insurance policy with the baseline and the target for the
+      selected period.

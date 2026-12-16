@@ -1,0 +1,106 @@
+[project]
+name = "bookdesk"
+version = "0.1.0"
+description = "The Book Desk backend: FastAPI over the bank's book, the analytical agents and the Ask surface; serves the React client."
+requires-python = ">=3.11"
+dependencies = [
+  # Versions of the latest serverless environment (6, 2026-09-03) where the package ships there;
+  # the latest stable release otherwise (CLAUDE.md § Working rules, "Package versions").
+  "fastapi==0.136.3",
+  "pydantic==2.13.3",
+  # above environment 6's 3.12.0: traces in Unity Catalog need MLflow 3.14 or later (CAU-2190); the latest stable
+  "mlflow-skinny==3.17.1",
+  "databricks-sdk==0.122.0",
+  "anthropic==1.15.0",
+  "uvicorn==0.54.0",
+  "duckdb==1.5.6",
+  # mlflow.pyfunc imports both without declaring them; the environment 6 versions
+  "numpy==2.3.4",
+  "pandas==2.3.3",
+  # the laptop token source of the mail adapter (DefaultAzureCredential after az login), a runtime
+  # dependency because the shipped adapter offers it (CAU-2154); imported only when chosen; latest stable
+  "azure-identity==1.26.0",
+  # src/apps/<bank>/okr.yaml (CAU-2173); the environment 6 version
+  "pyyaml==6.0.3",
+  # the Lakebase (Postgres) driver of the app state (CAU-2161); not in environment 6, so the latest
+  # stable; psycopg-binary (what the `binary` extra installs, pinned on its own line so every pin stays
+  # plain) brings libpq, which the Apps runtime does not install
+  "psycopg==3.3.6",
+  "psycopg-binary==3.3.6",
+  # the Genie One MCP client of the Ask comparison (CAU-2218): the version the session named, alone, without
+  # databricks-mcp, which would pull in the full mlflow; its own dependencies are locked beside it and no locked version moves
+  "mcp==1.30.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1,<10",
+  "httpx>=0.28,<1",
+  "ruff>=0.17,<1",
+  "mypy>=2.4,<3",
+  "pyyaml>=6,<7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bookdesk"]
+
+# The queries both banks share travel inside the wheel each app folder installs (scripts/build_apps.py);
+# bookdesk/config.py reads them there, and from config/queries/ in a checkout.
+[tool.hatch.build.targets.wheel.force-include]
+"config/queries" = "bookdesk/queries"
+
+# ...but not into the editable install a checkout makes (uv sync), which reads config/queries/ itself
+[tool.hatch.build.targets.wheel.force-include-editable]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["tests/bookdesk", "tests/jobs", "tests/apps", "tests/demos"]
+markers = [
+  "unit: fast, deterministic, no network; reads the generated DuckDB files only when they exist",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N", "W", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+# the agents' sentences and the curated SQL read better on one line than wrapped
+"src/bookdesk/agents/registry.py" = ["E501"]
+"src/bookdesk/genie/curated_genie.py" = ["E501"]
+"src/bookdesk/genie/model_genie.py" = ["E501"]
+"src/bookdesk/agents/narrator.py" = ["E501"]
+"src/bookdesk/agents/report.py" = ["E501"]
+# the mail template reads better with each element's inline style on one line
+"src/bookdesk/okr/report.py" = ["E501"]
+# a bank's own agents and scripted questions, as the shared agents above
+"src/apps/*/agents.py" = ["E501"]
+"src/apps/*/ask.py" = ["E501"]
+# the senior analyst's and the domain analysts' prompts, one line per rule (CAU-2162)
+"src/bookdesk/agents/senior/analyst.py" = ["E501"]
+"src/bookdesk/agents/senior/domains.py" = ["E501"]
+"src/bookdesk/agents/senior/book.py" = ["E501"]
+# the dashboard team's prompts, one line per rule (CAU-2184)
+"src/bookdesk/agents/dashboard_team/interpreter.py" = ["E501"]
+"src/bookdesk/agents/dashboard_team/sql_engineer.py" = ["E501"]
+"src/bookdesk/agents/dashboard_team/designer.py" = ["E501"]
+"src/bookdesk/agents/dashboard_team/reviewer.py" = ["E501"]
+"src/bookdesk/agents/dashboard_team/brief.py" = ["E501"]
+# the dashboard interpretation's prompt and its mail's inline styles, as the OKR mail's (CAU-2164)
+"src/bookdesk/dashboards/interpret.py" = ["E501"]
+"src/bookdesk/dashboards/mail.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+files = ["src/bookdesk", "src/jobs", "tests/jobs"]
+exclude = ["^src/bankgen/"]

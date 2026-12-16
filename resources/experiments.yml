@@ -1,0 +1,56 @@
+# The agents' MLflow traces on acc, stored in Unity Catalog (CAU-2190, after CAU-2186's experiments):
+# per bank a schema `traces` in its own catalog and one experiment bound to it, so each bank's traces
+# are Delta tables beside its data and stay apart as its catalog does. The experiment stays the entry
+# point in the UI; the spans are rows of `book_desk_<bank>.traces.agents_otel_spans`, the traces one
+# row each in the view `agents_trace_unified` ("Store OpenTelemetry traces in Unity Catalog",
+# https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog).
+#
+# Why a schema of its own, not the bank's data schema: the Ask surface gives the model every table of
+# the data schema (src/bookdesk/genie/schema.py reads information_schema), and anyone who may read the
+# data would read every trace; here the traces have their own readers.
+#
+# The trace location is set when the experiment is created and cannot change (the docs' Limitations;
+# the CLI's direct engine recreates an experiment whose `trace_location` changes). The field is
+# Private Preview in the CLI 1.21.0 schema; the experiments API accepted it on acc on 2026-10-20
+# (docs/stories/CAU-2190.md § Live evidence), so the bundle creates the experiment bound, with no
+# setup step. The schema must exist first: the location names it by reference, so the deploy creates
+# it before the experiment, and the experiment creates its tables.
+#
+# Where the experiments live: under the bundle's root path, not /Workspace/Shared, whose `users`
+# CAN_MANAGE every object inherits (CAU-2186). The names are new: CAU-2186's `book-desk-<bank>-agents`
+# had no trace location and cannot get one, so the deploy replaces them (recreate) and their traces
+# stay in the deleted experiments, restorable for 30 days.
+#
+# Who reads: the target's groups (CAN_MANAGE on the experiment, databricks.yml), the same as the apps',
+# with USE SCHEMA and SELECT here; reading also needs USE CATALOG on the bank's catalog, which comes
+# with the data grants (scripts/setup_acc.py --grant), and CAN USE on a warehouse. Who writes: the
+# bank's app principal, through the app's resources (resources/apps.yml: the experiment, CAN_EDIT, and
+# the four `agents_otel_*` tables, MODIFY, which grants MODIFY and SELECT, USE SCHEMA and USE CATALOG).
+# The direct engine sets a schema's grants as listed and revokes any other principal's, so the app
+# principal's USE SCHEMA, which the app resource grants, is listed here as well; for the same reason
+# its CAN_EDIT is declared on the experiment too, since the target's permissions would otherwise
+# replace the grant the app resource makes (CAU-2186).
+resources:
+  schemas:
+    traces_cauchy:
+      catalog_name: book_desk_cauchy
+      name: traces
+      comment: "The Book Desk agents' MLflow traces for Cauchy Bank (resources/experiments.yml)"
+      # account groups only: the workspace-local `admins` group cannot hold a Unity Catalog grant
+      grants:
+        - principal: CauchyAdmin
+          privileges: [USE_SCHEMA, SELECT]
+        - principal: ${resources.apps.book_desk_cauchy.service_principal_client_id}
+          privileges: [USE_SCHEMA]
+
+  experiments:
+    agents_cauchy:
+      name: ${workspace.root_path}/book-desk-cauchy-traces
+      trace_location:
+        uc_trace_location:
+          catalog: ${resources.schemas.traces_cauchy.catalog_name}
+          schema: ${resources.schemas.traces_cauchy.name}
+          table_prefix: agents
+      permissions:
+        - level: CAN_EDIT
+          service_principal_name: ${resources.apps.book_desk_cauchy.service_principal_client_id}

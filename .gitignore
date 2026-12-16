@@ -1,0 +1,70 @@
+# aibi-demo-app .gitignore — Node/AppKit app on Databricks. The Cauchy hygiene baseline
+# (templates/gitignore/base.gitignore in the cauchy plugin) is included below; the pre-commit
+# hooks in .pre-commit-config.yaml are what actually block these files.
+
+# Node / AppKit
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+logs/
+
+# Playwright (smoke tests)
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# Databricks: the CLI's state, and what scripts/build_apps.py builds into each app folder (the
+# client in dist/, covered above, the engine's wheel and the requirements.txt naming it)
+.databricks/
+src/apps/*/wheels/
+src/apps/*/requirements.txt
+
+# Python (synthetic-data job, if run locally)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Cauchy baseline ---
+# Secrets and state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Vendored and cache directories
+.terraform/
+
+# Claude Code worktrees — its documented default location
+.claude/worktrees/
+
+# Generated datasets (hundreds of MB; they live in a Unity Catalog volume, not in git)
+data/out/
+*.duckdb
+*.duckdb.wal
+
+# Python package caches and local MLflow traces
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+mlruns/

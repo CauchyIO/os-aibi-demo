@@ -1,0 +1,8 @@
+# Cauchy Bank's Genie space (CAU-2183): its title and description in resources/aibi.yml, the bank's own
+# instruction lines here. scripts/build_aibi.py adds the shared Ask conventions, the tables of
+# book_desk_cauchy.cauchy and the curated questions of ../ask.py, and writes genie.geniespace.json.
+instructions:
+  - "Interest-only mortgages (aflossingsvrij) are loans with product 'mortgage' and is_interest_only true; loans.age_at_maturity and matures_after_pension_age tell whether the borrower reaches the state pension age before maturity. The data uses 67 throughout; the real AOW age is 67 to 2027 and 67 years and 3 months from 2028."
+  - "The affordability test the Book Desk uses: interest-only loans past pension age at maturity, maturing by 2040, on the book at the month asked; income is loans.income_at_maturity (modelled: 70% of current income, 60% for business customers, at least a state-pension floor); the rate is interest_rates 'mortgage_10y' that month; a borrower fails when the payment is above 30% of that income. Three tiers: the interest alone, a 30-year annuity, a 15-year annuity (the outreach list). It is a prioritisation, not a file-level test."
+  - "The payment account launched in May 2025 (accounts.product 'payment'); the competitor savings rate is interest_rates.rate_key 'market_savings', Cauchy's own 'savings', the ECB deposit facility 'ecb_dfr' (the policy rate, is_policy_rate true)."
+  - "Energy labels run from A (best) to G on loans.energy_label; headroom is 80% of the indexed value minus the outstanding balance."

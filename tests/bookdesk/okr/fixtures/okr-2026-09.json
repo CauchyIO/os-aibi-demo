@@ -1,0 +1,3385 @@
+{
+ "meta": {
+  "commit": "2167673",
+  "as_of": "2026-09",
+  "captured": "2026-10-19",
+  "refreshed": {
+   "by": "CAU-2197",
+   "date": "2026-10-20",
+   "reason": "the 2026 ECB and Fed moves, story events, counterparties and the agents' wording (over CAU-2196)"
+  },
+  "prose": {
+   "by": "CAU-2194",
+   "date": "2026-10-20",
+   "reason": "okr.yaml prose re-read from the regenerated book and written in the bank's voice (OA-2194-1, the screen critics' musts on acc); only objectives, impediments, caveats, how_to_read and the agent link copied from the yaml, no figure re-evaluated"
+  }
+ },
+ "banks": {
+  "cauchy": {
+   "summary": [
+    {
+     "domain": "deposits",
+     "title": "Deposits and margin",
+     "page": "/deposits",
+     "objective": "By September 2027 the savings book funds the mortgage book at a rate below the market without losing primary-bank relationships: savings balances are back above the pre-cut level, the cost of deposits (investment balances excluded) stays under 1,60% with the ECB at 2,50%, and no single rate step moves more than 0,4% of the savings book in a month.",
+     "key_results": 5
+    },
+    {
+     "domain": "loans",
+     "title": "Loans and credit",
+     "page": "/loans",
+     "objective": "Grow the mortgage book without adding credit cost, and move every interest-only borrower who cannot carry the loan at maturity to an advised, affordable structure before their fixed-rate reset, not after.",
+     "key_results": 4
+    },
+    {
+     "domain": "primary-bank",
+     "title": "Primary bank",
+     "page": "/primary-bank",
+     "objective": "Make Cauchy the main bank for the customers who already hold their mortgage or savings with it: turn the payment account from an entry product for light customers into the income account of multi-product customers, so that the relationship, not the savings rate, holds the book.",
+     "key_results": 5
+    },
+    {
+     "domain": "mortgages",
+     "title": "Mortgages",
+     "page": "/mortgages",
+     "objective": "Work the interest-only book before the regulator or the maturity date does: by end-2027 every interest-only borrower who reaches pension age before maturity has a tested, recorded and, where it fails, restructured plan agreed through the originating intermediary (or continued interest-only where the test passes), the resets ahead are repriced without losing the loan, and the D-to-G collateral with headroom has been offered an upgrade.",
+     "key_results": 5
+    },
+    {
+     "domain": "fraud",
+     "title": "Fraud",
+     "page": "/fraud",
+     "objective": "Make the payment account safe to scale: bring scam losses on payment accounts back to the pre-wave rate and keep them there while the account base grows, with more cases caught by the bank than reported by the customer.",
+     "key_results": 5
+    },
+    {
+     "domain": "customers",
+     "title": "Customers",
+     "page": "/customers",
+     "objective": "Turn a one-product, intermediary-sourced book into primary-bank relationships: hold the customer count, halve the attrition of single-product and young customers, and make the payment account the door to a second and third product rather than a stand-alone app.",
+     "key_results": 5
+    }
+   ],
+   "domains": {
+    "deposits": {
+     "bank": "cauchy",
+     "domain": "deposits",
+     "title": "Deposits and margin",
+     "page": "/deposits",
+     "objective": "By September 2027 the savings book funds the mortgage book at a rate below the market without losing primary-bank relationships: savings balances are back above the pre-cut level, the cost of deposits (investment balances excluded) stays under 1,60% with the ECB at 2,50%, and no single rate step moves more than 0,4% of the savings book in a month.",
+     "impediments": [
+      "The ECB deposit facility is 2,50% since 16 September 2026 and the book carries it (2,25% from June, 2,50% from September) while Cauchy Bank's savings rate holds at 1,20%; competitors will reprice upward and the gap widens without Cauchy touching its own rate, so KR2 cannot be met by standing still, and every step up costs margin against KR3 (each 0,10 point on € 229,1 mln. is € 230.000 a year).",
+      "71,5% of savings sits with customers who hold a mortgage or three or more products; a blanket loyalty tier (€ 901.000 a year at the current gap) gives back almost the whole saving from the cut (€ 916.000 a year). The narrow offer to payment-account holders costs € 177.000 a year; whether it pays depends on the balance it retains against what replacing that funding in the wholesale market would cost.",
+      "The savers who left are disproportionately the primary-bank candidates (44,5% of movers hold a transactional account against 19,7% of all savings holders, the deposit-outflow finding's figures), so KR1 and KR4 pull against each other if retention is priced on balance rather than on relationship.",
+      "Payment accounts are 4,9% of the book (€ 24,0 mln.) and 1.863 customers hold an open one; this free funding grows only as fast as adoption and cannot carry the cost of deposits on its own.",
+      "Public context: net interest income fell € 75,7 mln. in 2025 while deposit interest expense rose; savings fell 1,9% in 2025 and recovered € 131 mln. in 1H26; a € 750 mln. covered bond redeems in October 2026, so retail savings cannot shrink to buy margin.",
+      "The savings outflow after the rate cut was a three-month shock that ended in January 2026; by September 2026 the flow is back at the pre-cut run rate, which is why KR1 reads the last three months and never the cumulative sum."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Savings net flow, average of the last three months",
+       "unit": "money",
+       "direction": "higher",
+       "baseline": {
+        "value": -233753,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": -300000
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": -300000,
+        "breached_at": -900000
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "deposit_net_flow_by_product_month",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "product",
+          "equals": "savings"
+         }
+        ],
+        "measure": {
+         "column": "net_flow",
+         "aggregate": "mean"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 3
+        }
+       },
+       "caveats": [
+        "net_flow excludes interest, the opening balances of accounts opened in the month and the balances paid out when an account closes, so the book can rise while the flow is negative (+€ 1,1 mln. from June to September 2026 on a net flow of € -2,0 mln.) and fall on closures the flow does not show.",
+        "The book carries the ECB's 2026 path (2,25% from June, 2,50% from 16 September 2026); Cauchy Bank's and the competitor's savings rates are held at 1,20% and 1,75%, so the gap the data shows is narrower than the real one.",
+        "One month never decides this key result; it reads the three-month average. The April to June 2026 baseline is the window's best quarter (€ -230.000 a month) and sits above the line, which stays at half the pre-cut run rate (€ -600.000 a month from May to October 2025)."
+       ],
+       "how_to_read": "A negative number is money leaving the savings book net of interest; -300.000 a month is half the pre-cut run rate and -900.000 this key result's breach line. The outflow agent watches a change, not a level: it fires when the three-month average is negative and worse than the six months before by at least 0,4% of the balance (€ 0,9 mln. a month on this book), and acts above 2%, as it did after the November 2025 rate cut, in December 2025 and January 2026. Read the three-month average, never one month.",
+       "agent": "deposit_outflow_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query deposit_net_flow_by_product_month, one row set for all months, month in column month. Rows kept: product = savings. Measure: net_flow summed per month, averaged over the window. Window: the last 3 months ending at the as-of month. Higher is better. Baseline -233753 at 2026-06; targets -300000 by 2026-12, 0 by 2027-12. Status is judged over the as-of month: on track at or above -300000: breached at or below -900000, otherwise behind.",
+       "resolved_parameters": {},
+       "value": -666466,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": -526875.6666666666
+        },
+        {
+         "month": "2025-11",
+         "value": -3801565.3333333335
+        },
+        {
+         "month": "2025-12",
+         "value": -6859240.666666667
+        },
+        {
+         "month": "2026-01",
+         "value": -9800022.333333334
+        },
+        {
+         "month": "2026-02",
+         "value": -6626292.333333333
+        },
+        {
+         "month": "2026-03",
+         "value": -3428457.6666666665
+        },
+        {
+         "month": "2026-04",
+         "value": -405032.6666666667
+        },
+        {
+         "month": "2026-05",
+         "value": -232570.33333333334
+        },
+        {
+         "month": "2026-06",
+         "value": -233753
+        },
+        {
+         "month": "2026-07",
+         "value": -433607
+        },
+        {
+         "month": "2026-08",
+         "value": -592478.3333333334
+        },
+        {
+         "month": "2026-09",
+         "value": -666466
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": -666466
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr2",
+       "title": "Savings rate gap to the competitor",
+       "unit": "points",
+       "digits": 2,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.55,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.45
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.35
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 0.45,
+        "breached_at": 0.6
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "savings_flow_vs_rate_gap",
+        "month_column": "month",
+        "measure": {
+         "column": "rate_gap",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The objective's second condition, no step of 0,30 points or more in a month, is what the savings-gap agent watches for and is not a threshold on this level."
+       ],
+       "how_to_read": "Competitor savings rate minus Cauchy Bank's, in percentage points; 0,20 was the standing gap before the November 2025 cut; 0,55 has been the gap since that cut, the month the outflow started, and above 0,60 it is wider than at the cut.",
+       "agent": "rate_gap_watch",
+       "stale_inputs": "Cauchy Bank's 1,20% and the competitor's 1,75% are frozen in the data from November 2025 while the ECB moved to 2,50% on 16 September 2026 and the big three raised savings rates in October (Rabobank 1,60% up to € 10.000; challengers near 3%); the real gap is wider than 0,55.",
+       "as_of": "2026-09",
+       "how_measured": "Query savings_flow_vs_rate_gap, one row set for all months, month in column month. All rows kept. Measure: rate_gap summed per month. Window: the as-of month. Lower is better. Baseline 0.55 at 2026-06; targets 0.45 by 2026-12, 0.35 by 2027-12. Status is judged over the as-of month: on track at or below 0.45: breached at or above 0.6, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.55,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.2
+        },
+        {
+         "month": "2025-11",
+         "value": 0.55
+        },
+        {
+         "month": "2025-12",
+         "value": 0.55
+        },
+        {
+         "month": "2026-01",
+         "value": 0.55
+        },
+        {
+         "month": "2026-02",
+         "value": 0.55
+        },
+        {
+         "month": "2026-03",
+         "value": 0.55
+        },
+        {
+         "month": "2026-04",
+         "value": 0.55
+        },
+        {
+         "month": "2026-05",
+         "value": 0.55
+        },
+        {
+         "month": "2026-06",
+         "value": 0.55
+        },
+        {
+         "month": "2026-07",
+         "value": 0.55
+        },
+        {
+         "month": "2026-08",
+         "value": 0.55
+        },
+        {
+         "month": "2026-09",
+         "value": 0.55
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.55
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr3",
+       "title": "Cost of deposits, annualised, investment balances excluded",
+       "unit": "points",
+       "digits": 2,
+       "direction": "lower",
+       "baseline": {
+        "value": 1.433,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 1.5
+        },
+        {
+         "horizon": "2027-12",
+         "value": 1.6
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 3,
+        "judge": "each",
+        "on_track_at": 1.5,
+        "breached_at": 1.8
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "deposits_by_product_month",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "product",
+          "not_in": [
+           "investment"
+          ]
+         }
+        ],
+        "numerator": {
+         "column": "interest_paid"
+        },
+        "denominator": {
+         "column": "balance"
+        },
+        "window": {
+         "kind": "point"
+        },
+        "scale": 1200
+       },
+       "caveats": [
+        "Interest paid in the month times twelve over the month-end balance of savings, bank annuities and payment accounts; investment balances (€ 112,5 mln., securities, not funding) are excluded. Cauchy Bank's reported cost is about 2,0% (€ 358,6 mln. of interest on € 17,9 mld.).",
+        "At September 2026: savings 1,202%, bank annuity 2,101%, payment 0; 1,791% in October 2025 before the cut, 2,019% in December 2024.",
+        "A month with an interest-posting quirk moves it, which is why three months are judged."
+       ],
+       "how_to_read": "What the funding book costs per year as a share of balances. 1,50% is the end-2026 line with the ECB at 2,50%; 1,80% is the level before the November 2025 cut.",
+       "stale_inputs": "The ECB deposit facility rises to 2,25% in June and 2,50% in September 2026 in the book, but Cauchy Bank's savings and annuity rates do not follow it; on the real path they reprice upward and this cost is higher.",
+       "as_of": "2026-09",
+       "how_measured": "Query deposits_by_product_month, one row set for all months, month in column month. Rows kept: product not in (investment). Numerator: interest_paid summed per month. Denominator: balance summed per month. The result is numerator over denominator. Window: the as-of month. Multiplied by 1200. Lower is better. Baseline 1.433 at 2026-06; targets 1.5 by 2026-12, 1.6 by 2027-12. Status is judged over the last 3 monthly values, each: on track at or below 1.5: breached at or above 1.8, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 1.4214814789416343,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 1.7944999596957738
+        },
+        {
+         "month": "2025-11",
+         "value": 1.4942690098284035
+        },
+        {
+         "month": "2025-12",
+         "value": 1.4990269582355573
+        },
+        {
+         "month": "2026-01",
+         "value": 1.4929974297487296
+        },
+        {
+         "month": "2026-02",
+         "value": 1.4612959347949042
+        },
+        {
+         "month": "2026-03",
+         "value": 1.45409428713318
+        },
+        {
+         "month": "2026-04",
+         "value": 1.4444125254509617
+        },
+        {
+         "month": "2026-05",
+         "value": 1.4440979004691783
+        },
+        {
+         "month": "2026-06",
+         "value": 1.4334754259921973
+        },
+        {
+         "month": "2026-07",
+         "value": 1.4302577287523937
+        },
+        {
+         "month": "2026-08",
+         "value": 1.429733350331557
+        },
+        {
+         "month": "2026-09",
+         "value": 1.4214814789416343
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-07",
+         "value": 1.4302577287523937
+        },
+        {
+         "month": "2026-08",
+         "value": 1.429733350331557
+        },
+        {
+         "month": "2026-09",
+         "value": 1.4214814789416343
+        }
+       ],
+       "status": "on_track",
+       "progress": null
+      },
+      {
+       "key": "kr4",
+       "title": "Share of savings held by payment-account holders",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.138,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.16
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.22
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.01
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "savings_tier_cost_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "tier",
+          "equals": "transactional-account holders"
+         }
+        ],
+        "measure": {
+         "column": "share_of_savings",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The query rounds the share to three decimals, so the key result moves in steps of 0,1 point.",
+        "The targets rise about 2 points by end-2026 and 8 by end-2027 from the June 2026 baseline; the share was 16,2% in October 2025, before the cut.",
+        "The synthetic payment-account adoption (about 19% of customers; 1.863 hold an open one at September 2026) is far ahead of what Cauchy Bank's published current-account balance (€ 5,0 mln. at 30 June 2026) implies; the share is this book's, not Cauchy Bank's."
+       ],
+       "how_to_read": "Of all savings balances, the part held by customers who also hold the Cauchy payment account: the primary-bank relationships the objective says the book should rest on.",
+       "as_of": "2026-09",
+       "how_measured": "Query savings_tier_cost_by_month (as_of = {as_of}), one row set for all months, month in column month. Rows kept: tier = transactional-account holders. Measure: share_of_savings summed per month. Window: the as-of month. Higher is better. Baseline 0.138 at 2026-06; targets 0.16 by 2026-12, 0.22 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.01, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 0.14,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.163
+        },
+        {
+         "month": "2025-11",
+         "value": 0.156
+        },
+        {
+         "month": "2025-12",
+         "value": 0.148
+        },
+        {
+         "month": "2026-01",
+         "value": 0.14
+        },
+        {
+         "month": "2026-02",
+         "value": 0.14
+        },
+        {
+         "month": "2026-03",
+         "value": 0.139
+        },
+        {
+         "month": "2026-04",
+         "value": 0.138
+        },
+        {
+         "month": "2026-05",
+         "value": 0.139
+        },
+        {
+         "month": "2026-06",
+         "value": 0.138,
+         "expected": 0.138
+        },
+        {
+         "month": "2026-07",
+         "value": 0.139,
+         "expected": 0.14166666666666666
+        },
+        {
+         "month": "2026-08",
+         "value": 0.138,
+         "expected": 0.14533333333333334
+        },
+        {
+         "month": "2026-09",
+         "value": 0.14,
+         "expected": 0.14900000000000002
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.14,
+         "expected": 0.14900000000000002
+        }
+       ],
+       "status": "behind",
+       "progress": 0.02439024390243905
+      },
+      {
+       "key": "kr5",
+       "title": "Balance kept by the accounts that moved money out in the rate-cut months",
+       "unit": "money",
+       "direction": "higher",
+       "baseline": {
+        "value": 17965070,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 18200000
+        },
+        {
+         "horizon": "2027-12",
+         "value": 32100000
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 3,
+        "judge": "each",
+        "on_track_at": 17900000,
+        "breached_at": 17300000
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "outflow_movers_balance_by_month",
+        "parameters": {
+         "month_from": "2025-11",
+         "month_to": "2026-01",
+         "as_of": "{as_of}",
+         "product": "savings"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "balance_now",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "1.024 savings accounts moved € 27,1 mln. out between November 2025 and January 2026; 994 of them still have a balance in September 2026. At January 2026 those accounts still held € 18,5 mln.",
+        "The end-2027 target is the January 2026 balance plus half of what moved out (€ 18,5 mln. + € 13,6 mln.). The end-2026 target and the two thresholds sit at 98%, 97% and 93% of the January balance: holding it is on track."
+       ],
+       "how_to_read": "The money the movers still hold with Cauchy at the as-of month. Holding above € 17,9 mln. in each of the last three months means no further erosion; € 32,1 mln. means half of what left in the cut months came back. A retention tier on this balance pays only if the balance it keeps times the spread between the marginal wholesale cost and the all-in savings cost (deposit guarantee included) exceeds the tier's cost; the sources here carry no covered-bond coupon, so the page states the condition, not the result.",
+       "agent": "deposit_outflow_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query outflow_movers_balance_by_month (month_from = 2025-11, month_to = 2026-01, as_of = {as_of}, product = savings), one row set for all months, month in column month. All rows kept. Measure: balance_now summed per month. Window: the as-of month. Higher is better. Baseline 17965070 at 2026-06; targets 18200000 by 2026-12, 32100000 by 2027-12. Status is judged over the last 3 monthly values, each: on track at or above 17900000: breached at or below 17300000, otherwise behind.",
+       "resolved_parameters": {
+        "month_from": "2025-11",
+        "month_to": "2026-01",
+        "as_of": "2026-09",
+        "product": "savings"
+       },
+       "value": 17640780,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 45199132
+        },
+        {
+         "month": "2025-11",
+         "value": 35595738
+        },
+        {
+         "month": "2025-12",
+         "value": 26445418
+        },
+        {
+         "month": "2026-01",
+         "value": 18481180
+        },
+        {
+         "month": "2026-02",
+         "value": 18376643
+        },
+        {
+         "month": "2026-03",
+         "value": 18276971
+        },
+        {
+         "month": "2026-04",
+         "value": 18189640
+        },
+        {
+         "month": "2026-05",
+         "value": 18045395
+        },
+        {
+         "month": "2026-06",
+         "value": 17948857
+        },
+        {
+         "month": "2026-07",
+         "value": 17827353
+        },
+        {
+         "month": "2026-08",
+         "value": 17613603
+        },
+        {
+         "month": "2026-09",
+         "value": 17640780
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-07",
+         "value": 17827353
+        },
+        {
+         "month": "2026-08",
+         "value": 17613603
+        },
+        {
+         "month": "2026-09",
+         "value": 17640780
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      }
+     ]
+    },
+    "loans": {
+     "bank": "cauchy",
+     "domain": "loans",
+     "title": "Loans and credit",
+     "page": "/loans",
+     "objective": "Grow the mortgage book without adding credit cost, and move every interest-only borrower who cannot carry the loan at maturity to an advised, affordable structure before their fixed-rate reset, not after.",
+     "impediments": [
+      "Every mortgage came through an intermediary (none direct), so the intermediary is the only path to the borrower."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Mortgage balance 30 or more days past due, trailing twelve months",
+       "unit": "share",
+       "digits": 2,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.002933,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.003
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.0025
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 0.003,
+        "breached_at": 0.005
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "delinquency_by_origin_product_month",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "product",
+          "equals": "mortgage"
+         }
+        ],
+        "numerator": {
+         "column": "delinquent"
+        },
+        "denominator": {
+         "column": "balance"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "Synthetic \"past due\" starts at 30 days; Cauchy counts a loan delinquent from one day and € 100 of arrears, so Cauchy Bank's published 0,6% is not the same measure.",
+        "The December 2025 peak (0,60%) leaves the window in December 2026 and the figure improves by the calendar, not by a lever.",
+        "The September 2026 point value is 0,09%; the trailing twelve months carry the December 2025 peak of 0,60%."
+       ],
+       "how_to_read": "Delinquent mortgage balance over mortgage balance, both summed over the last twelve months. Below 0,30% matches Cauchy Bank's own ratio allowing for the definition; 0,50% is the worst month the book has shown.",
+       "as_of": "2026-09",
+       "how_measured": "Query delinquency_by_origin_product_month, one row set for all months, month in column month. Rows kept: product = mortgage. Numerator: delinquent summed per month, summed over the window. Denominator: balance summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.002933 at 2026-06; targets 0.003 by 2026-12, 0.0025 by 2027-12. Status is judged over the as-of month: on track at or below 0.003: breached at or above 0.005, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.0028065418786590653,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.0027106719383186593
+        },
+        {
+         "month": "2025-11",
+         "value": 0.0028672670456326064
+        },
+        {
+         "month": "2025-12",
+         "value": 0.003224775813425455
+        },
+        {
+         "month": "2026-01",
+         "value": 0.0033413318826598557
+        },
+        {
+         "month": "2026-02",
+         "value": 0.0033125057106971386
+        },
+        {
+         "month": "2026-03",
+         "value": 0.003182447413027343
+        },
+        {
+         "month": "2026-04",
+         "value": 0.0031004265578069247
+        },
+        {
+         "month": "2026-05",
+         "value": 0.0029726643741362383
+        },
+        {
+         "month": "2026-06",
+         "value": 0.002947068488495206
+        },
+        {
+         "month": "2026-07",
+         "value": 0.0029429370821447043
+        },
+        {
+         "month": "2026-08",
+         "value": 0.0028917781312626694
+        },
+        {
+         "month": "2026-09",
+         "value": 0.0028065418786590653
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.0028065418786590653
+        }
+       ],
+       "status": "on_track",
+       "progress": 0.29205108854719314
+      },
+      {
+       "key": "kr2",
+       "title": "Charge-offs in basis points of the average book, trailing twelve months",
+       "unit": "bps",
+       "digits": 1,
+       "direction": "lower",
+       "baseline": {
+        "value": 19.277,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 12
+        },
+        {
+         "horizon": "2027-12",
+         "value": 5
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 12,
+        "breached_at": 20
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "loans_by_product_month",
+        "month_column": "month",
+        "numerator": {
+         "column": "charged_off",
+         "aggregate": "sum"
+        },
+        "denominator": {
+         "column": "balance",
+         "aggregate": "mean"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        },
+        "scale": 10000
+       },
+       "caveats": [
+        "charged_off is the outstanding balance in the month a loan is marked charged off, gross of recoveries and foreclosure proceeds, so the rate runs above what Cauchy reports (-0,6 bps in 2025, +0,5 bps in 1H26); the 5 bps end-2027 line is the lowest a gross measure can reach, not Cauchy Bank's experience.",
+        "Seven mortgage charge-offs carry € 886.746 of the € 1,0 mln.; the largest is € 227.963. January to September 2026 alone is € 811.973, 10,4 bps on the 2026 book before Q4, so the end-2026 line is 12 bps."
+       ],
+       "how_to_read": "Charged-off balance over the last twelve months divided by the average monthly book, in basis points. 12 bps is the end-2026 line (Q4 at the 2026 run rate); 20 bps would be a doubling.",
+       "as_of": "2026-09",
+       "how_measured": "Query loans_by_product_month, one row set for all months, month in column month. All rows kept. Numerator: charged_off summed per month, summed over the window. Denominator: balance summed per month, averaged over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Multiplied by 10000. Lower is better. Baseline 19.277 at 2026-06; targets 12 by 2026-12, 5 by 2027-12. Status is judged over the as-of month: on track at or below 12: breached at or above 20, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 13.580108959972657,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 20.67498003329094
+        },
+        {
+         "month": "2025-11",
+         "value": 20.43449324447074
+        },
+        {
+         "month": "2025-12",
+         "value": 20.268676777419103
+        },
+        {
+         "month": "2026-01",
+         "value": 21.47059253637935
+        },
+        {
+         "month": "2026-02",
+         "value": 23.93832026447936
+        },
+        {
+         "month": "2026-03",
+         "value": 24.704342709945532
+        },
+        {
+         "month": "2026-04",
+         "value": 25.064485260903915
+        },
+        {
+         "month": "2026-05",
+         "value": 20.150891560841156
+        },
+        {
+         "month": "2026-06",
+         "value": 19.27907349469987
+        },
+        {
+         "month": "2026-07",
+         "value": 14.709020153367549
+        },
+        {
+         "month": "2026-08",
+         "value": 13.684202627724053
+        },
+        {
+         "month": "2026-09",
+         "value": 13.580108959972657
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 13.580108959972657
+        }
+       ],
+       "status": "behind",
+       "progress": 0.3990257785268154
+      },
+      {
+       "key": "kr3",
+       "title": "Balance with interest-only borrowers who cannot carry a 30-year annuity at maturity",
+       "unit": "money",
+       "direction": "lower",
+       "baseline": {
+        "value": 12296700,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 11500000
+        },
+        {
+         "horizon": "2027-12",
+         "value": 6500000
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 600000
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "interest_only_affordability_summary_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "failing_annuity_30y_balance",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The test is a model: a 30-year annuity on the outstanding balance at the 10-year mortgage rate against an estimated income at maturity, failing above 30% payment-to-income; 60 loans, € 12,7 mln. at September 2026. A 15-year annuity (131 loans, € 21,4 mln.) is a conversion no lender sells to a borrower in their seventies; that list is the outreach list on the Mortgages page.",
+        "No contact or modification record exists, so the balance only falls when a loan pays down, matures or leaves the cohort, not because a borrower was advised. The model does not net the borrower's own Cauchy savings, annuity and investment balances.",
+        "The 10-year mortgage rate is frozen at 3,80% in the data; the market quoted 3,68% to 4,01% in October 2026."
+       ],
+       "how_to_read": "The outstanding balance of the borrowers who fail even the longest conversion (the count of those who cannot pay the interest alone is the Mortgages key result 1). Halving it by end-2027 is the objective's conversion target.",
+       "agent": "interest_only_affordability_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query interest_only_affordability_summary_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Measure: failing_annuity_30y_balance summed per month. Window: the as-of month. Lower is better. Baseline 12296700 at 2026-06; targets 11500000 by 2026-12, 6500000 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 600000, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 12653500,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 11786800
+        },
+        {
+         "month": "2025-11",
+         "value": 11786800
+        },
+        {
+         "month": "2025-12",
+         "value": 11976300
+        },
+        {
+         "month": "2026-01",
+         "value": 11976300
+        },
+        {
+         "month": "2026-02",
+         "value": 11976300
+        },
+        {
+         "month": "2026-03",
+         "value": 12296700
+        },
+        {
+         "month": "2026-04",
+         "value": 12296700
+        },
+        {
+         "month": "2026-05",
+         "value": 12296700
+        },
+        {
+         "month": "2026-06",
+         "value": 12296700,
+         "expected": 12296700
+        },
+        {
+         "month": "2026-07",
+         "value": 12653500,
+         "expected": 12163916.666666666
+        },
+        {
+         "month": "2026-08",
+         "value": 12653500,
+         "expected": 12031133.333333334
+        },
+        {
+         "month": "2026-09",
+         "value": 12653500,
+         "expected": 11898350
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 12653500,
+         "expected": 11898350
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr4",
+       "title": "Consumer loan balance 30 or more days past due, trailing twelve months",
+       "unit": "share",
+       "digits": 2,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.02027,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.02
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.0175
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 0.02,
+        "breached_at": 0.03
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "delinquency_by_origin_product_month",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "product",
+          "equals": "consumer_loan"
+         }
+        ],
+        "numerator": {
+         "column": "delinquent"
+        },
+        "denominator": {
+         "column": "balance"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "644 loans and € 6,6 mln.; the September 2026 point value is 2,59% and the window peak 2,83%."
+       ],
+       "how_to_read": "The only product in the book with real arrears. Delinquent balance over balance, both summed over twelve months; 2,0% is the end-2026 line.",
+       "as_of": "2026-09",
+       "how_measured": "Query delinquency_by_origin_product_month, one row set for all months, month in column month. Rows kept: product = consumer_loan. Numerator: delinquent summed per month, summed over the window. Denominator: balance summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.02027 at 2026-06; targets 0.02 by 2026-12, 0.0175 by 2027-12. Status is judged over the as-of month: on track at or below 0.02: breached at or above 0.03, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.02074728897753477,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.014345989330517374
+        },
+        {
+         "month": "2025-11",
+         "value": 0.015621145767690671
+        },
+        {
+         "month": "2025-12",
+         "value": 0.01645281920093768
+        },
+        {
+         "month": "2026-01",
+         "value": 0.01789542545559321
+        },
+        {
+         "month": "2026-02",
+         "value": 0.018976301091637168
+        },
+        {
+         "month": "2026-03",
+         "value": 0.019537066738756194
+        },
+        {
+         "month": "2026-04",
+         "value": 0.020148471402566346
+        },
+        {
+         "month": "2026-05",
+         "value": 0.02101487943101471
+        },
+        {
+         "month": "2026-06",
+         "value": 0.02027585982085833
+        },
+        {
+         "month": "2026-07",
+         "value": 0.019903674639301656
+        },
+        {
+         "month": "2026-08",
+         "value": 0.02071904468146148
+        },
+        {
+         "month": "2026-09",
+         "value": 0.02074728897753477
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.02074728897753477
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      }
+     ]
+    },
+    "primary-bank": {
+     "bank": "cauchy",
+     "domain": "primary-bank",
+     "title": "Primary bank",
+     "page": "/primary-bank",
+     "objective": "Make Cauchy the main bank for the customers who already hold their mortgage or savings with it: turn the payment account from an entry product for light customers into the income account of multi-product customers, so that the relationship, not the savings rate, holds the book.",
+     "impediments": [
+      "The launch wave is spent (openings fell from 252 in May 2025 to 35 in September 2026) and the account is priced at € 3,05 a month in a market where the big three bundle it with everything else.",
+      "Adopters hold slightly fewer other products than the rest (2,17 against 2,27; young adopt at 28,0%, seniors at 10,5%); 19,7% of savings holders have the account.",
+      "Distribution runs through 120 intermediaries who sell mortgages, not current accounts; 1.852 of the 2.631 candidates sit with them at 38 or fewer each, and 779 have no intermediary on record.",
+      "The Dutch customer does not move: 2% switched bank in the twelve months to September 2025, there is no IBAN portability, and the ACM names product tying at the big banks as a barrier.",
+      "The live promotion (16 October to 30 November 2026) is twelve months free plus up to € 125, which the primary-bank agent prices."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Customers who use Cauchy as their income account",
+       "unit": "count",
+       "direction": "higher",
+       "baseline": {
+        "value": 1291,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 1650
+        },
+        {
+         "horizon": "2027-12",
+         "value": 2450
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 50
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "primary_bank_behaviour_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "primary_users",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "Primary means salary, pension or business income landed on the payment account in three of the six months ending at the as-of month; the app's own definition, not Cauchy Bank's.",
+        "The synthetic adoption is an optimistic stand-in; Cauchy publishes no payment-account count, and its current-account balance was € 5,0 mln. at 30 June 2026."
+       ],
+       "how_to_read": "1.410 of 9.157 active customers (15,4%) and 75,7% of the 1.863 holders. The target line runs straight from the baseline to 1.650 at end-2026 and 2.450 at end-2027.",
+       "agent": "primary_bank_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query primary_bank_behaviour_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Measure: primary_users summed per month. Window: the as-of month. Higher is better. Baseline 1291 at 2026-06; targets 1650 by 2026-12, 2450 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 50, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 1410,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 531
+        },
+        {
+         "month": "2025-11",
+         "value": 682
+        },
+        {
+         "month": "2025-12",
+         "value": 821
+        },
+        {
+         "month": "2026-01",
+         "value": 911
+        },
+        {
+         "month": "2026-02",
+         "value": 1017
+        },
+        {
+         "month": "2026-03",
+         "value": 1112
+        },
+        {
+         "month": "2026-04",
+         "value": 1203
+        },
+        {
+         "month": "2026-05",
+         "value": 1253
+        },
+        {
+         "month": "2026-06",
+         "value": 1291,
+         "expected": 1291
+        },
+        {
+         "month": "2026-07",
+         "value": 1335,
+         "expected": 1350.8333333333333
+        },
+        {
+         "month": "2026-08",
+         "value": 1387,
+         "expected": 1410.6666666666667
+        },
+        {
+         "month": "2026-09",
+         "value": 1410,
+         "expected": 1470.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 1410,
+         "expected": 1470.5
+        }
+       ],
+       "status": "breached",
+       "progress": 0.10267471958584987
+      },
+      {
+       "key": "kr2",
+       "title": "Payment accounts opened in the month",
+       "unit": "count",
+       "direction": "higher",
+       "baseline": {
+        "value": 50,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 90
+        },
+        {
+         "horizon": "2027-12",
+         "value": 120
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 3,
+        "judge": "each",
+        "on_track_at": 90,
+        "breached_at": 30
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "payment_adoption_by_month",
+        "month_column": "month",
+        "measure": {
+         "column": "accounts_opened",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The 90-a-month target is for the promotion window (16 October to 30 November 2026): twelve months free plus up to € 125 (€ 25 for each of the first four months with five card payments, € 25 for a savings account), the third bonus raise in five months (€ 50 in June, € 75 in September). Openings bought with a card-use bonus are not income accounts; read KR2 with KR1. The data ends before the window."
+       ],
+       "how_to_read": "New payment accounts per month. All three judged months must reach 90 for the key result to be on track; below 30 in any of them the launch has stalled.",
+       "agent": "primary_bank_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query payment_adoption_by_month, one row set for all months, month in column month. All rows kept. Measure: accounts_opened summed per month. Window: the as-of month. Higher is better. Baseline 50 at 2026-06; targets 90 by 2026-12, 120 by 2027-12. Status is judged over the last 3 monthly values, each: on track at or above 90: breached at or below 30, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 35,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 139
+        },
+        {
+         "month": "2025-11",
+         "value": 111
+        },
+        {
+         "month": "2025-12",
+         "value": 115
+        },
+        {
+         "month": "2026-01",
+         "value": 98
+        },
+        {
+         "month": "2026-02",
+         "value": 89
+        },
+        {
+         "month": "2026-03",
+         "value": 62
+        },
+        {
+         "month": "2026-04",
+         "value": 58
+        },
+        {
+         "month": "2026-05",
+         "value": 68
+        },
+        {
+         "month": "2026-06",
+         "value": 50
+        },
+        {
+         "month": "2026-07",
+         "value": 52
+        },
+        {
+         "month": "2026-08",
+         "value": 46
+        },
+        {
+         "month": "2026-09",
+         "value": 35
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-07",
+         "value": 52
+        },
+        {
+         "month": "2026-08",
+         "value": 46
+        },
+        {
+         "month": "2026-09",
+         "value": 35
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr3",
+       "title": "Salary-switch candidates still without a payment account",
+       "unit": "count",
+       "direction": "lower",
+       "baseline": {
+        "value": 2468,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 2531
+        },
+        {
+         "horizon": "2027-12",
+         "value": 2105
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 50
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "primary_bank_candidate_count_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "candidates",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The targets count from September's 2.631, where the agent's first wave starts, so the line rises from the June baseline before it falls; read the status from September on.",
+        "The list shrinks when a candidate opens the account, but also when one churns or moves money to a competitor, and it grows when a customer reaches three products (2.468 in June 2026, 2.631 in September); without a persisted monthly snapshot the movements cannot be told apart. The data holds no contact record, so whether a candidate was approached is unknown.",
+        "Of the 2.631, 779 have no intermediary on record (Cauchy reaches them through its own app and email) and 1.852 sit with 120 intermediaries; 624 are seniors, for whom the switch is a pension, not a salary.",
+        "The competitor-outflow filter is not binding at September 2026 (the count is 2.631 with and without it)."
+       ],
+       "how_to_read": "Active customers with three or more other products and no payment account. 100 fewer than September's 2.631 by end-2026 is the agent's 3% response on the first wave; 526 fewer by end-2027 is 20% of the list.",
+       "agent": "primary_bank_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query primary_bank_candidate_count_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Measure: candidates summed per month. Window: the as-of month. Lower is better. Baseline 2468 at 2026-06; targets 2531 by 2026-12, 2105 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 50, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 2631,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 2631
+        },
+        {
+         "month": "2025-11",
+         "value": 2459
+        },
+        {
+         "month": "2025-12",
+         "value": 2297
+        },
+        {
+         "month": "2026-01",
+         "value": 2189
+        },
+        {
+         "month": "2026-02",
+         "value": 2189
+        },
+        {
+         "month": "2026-03",
+         "value": 2189
+        },
+        {
+         "month": "2026-04",
+         "value": 2189
+        },
+        {
+         "month": "2026-05",
+         "value": 2315
+        },
+        {
+         "month": "2026-06",
+         "value": 2468,
+         "expected": 2468
+        },
+        {
+         "month": "2026-07",
+         "value": 2631,
+         "expected": 2478.5
+        },
+        {
+         "month": "2026-08",
+         "value": 2631,
+         "expected": 2489
+        },
+        {
+         "month": "2026-09",
+         "value": 2631,
+         "expected": 2499.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 2631,
+         "expected": 2499.5
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr4",
+       "title": "Savings holders who also hold the payment account",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.197,
+        "as_of": "2026-09"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.21
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.28
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.005
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "product_holder_profile",
+        "month_column": null,
+        "filters": [
+         {
+          "column": "product",
+          "equals": "savings"
+         }
+        ],
+        "measure": {
+         "column": "transactional_share",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "A snapshot at the window end: it counts every account ever opened, so the judged months all show the same figure.",
+        "Savings holders stand in for the core customers; among mortgage holders the share is 18,7%. The targets rise 1,2 points by end-2026 and 8,2 by end-2027 from the September 2026 baseline."
+       ],
+       "how_to_read": "Of the 9.084 customers with a savings account, the share with a payment account: the strategy's intent (the core customers) measured by holding, not by use.",
+       "as_of": "2026-09",
+       "how_measured": "Query product_holder_profile, run for the as-of month. Rows kept: product = savings. Measure: transactional_share summed per month. Window: the as-of month. Higher is better. Baseline 0.197 at 2026-09; targets 0.21 by 2026-12, 0.28 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.005, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.197,
+       "series": [
+        {
+         "month": "2026-09",
+         "value": 0.197,
+         "expected": 0.197
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.197,
+         "expected": 0.197
+        }
+       ],
+       "status": "at_baseline",
+       "progress": 0
+      },
+      {
+       "key": "kr5",
+       "title": "Other products held by payment-account adopters",
+       "unit": "number",
+       "digits": 2,
+       "direction": "higher",
+       "baseline": {
+        "value": 2.17,
+        "as_of": "2026-09"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 2.21
+        },
+        {
+         "horizon": "2027-12",
+         "value": 2.26
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.05
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "adoption_vs_products",
+        "month_column": null,
+        "filters": [
+         {
+          "column": "cohort",
+          "equals": "payment account"
+         }
+        ],
+        "measure": {
+         "column": "avg_other_products",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "Customers without the account hold 2,27; the targets close about 40% of the gap to them by end-2026 and 90% by end-2027; the gap closes either by adopters buying a second product or by heavier customers adopting, and the figure cannot say which.",
+        "A snapshot at the window end, so the judged months all show the same figure.",
+        "Insurance shows no lift from the account (32,9% insured among adopters against 33,5%), so cross-sell is measured on products held, not on policies."
+       ],
+       "how_to_read": "Average products other than the payment account per adopter; the objective is the account as a door to a second and third product, so this should rise toward the 2,27 of the rest.",
+       "as_of": "2026-09",
+       "how_measured": "Query adoption_vs_products, run for the as-of month. Rows kept: cohort = payment account. Measure: avg_other_products summed per month. Window: the as-of month. Higher is better. Baseline 2.17 at 2026-09; targets 2.21 by 2026-12, 2.26 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.05, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 2.17,
+       "series": [
+        {
+         "month": "2026-09",
+         "value": 2.17,
+         "expected": 2.17
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 2.17,
+         "expected": 2.17
+        }
+       ],
+       "status": "at_baseline",
+       "progress": 0
+      }
+     ]
+    },
+    "mortgages": {
+     "bank": "cauchy",
+     "domain": "mortgages",
+     "title": "Mortgages",
+     "page": "/mortgages",
+     "objective": "Work the interest-only book before the regulator or the maturity date does: by end-2027 every interest-only borrower who reaches pension age before maturity has a tested, recorded and, where it fails, restructured plan agreed through the originating intermediary (or continued interest-only where the test passes), the resets ahead are repriced without losing the loan, and the D-to-G collateral with headroom has been offered an upgrade.",
+     "impediments": [
+      "The AFM and DNB find that lenders \"have only limited insight into whether customers can keep carrying the mortgage costs after retirement\" (Monitor leennormen 2026), so the list is a prioritisation that Cauchy confirms in its own scan with the customer.",
+      "Reach runs through 120 intermediaries; the 47 borrowers on the affordability list with no intermediary on record are not a direct channel; only 25 of the 250 past-pension borrowers hold a payment account.",
+      "The sector cap since 11 May 2026 (Rabobank, Obvion, ASN) is 30% of property value for new interest-only lending; 60 of the 131 on the 15-year list have a balance at or under 30% of value and fit a wholly interest-only refinance under it, so a conversion is not the answer for all of them.",
+      "Label upgrades cost € 15.000 to 25.000 and are the borrower's choice; the label mix did not move in eight months of campaign (25,3% to 27,0% on new loans)."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Interest-only borrowers past pension age who cannot carry the interest alone at maturity",
+       "unit": "count",
+       "direction": "lower",
+       "baseline": {
+        "value": 17,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 16
+        },
+        {
+         "horizon": "2027-12",
+         "value": 6
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 2
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "interest_only_affordability_summary_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "failing_interest_only",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "250 loans are tested (interest-only, maturing after pension age, by 2040, on the book at the as-of month). 18 cannot pay the interest alone at 3,80% from their estimated income at maturity, the AFM's elevated-risk reading; 60 cannot carry a 30-year annuity; 131 cannot carry a 15-year one. The 131 are the outreach list on the Mortgages page, not the key result, because no lender's conversion matches a 15-year test.",
+        "Cauchy Bank's own staging rule (interest-only above 70%, LTV above 80% within five years of maturity or pension, or LTV above 100%) catches zero loans in this book: the failing borrowers have an average current LTV of 32%, none above 60%.",
+        "Without a contact or modification record the count only falls when a loan leaves the cohort, not when a borrower was advised; the model does not net the borrower's own Cauchy balances."
+       ],
+       "how_to_read": "The borrowers for whom continued interest-only is not an option either: the ones to call first. The line from 17 in June 2026 to 16 by December and 6 by end-2027 is the pace; September's 18 is a rate-step artefact (the frozen 10-year rate moved from 3,6% to 3,8% over the window).",
+       "agent": "interest_only_affordability_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query interest_only_affordability_summary_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Measure: failing_interest_only summed per month. Window: the as-of month. Lower is better. Baseline 17 at 2026-06; targets 16 by 2026-12, 6 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 2, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 18,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 14
+        },
+        {
+         "month": "2025-11",
+         "value": 14
+        },
+        {
+         "month": "2025-12",
+         "value": 14
+        },
+        {
+         "month": "2026-01",
+         "value": 14
+        },
+        {
+         "month": "2026-02",
+         "value": 14
+        },
+        {
+         "month": "2026-03",
+         "value": 14
+        },
+        {
+         "month": "2026-04",
+         "value": 17
+        },
+        {
+         "month": "2026-05",
+         "value": 17
+        },
+        {
+         "month": "2026-06",
+         "value": 17,
+         "expected": 17
+        },
+        {
+         "month": "2026-07",
+         "value": 18,
+         "expected": 16.833333333333332
+        },
+        {
+         "month": "2026-08",
+         "value": 18,
+         "expected": 16.666666666666668
+        },
+        {
+         "month": "2026-09",
+         "value": 18,
+         "expected": 16.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 18,
+         "expected": 16.5
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr2",
+       "title": "Failing borrowers above 50% payment-to-income",
+       "unit": "count",
+       "direction": "lower",
+       "baseline": {
+        "value": 49,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 40
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 3
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "interest_only_affordability_summary_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "measure": {
+         "column": "failing_above_50",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "The same model as KR1 on the 15-year annuity; a borrower above 50% needs a longer term, own repayment, or continued interest-only where the balance is inside 30% of value (the sector cap is on value, not on the balance, and 60 of the 131 are inside it).",
+        "\"Failing borrowers whose fixed-rate period ends before the plan is agreed\" cannot be measured: the data cannot record an agreed plan, so the severity cut stands in for it. failing_reset_24m in the same query (15 at September 2026) stays available."
+       ],
+       "how_to_read": "Of the failing cohort, those whose payment after conversion would exceed half their estimated income at maturity. Zero by end-2027 means every one has an agreed plan or has left the cohort.",
+       "agent": "interest_only_affordability_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query interest_only_affordability_summary_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Measure: failing_above_50 summed per month. Window: the as-of month. Lower is better. Baseline 49 at 2026-06; targets 40 by 2026-12, 0 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 3, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 50,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 47
+        },
+        {
+         "month": "2025-11",
+         "value": 47
+        },
+        {
+         "month": "2025-12",
+         "value": 48
+        },
+        {
+         "month": "2026-01",
+         "value": 48
+        },
+        {
+         "month": "2026-02",
+         "value": 48
+        },
+        {
+         "month": "2026-03",
+         "value": 49
+        },
+        {
+         "month": "2026-04",
+         "value": 49
+        },
+        {
+         "month": "2026-05",
+         "value": 49
+        },
+        {
+         "month": "2026-06",
+         "value": 49,
+         "expected": 49
+        },
+        {
+         "month": "2026-07",
+         "value": 50,
+         "expected": 47.5
+        },
+        {
+         "month": "2026-08",
+         "value": 50,
+         "expected": 46
+        },
+        {
+         "month": "2026-09",
+         "value": 50,
+         "expected": 44.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 50,
+         "expected": 44.5
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr3",
+       "title": "Share of mortgages with energy label A",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.2612,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.27
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.285
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.005
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "energy_label_book_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "numerator": {
+         "column": "loans",
+         "filters": [
+          {
+           "column": "energy_label",
+           "equals": "A"
+          }
+         ]
+        },
+        "denominator": {
+         "column": "loans"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "By count of loans (1.345 of 5.159); Cauchy publishes 26,4% \"A or higher\" at end-2025 on its own basis.",
+        "The label is the one on file; the RVO scale is revised in 2030."
+       ],
+       "how_to_read": "Label-A loans over all mortgages on the book at the as-of month. It moves with originations and with upgrades; 28,5% by end-2027 is about 120 more label-A loans on a book whose label-A loans rose by 66 from the end of February to September (1.279 to 1.345) while their share held at about 26%.",
+       "as_of": "2026-09",
+       "how_measured": "Query energy_label_book_by_month (as_of = {as_of}), one row set for all months, month in column month. All rows kept. Numerator: loans summed per month where energy_label = A. Denominator: loans summed per month. The result is numerator over denominator. Window: the as-of month. Higher is better. Baseline 0.2612 at 2026-06; targets 0.27 by 2026-12, 0.285 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.005, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 0.2607094398139174,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.2606112054329372
+        },
+        {
+         "month": "2025-11",
+         "value": 0.26192978768131175
+        },
+        {
+         "month": "2025-12",
+         "value": 0.26101413133832085
+        },
+        {
+         "month": "2026-01",
+         "value": 0.2614782787729051
+        },
+        {
+         "month": "2026-02",
+         "value": 0.26150071560008176
+        },
+        {
+         "month": "2026-03",
+         "value": 0.26181301967146625
+        },
+        {
+         "month": "2026-04",
+         "value": 0.2611234145359372
+        },
+        {
+         "month": "2026-05",
+         "value": 0.2605647907069898
+        },
+        {
+         "month": "2026-06",
+         "value": 0.26119698771304,
+         "expected": 0.2612
+        },
+        {
+         "month": "2026-07",
+         "value": 0.26036549420318333,
+         "expected": 0.26266666666666666
+        },
+        {
+         "month": "2026-08",
+         "value": 0.26066627703097606,
+         "expected": 0.26413333333333333
+        },
+        {
+         "month": "2026-09",
+         "value": 0.2607094398139174,
+         "expected": 0.2656
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.2607094398139174,
+         "expected": 0.2656
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr4",
+       "title": "Mortgages on energy label E, F or G",
+       "unit": "count",
+       "direction": "lower",
+       "baseline": {
+        "value": 973,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 960
+        },
+        {
+         "horizon": "2027-12",
+         "value": 900
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 20
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "energy_label_book_by_month",
+        "parameters": {
+         "as_of": "{as_of}"
+        },
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "energy_label",
+          "in": [
+           "E",
+           "F",
+           "G"
+          ]
+         }
+        ],
+        "measure": {
+         "column": "loans",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "922 of the 994 have € 20.000 or more of headroom at 80% of indexed value; the upgrade offer reaches them, the other 72 it does not.",
+        "A loan leaves this count by upgrade or by repayment; the data cannot tell which. They are not \"the 2030 rental-ban labels\": the draft decree of July 2026 requires rental homes to reach label D by 1 January 2029 and owner-occupied homes are out of its scope; the owner-occupier levers are lender pricing (ABN AMRO and Florius price from label D since 1 April 2026, Rabobank 0,15 point at A) and the NHG energy headroom (€ 498.200)."
+       ],
+       "how_to_read": "The worst labels on the book. 960 by end-2026 and 900 by end-2027 is about 90 borrower-paid upgrades in fifteen months on a book where eight months of campaign moved the mix by a point.",
+       "as_of": "2026-09",
+       "how_measured": "Query energy_label_book_by_month (as_of = {as_of}), one row set for all months, month in column month. Rows kept: energy_label in (E, F, G). Measure: loans summed per month. Window: the as-of month. Lower is better. Baseline 973 at 2026-06; targets 960 by 2026-12, 900 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 20, otherwise behind.",
+       "resolved_parameters": {
+        "as_of": "2026-09"
+       },
+       "value": 994,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 916
+        },
+        {
+         "month": "2025-11",
+         "value": 916
+        },
+        {
+         "month": "2025-12",
+         "value": 925
+        },
+        {
+         "month": "2026-01",
+         "value": 934
+        },
+        {
+         "month": "2026-02",
+         "value": 939
+        },
+        {
+         "month": "2026-03",
+         "value": 945
+        },
+        {
+         "month": "2026-04",
+         "value": 958
+        },
+        {
+         "month": "2026-05",
+         "value": 965
+        },
+        {
+         "month": "2026-06",
+         "value": 973,
+         "expected": 973
+        },
+        {
+         "month": "2026-07",
+         "value": 982,
+         "expected": 970.8333333333334
+        },
+        {
+         "month": "2026-08",
+         "value": 989,
+         "expected": 968.6666666666666
+        },
+        {
+         "month": "2026-09",
+         "value": 994,
+         "expected": 966.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 994,
+         "expected": 966.5
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr5",
+       "title": "Interest-only share of new mortgages, trailing twelve months (a guardrail)",
+       "unit": "share",
+       "digits": 1,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.05405,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.05
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.05
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 0.05,
+        "breached_at": 0.1
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "mortgage_originations_by_month",
+        "month_column": "month",
+        "numerator": {
+         "column": "interest_only"
+        },
+        "denominator": {
+         "column": "loans"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "14 of 294 originations in the twelve months to September 2026; the data has no originations in September 2026, so the window holds eleven months of lending.",
+        "The sector cap since 11 May 2026 (Rabobank, Obvion) is 30% of value and € 150.000 per loan; the data carries no interest-only portion, only the flag."
+       ],
+       "how_to_read": "Interest-only loans over all mortgages originated in the last twelve months. Under 5% keeps new lending inside the norm the sector has moved to; 10% would be back at the 2010s mix.",
+       "as_of": "2026-09",
+       "how_measured": "Query mortgage_originations_by_month, one row set for all months, month in column month. All rows kept. Numerator: interest_only summed per month, summed over the window. Denominator: loans summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.05405 at 2026-06; targets 0.05 by 2026-12, 0.05 by 2027-12. Status is judged over the as-of month: on track at or below 0.05: breached at or above 0.1, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.047619047619047616,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.06896551724137931
+        },
+        {
+         "month": "2025-11",
+         "value": 0.06551724137931035
+        },
+        {
+         "month": "2025-12",
+         "value": 0.0625
+        },
+        {
+         "month": "2026-01",
+         "value": 0.05448717948717949
+        },
+        {
+         "month": "2026-02",
+         "value": 0.04918032786885246
+        },
+        {
+         "month": "2026-03",
+         "value": 0.05466237942122187
+        },
+        {
+         "month": "2026-04",
+         "value": 0.050473186119873815
+        },
+        {
+         "month": "2026-05",
+         "value": 0.056666666666666664
+        },
+        {
+         "month": "2026-06",
+         "value": 0.05405405405405406
+        },
+        {
+         "month": "2026-07",
+         "value": 0.04697986577181208
+        },
+        {
+         "month": "2026-08",
+         "value": 0.050793650793650794
+        },
+        {
+         "month": "2026-09",
+         "value": 0.047619047619047616
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.047619047619047616
+        }
+       ],
+       "status": "on_track",
+       "progress": 1
+      }
+     ]
+    },
+    "fraud": {
+     "bank": "cauchy",
+     "domain": "fraud",
+     "title": "Fraud",
+     "page": "/fraud",
+     "objective": "Make the payment account safe to scale: bring scam losses on payment accounts back to the pre-wave rate and keep them there while the account base grows, with more cases caught by the bank than reported by the customer.",
+     "impediments": [
+      "Bank-helpdesk fraud is partly reimbursed under the coulance framework (just over 45% of the damage in 2025, NVB) and may become a legal obligation under PSR/PSD3, so for that type much of the loss is the bank's own cost.",
+      "After the May and June 2026 wave (25 and 24 cases), August brought a smaller scam rise (6 cases) that September did not continue (6 cases of all types, € 8.975 lost); a repeat in Q4 would miss the end-2026 targets.",
+      "Every fraud case sits on a payment account, Cauchy Bank's only transactional product, so the whole payment base is the target, not the new accounts alone."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Scam cases per 1.000 open payment accounts, per month",
+       "unit": "per_1000",
+       "digits": 2,
+       "direction": "lower",
+       "baseline": {
+        "value": 10.78,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 2
+        },
+        {
+         "horizon": "2027-12",
+         "value": 1.5
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 3,
+        "judge": "each",
+        "on_track_at": 2,
+        "breached_at": 4
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "fraud_rate_by_cohort",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "family",
+          "equals": "scam"
+         },
+         {
+          "column": "cohort",
+          "in": [
+           "payment account under 6 months",
+           "payment account 6 months or older"
+          ]
+         }
+        ],
+        "numerator": {
+         "column": "cases"
+        },
+        "denominator": {
+         "column": "open_accounts"
+        },
+        "window": {
+         "kind": "point"
+        },
+        "scale": 1000
+       },
+       "caveats": [
+        "The controls the proposal names (a four-hour delay on first payment to a new payee, a delay on limit raises, the in-app bank-impersonation warning) are not in the book, so KR1 can be tracked but not attributed to a control.",
+        "Scam is bank-helpdesk scam, phishing, iDEAL invoice scam and investment scam; account takeover and card skimming are other families.",
+        "Cases are by occurrence month and fill late; the last month understates.",
+        "September 2026 is 1,60 (3 cases on the 1.874 accounts with a balance row in September, 1.863 still open at the month end), July 1,11 and August 3,25; the three-month average is 1,99. Each of the last three months is judged, the way the agent fires, so one wave month reads breached; an average would hide it.",
+        "The book's rate is more than fifty times the national one (44 bank-helpdesk cases on a base that grew to 1.863 accounts against the NVB's 5.900 victims in 2025, roughly 0,4 per 1.000 adults), so the targets are relative to the book, not to the sector."
+       ],
+       "how_to_read": "Scam cases over open payment accounts in the month, per thousand, each of the last three months judged. 2,0 is the pre-wave level and the end-2026 line; 4,0 in any month is twice it.",
+       "agent": "fraud_wave_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query fraud_rate_by_cohort, one row set for all months, month in column month. Rows kept: family = scam and cohort in (payment account under 6 months, payment account 6 months or older). Numerator: cases summed per month. Denominator: open_accounts summed per month. The result is numerator over denominator. Window: the as-of month. Multiplied by 1000. Lower is better. Baseline 10.78 at 2026-06; targets 2 by 2026-12, 1.5 by 2027-12. Status is judged over the last 3 monthly values, each: on track at or below 2: breached at or above 4, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 1.6008537886873,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 2.5597269624573378
+        },
+        {
+         "month": "2025-11",
+         "value": 3.127443315089914
+        },
+        {
+         "month": "2025-12",
+         "value": 3.604902667627974
+        },
+        {
+         "month": "2026-01",
+         "value": 4.065040650406504
+        },
+        {
+         "month": "2026-02",
+         "value": 2.569043031470777
+        },
+        {
+         "month": "2026-03",
+         "value": 3.101736972704715
+        },
+        {
+         "month": "2026-04",
+         "value": 1.8050541516245489
+        },
+        {
+         "month": "2026-05",
+         "value": 12.20220801859384
+        },
+        {
+         "month": "2026-06",
+         "value": 10.783200908059024
+        },
+        {
+         "month": "2026-07",
+         "value": 1.1092623405435387
+        },
+        {
+         "month": "2026-08",
+         "value": 3.252032520325203
+        },
+        {
+         "month": "2026-09",
+         "value": 1.6008537886873
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-07",
+         "value": 1.1092623405435387
+        },
+        {
+         "month": "2026-08",
+         "value": 3.252032520325203
+        },
+        {
+         "month": "2026-09",
+         "value": 1.6008537886873
+        }
+       ],
+       "status": "behind",
+       "progress": 0.9891321348397307
+      },
+      {
+       "key": "kr2",
+       "title": "Loss after recovery per month, average of the last three months",
+       "unit": "money",
+       "direction": "lower",
+       "baseline": {
+        "value": 31209,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 10000
+        },
+        {
+         "horizon": "2027-12",
+         "value": 8333
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 10000,
+        "breached_at": 25000
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "fraud_cases_by_month",
+        "month_column": "month",
+        "measure": {
+         "column": "loss",
+         "aggregate": "mean"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 3
+        }
+       },
+       "caveats": [
+        "All fraud types, all accounts; loss is the amount not recovered, before any reimbursement: bank-helpdesk losses are partly the bank's under the coulance framework (just over 45% reimbursed in 2025, NVB), phishing and account-takeover losses usually the customer's. Cases fill late by occurrence month.",
+        "The wave months lost € 44.176 (May 2026) and € 43.388 (June); one such month moves the three-month average by a third."
+       ],
+       "how_to_read": "€ 10.000 a month is the Q4 2026 line (a full year 2026 at or below € 200.000); € 8.333 a month is € 100.000 for 2027.",
+       "agent": "fraud_wave_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query fraud_cases_by_month, one row set for all months, month in column month. All rows kept. Measure: loss summed per month, averaged over the window. Window: the last 3 months ending at the as-of month. Lower is better. Baseline 31209 at 2026-06; targets 10000 by 2026-12, 8333 by 2027-12. Status is judged over the as-of month: on track at or below 10000: breached at or above 25000, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 8458.333333333334,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 5148.666666666667
+        },
+        {
+         "month": "2025-11",
+         "value": 7718.666666666667
+        },
+        {
+         "month": "2025-12",
+         "value": 8344.333333333334
+        },
+        {
+         "month": "2026-01",
+         "value": 9294
+        },
+        {
+         "month": "2026-02",
+         "value": 7580
+        },
+        {
+         "month": "2026-03",
+         "value": 8693
+        },
+        {
+         "month": "2026-04",
+         "value": 6185.666666666667
+        },
+        {
+         "month": "2026-05",
+         "value": 19868.333333333332
+        },
+        {
+         "month": "2026-06",
+         "value": 31209
+        },
+        {
+         "month": "2026-07",
+         "value": 30234.333333333332
+        },
+        {
+         "month": "2026-08",
+         "value": 19929.333333333332
+        },
+        {
+         "month": "2026-09",
+         "value": 8458.333333333334
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 8458.333333333334
+        }
+       ],
+       "status": "on_track",
+       "progress": 0.9945211866876492
+      },
+      {
+       "key": "kr3",
+       "title": "Share of cases reported by the customer, trailing twelve months",
+       "unit": "share",
+       "digits": 1,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.5281,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.35
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.25
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.05
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "fraud_rate_by_cohort",
+        "month_column": "month",
+        "numerator": {
+         "column": "customer_reported"
+        },
+        "denominator": {
+         "column": "cases"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "The rest were found by a rule or a model; cases the customer reported recover a little less (25,4% against 28,3% for rules and 28,6% for models).",
+        "52 of 98 cases in the twelve months to September 2026."
+       ],
+       "how_to_read": "Lower is better: the bank finding the fraud before the customer does. The objective's 65% bank detection in Q4 2026 is 35% customer-reported here.",
+       "as_of": "2026-09",
+       "how_measured": "Query fraud_rate_by_cohort, one row set for all months, month in column month. All rows kept. Numerator: customer_reported summed per month, summed over the window. Denominator: cases summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.5281 at 2026-06; targets 0.35 by 2026-12, 0.25 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 0.05, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.5306122448979592,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.5454545454545454
+        },
+        {
+         "month": "2025-11",
+         "value": 0.5625
+        },
+        {
+         "month": "2025-12",
+         "value": 0.6190476190476191
+        },
+        {
+         "month": "2026-01",
+         "value": 0.5185185185185185
+        },
+        {
+         "month": "2026-02",
+         "value": 0.5161290322580645
+        },
+        {
+         "month": "2026-03",
+         "value": 0.5675675675675675
+        },
+        {
+         "month": "2026-04",
+         "value": 0.5609756097560976
+        },
+        {
+         "month": "2026-05",
+         "value": 0.5454545454545454
+        },
+        {
+         "month": "2026-06",
+         "value": 0.5280898876404494,
+         "expected": 0.5281
+        },
+        {
+         "month": "2026-07",
+         "value": 0.5217391304347826,
+         "expected": 0.4984166666666667
+        },
+        {
+         "month": "2026-08",
+         "value": 0.5360824742268041,
+         "expected": 0.46873333333333334
+        },
+        {
+         "month": "2026-09",
+         "value": 0.5306122448979592,
+         "expected": 0.43905
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.5306122448979592,
+         "expected": 0.43905
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr4",
+       "title": "Recovery rate, trailing twelve months",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.283,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.35
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.45
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.03
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "fraud_cases_by_month",
+        "month_column": "month",
+        "numerator": {
+         "column": "recovered"
+        },
+        "denominator": {
+         "column": "attempted"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "Recovered over attempted, in money; € 62.241 of € 232.355 in the twelve months to September 2026. The last three months alone recover 21,1%."
+       ],
+       "how_to_read": "How much of the attempted amount came back. The line runs from 28% to 35% at end-2026 and 45% at end-2027; rules and models recover more than customer reports, so KR3 moves this one.",
+       "as_of": "2026-09",
+       "how_measured": "Query fraud_cases_by_month, one row set for all months, month in column month. All rows kept. Numerator: recovered summed per month, summed over the window. Denominator: attempted summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Higher is better. Baseline 0.283 at 2026-06; targets 0.35 by 2026-12, 0.45 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.03, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.2678788922123475,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.25796483750665955
+        },
+        {
+         "month": "2025-11",
+         "value": 0.25574866651353906
+        },
+        {
+         "month": "2025-12",
+         "value": 0.2493333617765642
+        },
+        {
+         "month": "2026-01",
+         "value": 0.2544823685859713
+        },
+        {
+         "month": "2026-02",
+         "value": 0.2659255487666893
+        },
+        {
+         "month": "2026-03",
+         "value": 0.24850358159160044
+        },
+        {
+         "month": "2026-04",
+         "value": 0.24166554038834076
+        },
+        {
+         "month": "2026-05",
+         "value": 0.24711863720148272
+        },
+        {
+         "month": "2026-06",
+         "value": 0.2829522384360971,
+         "expected": 0.283
+        },
+        {
+         "month": "2026-07",
+         "value": 0.2836257447218062,
+         "expected": 0.29416666666666663
+        },
+        {
+         "month": "2026-08",
+         "value": 0.27526801569727927,
+         "expected": 0.3053333333333333
+        },
+        {
+         "month": "2026-09",
+         "value": 0.2678788922123475,
+         "expected": 0.3165
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.2678788922123475,
+         "expected": 0.3165
+        }
+       ],
+       "status": "breached",
+       "progress": 0
+      },
+      {
+       "key": "kr5",
+       "title": "Bank-helpdesk scam share of loss, trailing twelve months",
+       "unit": "share",
+       "digits": 1,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.4703,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.3
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.25
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.05
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "fraud_by_month_type",
+        "month_column": "month",
+        "numerator": {
+         "column": "loss",
+         "filters": [
+          {
+           "column": "fraud_type",
+           "equals": "bank_helpdesk_scam"
+          }
+         ]
+        },
+        "denominator": {
+         "column": "loss"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "A proxy for the bank's own cost: bank-helpdesk fraud is the type the coulance framework reimburses; the data has no reimbursed_amount field.",
+        "A phishing-led month lowers this share without any control working: June 2026 lost 35% to bank-helpdesk scams and 47% to phishing. Read with KR2, never alone.",
+        "€ 78.763 of € 170.114 in the twelve months to September 2026."
+       ],
+       "how_to_read": "Of all fraud loss, the part from callers posing as the bank. Below 30% by end-2026 means the impersonation warning and the payee delay are working on the type the bank pays for.",
+       "agent": "fraud_wave_watch",
+       "as_of": "2026-09",
+       "how_measured": "Query fraud_by_month_type, one row set for all months, month in column month. All rows kept. Numerator: loss summed per month where fraud_type = bank_helpdesk_scam, summed over the window. Denominator: loss summed per month, summed over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.4703 at 2026-06; targets 0.3 by 2026-12, 0.25 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 0.05, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.46298908954100826,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.4814052553486814
+        },
+        {
+         "month": "2025-11",
+         "value": 0.4343174570517436
+        },
+        {
+         "month": "2025-12",
+         "value": 0.5082693947144075
+        },
+        {
+         "month": "2026-01",
+         "value": 0.6292567913890312
+        },
+        {
+         "month": "2026-02",
+         "value": 0.6118914128277749
+        },
+        {
+         "month": "2026-03",
+         "value": 0.6101454242765509
+        },
+        {
+         "month": "2026-04",
+         "value": 0.599967326085665
+        },
+        {
+         "month": "2026-05",
+         "value": 0.5002735254288968
+        },
+        {
+         "month": "2026-06",
+         "value": 0.47031456656542225,
+         "expected": 0.4703
+        },
+        {
+         "month": "2026-07",
+         "value": 0.46376165728404123,
+         "expected": 0.4419166666666667
+        },
+        {
+         "month": "2026-08",
+         "value": 0.47150108598982376,
+         "expected": 0.4135333333333333
+        },
+        {
+         "month": "2026-09",
+         "value": 0.46298908954100826,
+         "expected": 0.38515
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.46298908954100826,
+         "expected": 0.38515
+        }
+       ],
+       "status": "breached",
+       "progress": 0.03318615732633562
+      }
+     ]
+    },
+    "customers": {
+     "bank": "cauchy",
+     "domain": "customers",
+     "title": "Customers",
+     "page": "/customers",
+     "objective": "Turn a one-product, intermediary-sourced book into primary-bank relationships: hold the customer count, halve the attrition of single-product and young customers, and make the payment account the door to a second and third product rather than a stand-alone app.",
+     "impediments": [
+      "The bank does not own most relationships: 70,5% of customers came through an intermediary whose incentive is the mortgage, not the current account.",
+      "The target segment is the leaking segment: the payment account was aimed at younger customers, and young customers churn at 13,5% over the window with 1,88 products.",
+      "Thin margin to pay for retention: NIM 1,21%, cost/income 74,4%, net result down 42% in 2025; every retention offer competes with the 2028 cost/income target of under 55%."
+     ],
+     "as_of": "2026-09",
+     "key_results": [
+      {
+       "key": "kr1",
+       "title": "Customers with the bank at month end",
+       "unit": "count",
+       "direction": "higher",
+       "baseline": {
+        "value": 9153,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 9180
+        },
+        {
+         "horizon": "2027-12",
+         "value": 9450
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 20
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "customers_by_month",
+        "month_column": "month",
+        "measure": {
+         "column": "active",
+         "aggregate": "last"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "On the book and not churned at the month end; 9.032 in October 2024, about +5 a month over the window. September 2026 is the window's highest joiner (56) and leaver (49) month."
+       ],
+       "how_to_read": "The headline count. +20 a month to end-2027 means joiners at 48 and leavers at 28 a month against 44 and 38 today.",
+       "as_of": "2026-09",
+       "how_measured": "Query customers_by_month, one row set for all months, month in column month. All rows kept. Measure: active summed per month. Window: the as-of month. Higher is better. Baseline 9153 at 2026-06; targets 9180 by 2026-12, 9450 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 20, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 9157,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 9118
+        },
+        {
+         "month": "2025-11",
+         "value": 9119
+        },
+        {
+         "month": "2025-12",
+         "value": 9120
+        },
+        {
+         "month": "2026-01",
+         "value": 9132
+        },
+        {
+         "month": "2026-02",
+         "value": 9134
+        },
+        {
+         "month": "2026-03",
+         "value": 9136
+        },
+        {
+         "month": "2026-04",
+         "value": 9147
+        },
+        {
+         "month": "2026-05",
+         "value": 9143
+        },
+        {
+         "month": "2026-06",
+         "value": 9153,
+         "expected": 9153
+        },
+        {
+         "month": "2026-07",
+         "value": 9160,
+         "expected": 9157.5
+        },
+        {
+         "month": "2026-08",
+         "value": 9150,
+         "expected": 9162
+        },
+        {
+         "month": "2026-09",
+         "value": 9157,
+         "expected": 9166.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 9157,
+         "expected": 9166.5
+        }
+       ],
+       "status": "behind",
+       "progress": 0.013468013468013467
+      },
+      {
+       "key": "kr2",
+       "title": "Customers who left, trailing twelve months",
+       "unit": "count",
+       "direction": "lower",
+       "baseline": {
+        "value": 447,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 430
+        },
+        {
+         "horizon": "2027-12",
+         "value": 370
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 20
+       },
+       "formula": {
+        "kind": "measure",
+        "query": "customers_by_month",
+        "month_column": "month",
+        "measure": {
+         "column": "churned",
+         "aggregate": "sum"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "452 against 391 in the twelve months before: 4,9% of average active customers against 4,3%. The book carries no satisfaction measure (NPS or CES, Cauchy Bank's stated engagement measures), so the leavers cannot be read against them.",
+        "The data has no churn reason; the rate-cut months moved balances more than customers (197 leavers November 2025 to March 2026 against 186 a year earlier). September 2026 (49 leavers, the window's highest) is inside the twelve months."
+       ],
+       "how_to_read": "Leavers summed over the last twelve months. 370 a year is 4,0% attrition on the current book.",
+       "as_of": "2026-09",
+       "how_measured": "Query customers_by_month, one row set for all months, month in column month. All rows kept. Measure: churned summed per month, summed over the window. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 447 at 2026-06; targets 430 by 2026-12, 370 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or below the line, breached when worse than the line by more than 20, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 452,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 427
+        },
+        {
+         "month": "2025-11",
+         "value": 435
+        },
+        {
+         "month": "2025-12",
+         "value": 437
+        },
+        {
+         "month": "2026-01",
+         "value": 441
+        },
+        {
+         "month": "2026-02",
+         "value": 445
+        },
+        {
+         "month": "2026-03",
+         "value": 438
+        },
+        {
+         "month": "2026-04",
+         "value": 431
+        },
+        {
+         "month": "2026-05",
+         "value": 446
+        },
+        {
+         "month": "2026-06",
+         "value": 447,
+         "expected": 447
+        },
+        {
+         "month": "2026-07",
+         "value": 443,
+         "expected": 444.1666666666667
+        },
+        {
+         "month": "2026-08",
+         "value": 444,
+         "expected": 441.3333333333333
+        },
+        {
+         "month": "2026-09",
+         "value": 452,
+         "expected": 438.5
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 452,
+         "expected": 438.5
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr3",
+       "title": "Attrition of young customers, trailing twelve months",
+       "unit": "share",
+       "digits": 1,
+       "direction": "lower",
+       "baseline": {
+        "value": 0.08493,
+        "as_of": "2026-06"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.08
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.065
+        }
+       ],
+       "status_rule": {
+        "kind": "threshold",
+        "months": 1,
+        "judge": "each",
+        "on_track_at": 0.08,
+        "breached_at": 0.12
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "customers_by_month",
+        "month_column": "month",
+        "filters": [
+         {
+          "column": "segment",
+          "equals": "young"
+         }
+        ],
+        "numerator": {
+         "column": "churned",
+         "aggregate": "sum"
+        },
+        "denominator": {
+         "column": "active",
+         "aggregate": "mean"
+        },
+        "window": {
+         "kind": "last_months",
+         "months": 12
+        }
+       },
+       "caveats": [
+        "166 leavers over an average of 1.914 active young customers; the whole-window attrition (293 of 2.174 seen, 13,5%) counts two years. September 2026, the window's last and highest leaver month, is inside the twelve.",
+        "One-product customers (11,2% over the window) are the other leaking group and need a per-month products query to be judged the same way."
+       ],
+       "how_to_read": "Young leavers in the last twelve months over the average young customer count. 8% is the end-2026 line; 12% would be worse than the window as a whole.",
+       "as_of": "2026-09",
+       "how_measured": "Query customers_by_month, one row set for all months, month in column month. Rows kept: segment = young. Numerator: churned summed per month, summed over the window. Denominator: active summed per month, averaged over the window. The result is numerator over denominator. Window: the last 12 months ending at the as-of month. Lower is better. Baseline 0.08493 at 2026-06; targets 0.08 by 2026-12, 0.065 by 2027-12. Status is judged over the as-of month: on track at or below 0.08: breached at or above 0.12, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.08670671193523113,
+       "series": [
+        {
+         "month": "2025-10",
+         "value": 0.07149195081759412
+        },
+        {
+         "month": "2025-11",
+         "value": 0.075190516511431
+        },
+        {
+         "month": "2025-12",
+         "value": 0.07791546426752673
+        },
+        {
+         "month": "2026-01",
+         "value": 0.08274453051843024
+        },
+        {
+         "month": "2026-02",
+         "value": 0.0835076634077616
+        },
+        {
+         "month": "2026-03",
+         "value": 0.08065413759150648
+        },
+        {
+         "month": "2026-04",
+         "value": 0.08138037599793974
+        },
+        {
+         "month": "2026-05",
+         "value": 0.08470345183782388
+        },
+        {
+         "month": "2026-06",
+         "value": 0.08493375339864485
+        },
+        {
+         "month": "2026-07",
+         "value": 0.08464601003981305
+        },
+        {
+         "month": "2026-08",
+         "value": 0.08540554615284468
+        },
+        {
+         "month": "2026-09",
+         "value": 0.08670671193523113
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.08670671193523113
+        }
+       ],
+       "status": "behind",
+       "progress": 0
+      },
+      {
+       "key": "kr4",
+       "title": "Customers holding two or more products",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.7968,
+        "as_of": "2026-09"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.81
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.85
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.005
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "products_per_customer",
+        "month_column": null,
+        "numerator": {
+         "column": "customers",
+         "filters": [
+          {
+           "column": "distinct_products",
+           "gte": 2
+          }
+         ]
+        },
+        "denominator": {
+         "column": "customers"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "All 10.000 customers seen over the window, leavers included; among active customers the share is 80,3%.",
+        "A snapshot at the window end, so the judged months all show the same figure."
+       ],
+       "how_to_read": "7.968 of 10.000 hold two or more products; 2.032 hold one. 85% by end-2027 means 1.500 one-product customers at most.",
+       "as_of": "2026-09",
+       "how_measured": "Query products_per_customer, run for the as-of month. All rows kept. Numerator: customers summed per month where distinct_products >= 2. Denominator: customers summed per month. The result is numerator over denominator. Window: the as-of month. Higher is better. Baseline 0.7968 at 2026-09; targets 0.81 by 2026-12, 0.85 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.005, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.7968,
+       "series": [
+        {
+         "month": "2026-09",
+         "value": 0.7968,
+         "expected": 0.7968
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.7968,
+         "expected": 0.7968
+        }
+       ],
+       "status": "at_baseline",
+       "progress": 0
+      },
+      {
+       "key": "kr5",
+       "title": "Young customers with an active insurance policy",
+       "unit": "share",
+       "digits": 1,
+       "direction": "higher",
+       "baseline": {
+        "value": 0.1881,
+        "as_of": "2026-09"
+       },
+       "targets": [
+        {
+         "horizon": "2026-12",
+         "value": 0.21
+        },
+        {
+         "horizon": "2027-12",
+         "value": 0.26
+        }
+       ],
+       "status_rule": {
+        "kind": "glide",
+        "months": 1,
+        "judge": "each",
+        "tolerance": 0.005
+       },
+       "formula": {
+        "kind": "ratio",
+        "query": "insurance_cross_sell",
+        "month_column": null,
+        "filters": [
+         {
+          "column": "segment",
+          "equals": "young"
+         }
+        ],
+        "numerator": {
+         "column": "with_policy"
+        },
+        "denominator": {
+         "column": "customers"
+        },
+        "window": {
+         "kind": "point"
+        }
+       },
+       "caveats": [
+        "409 of 2.174 young customers; mass is at 37%, affluent at 43%. A snapshot at the window end."
+       ],
+       "how_to_read": "The under-insured segment the bancassurance arm can reach through the app. 26% by end-2027 is still below mass today.",
+       "as_of": "2026-09",
+       "how_measured": "Query insurance_cross_sell, run for the as-of month. Rows kept: segment = young. Numerator: with_policy summed per month. Denominator: customers summed per month. The result is numerator over denominator. Window: the as-of month. Higher is better. Baseline 0.1881 at 2026-09; targets 0.21 by 2026-12, 0.26 by 2027-12. Status is judged over the as-of month against the straight line from the baseline to the targets: on track at or above the line, breached when worse than the line by more than 0.005, otherwise behind.",
+       "resolved_parameters": {},
+       "value": 0.18813247470101196,
+       "series": [
+        {
+         "month": "2026-09",
+         "value": 0.18813247470101196,
+         "expected": 0.1881
+        }
+       ],
+       "judged": [
+        {
+         "month": "2026-09",
+         "value": 0.18813247470101196,
+         "expected": 0.1881
+        }
+       ],
+       "status": "at_baseline",
+       "progress": 0.0004516648263139811
+      }
+     ]
+    }
+   }
+  }
+ },
+ "not_found": {
+  "bank": "cauchy",
+  "domain": "treasury",
+  "status": 404,
+  "body": {
+   "error": "No OKR for domain 'treasury' at Cauchy Bank"
+  }
+ }
+}

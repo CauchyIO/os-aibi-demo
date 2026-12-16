@@ -1,0 +1,149 @@
+# The Cauchy fraud-ring ontology (CAU-2334), imported into the OntoBricks domain `NNFraudRing`.
+# Design: docs/fraud-ring-explorer-prototype.md, section "Ontology (core)".
+# The ontology's rdfs:comment is also the domain's description (Domain > General): the import
+# script copies it, since OntoBricks' own import does not.
+# Every property has one domain and one range: OntoBricks reads only the first of each, and
+# Payment carries debitedFrom and paidTo so both kinds of payment inherit them.
+
+@prefix :           <https://cauchy.io/ontology/cauchy-fraud-ring#> .
+@prefix ontobricks: <http://ontobricks.com/schema#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+<https://cauchy.io/ontology/cauchy-fraud-ring>
+    a owl:Ontology ;
+    rdfs:label "Cauchy fraud ring" ;
+    rdfs:comment "Cauchy Bank fraud-ring demo: victims, their accounts and fraud cases from Cauchy Bank's synthetic book, the mule accounts the stolen money went to, and the ring that connects them." .
+
+# Classes
+
+:Customer a owl:Class ;
+    rdfs:label "Customer" ;
+    rdfs:comment "An Cauchy customer; a victim when a fraud case or a payment into a mule account touches one of their accounts." ;
+    ontobricks:icon "👤" .
+
+:Account a owl:Class ;
+    rdfs:label "Account" ;
+    rdfs:comment "An account a customer holds at Cauchy Bank." ;
+    ontobricks:icon "🏦" .
+
+:FraudCase a owl:Class ;
+    rdfs:label "Fraud case" ;
+    rdfs:comment "A fraud the bank knows about: reported by the customer or detected by the bank." ;
+    ontobricks:icon "🚨" .
+
+:Payment a owl:Class ;
+    rdfs:label "Payment" ;
+    rdfs:comment "A payment out of an Cauchy account into a mule account." ;
+    ontobricks:icon "💸" .
+
+:FraudulentPayment a owl:Class ;
+    rdfs:subClassOf :Payment ;
+    rdfs:label "Fraudulent payment" ;
+    rdfs:comment "A payment the book marks as fraud; it belongs to a fraud case." ;
+    ontobricks:icon "💸" .
+
+:UnreportedPayment a owl:Class ;
+    rdfs:subClassOf :Payment ;
+    rdfs:label "Unreported payment" ;
+    rdfs:comment "A payment into a ring's mule account that no one has reported yet." ;
+    ontobricks:icon "⚠️" .
+
+:MuleAccount a owl:Class ;
+    rdfs:label "Mule account" ;
+    rdfs:comment "An account at another bank, held in someone else's name, that collects stolen money." ;
+    ontobricks:icon "🫏" .
+
+:FraudRing a owl:Class ;
+    rdfs:label "Fraud ring" ;
+    rdfs:comment "One criminal group behind many scams, known by the mule accounts it uses." ;
+    ontobricks:icon "🕸️" .
+
+:Partner a owl:Class ;
+    rdfs:label "Partner" ;
+    rdfs:comment "The intermediary who brings a customer to the bank and serves them." ;
+    ontobricks:icon "🤝" .
+
+:Region a owl:Class ;
+    rdfs:label "Region" ;
+    rdfs:comment "A region where the bank has customers." ;
+    ontobricks:icon "📍" .
+
+# Relationships
+
+:holds a owl:ObjectProperty ;
+    rdfs:label "holds" ;
+    rdfs:domain :Customer ;
+    rdfs:range :Account .
+
+:affects a owl:ObjectProperty ;
+    rdfs:label "affects" ;
+    rdfs:comment "The account the fraud case is about." ;
+    rdfs:domain :FraudCase ;
+    rdfs:range :Account .
+
+:partOf a owl:ObjectProperty ;
+    rdfs:label "part of" ;
+    rdfs:domain :FraudulentPayment ;
+    rdfs:range :FraudCase .
+
+:debitedFrom a owl:ObjectProperty ;
+    rdfs:label "debited from" ;
+    rdfs:comment "The Cauchy account the money left." ;
+    rdfs:domain :Payment ;
+    rdfs:range :Account .
+
+:paidTo a owl:ObjectProperty ;
+    rdfs:label "paid to" ;
+    rdfs:comment "The mule account the money went to." ;
+    rdfs:domain :Payment ;
+    rdfs:range :MuleAccount .
+
+:memberOf a owl:ObjectProperty ;
+    rdfs:label "member of" ;
+    rdfs:domain :MuleAccount ;
+    rdfs:range :FraudRing .
+
+:servedBy a owl:ObjectProperty ;
+    rdfs:label "served by" ;
+    rdfs:domain :Customer ;
+    rdfs:range :Partner .
+
+:livesIn a owl:ObjectProperty ;
+    rdfs:label "lives in" ;
+    rdfs:domain :Customer ;
+    rdfs:range :Region .
+
+# Attributes
+
+:firstName a owl:DatatypeProperty ; rdfs:label "first name" ; rdfs:domain :Customer ; rdfs:range xsd:string .
+:lastName a owl:DatatypeProperty ; rdfs:label "last name" ; rdfs:domain :Customer ; rdfs:range xsd:string .
+:age a owl:DatatypeProperty ; rdfs:label "age" ; rdfs:domain :Customer ; rdfs:range xsd:integer .
+:segment a owl:DatatypeProperty ; rdfs:label "segment" ; rdfs:domain :Customer ; rdfs:range xsd:string .
+:city a owl:DatatypeProperty ; rdfs:label "city" ; rdfs:domain :Customer ; rdfs:range xsd:string .
+
+:product a owl:DatatypeProperty ; rdfs:label "product" ; rdfs:domain :Account ; rdfs:range xsd:string .
+:openedDate a owl:DatatypeProperty ; rdfs:label "opened" ; rdfs:domain :Account ; rdfs:range xsd:date .
+
+:fraudType a owl:DatatypeProperty ; rdfs:label "fraud type" ; rdfs:domain :FraudCase ; rdfs:range xsd:string .
+:channel a owl:DatatypeProperty ; rdfs:label "channel" ; rdfs:domain :FraudCase ; rdfs:range xsd:string .
+:month a owl:DatatypeProperty ; rdfs:label "month" ; rdfs:comment "The month of the fraud, YYYY-MM." ; rdfs:domain :FraudCase ; rdfs:range xsd:string .
+:lossAmount a owl:DatatypeProperty ; rdfs:label "loss (EUR)" ; rdfs:domain :FraudCase ; rdfs:range xsd:decimal .
+:detectedBy a owl:DatatypeProperty ; rdfs:label "detected by" ; rdfs:domain :FraudCase ; rdfs:range xsd:string .
+:status a owl:DatatypeProperty ; rdfs:label "status" ; rdfs:domain :FraudCase ; rdfs:range xsd:string .
+
+:amount a owl:DatatypeProperty ; rdfs:label "amount (EUR)" ; rdfs:domain :Payment ; rdfs:range xsd:decimal .
+:paidAt a owl:DatatypeProperty ; rdfs:label "paid at" ; rdfs:domain :Payment ; rdfs:range xsd:dateTime .
+:rail a owl:DatatypeProperty ; rdfs:label "rail" ; rdfs:domain :Payment ; rdfs:range xsd:string .
+
+:iban a owl:DatatypeProperty ; rdfs:label "IBAN" ; rdfs:domain :MuleAccount ; rdfs:range xsd:string .
+:holderName a owl:DatatypeProperty ; rdfs:label "holder name" ; rdfs:domain :MuleAccount ; rdfs:range xsd:string .
+:bankName a owl:DatatypeProperty ; rdfs:label "bank" ; rdfs:domain :MuleAccount ; rdfs:range xsd:string .
+:muleOpenedDate a owl:DatatypeProperty ; rdfs:label "opened" ; rdfs:domain :MuleAccount ; rdfs:range xsd:date .
+
+:partnerName a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:domain :Partner ; rdfs:range xsd:string .
+:partnerKind a owl:DatatypeProperty ; rdfs:label "kind" ; rdfs:domain :Partner ; rdfs:range xsd:string .
+
+:regionName a owl:DatatypeProperty ; rdfs:label "name" ; rdfs:domain :Region ; rdfs:range xsd:string .
+:subdivision a owl:DatatypeProperty ; rdfs:label "province" ; rdfs:domain :Region ; rdfs:range xsd:string .

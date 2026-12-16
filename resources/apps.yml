@@ -1,0 +1,123 @@
+# The two Book Desk apps, one per bank, each on its own app folder src/apps/<bank>/ (CAU-2158), as
+# CLI 1.20.0 expects (`bundle/apps/validate.go` refuses two apps on one `source_code_path`: the deploy
+# writes each app's `config` as `app.yml` into its source path). `scripts/build_apps.py` builds each
+# folder before the deploy (the engine's wheel and requirements.txt, the bank's client in dist/; the
+# workflow and the runbook carry the step). The folder's app.yaml carries the same pin for a deploy
+# from the UI; `config` here is the bundle's: the bank, the model provider (Databricks-hosted Claude
+# through Unity Gateway, CAU-2386: no key), the warehouse id from the bound resource. One `${var.*}`
+# inside `config.env`, the dashboard job's principal: the apps skill says the platform does not
+# resolve variables there, and it does not need to, since the bundle resolves them before the deploy
+# (`bundle validate -o json` shows the id, CAU-2164); every other value stays literal
+# (tests/bookdesk/test_bundle.py holds the rule).
+#
+# Authorization: the app's own service principal calls the model (`system.ai.claude-sonnet-5-5`
+# through Unity Gateway, which needs USE CATALOG on system, USE SCHEMA on system.ai and EXECUTE on the
+# service; `account users` holds the three on acc, CAU-2386) and keeps the app's state; the signed-in
+# user's queries run on their behalf through the forwarded token (user_api_scopes:
+# `sql` for the warehouse, `genie` for a Genie space later, `postgres` for Lakebase per user, and
+# `ai-gateway` for Genie One through Unity Gateway's MCP server, which Ask is compared with (CAU-2218;
+# Victor's go, 2026-10-20: each user approves the app once more). The bank's Genie space is a
+# resource, CAN_RUN, its id in GENIE_SPACE_ID through `value_from`, for a later Genie Agent MCP.
+# `model-serving` is added only when an agent endpoint exists. Permissions beyond the Cauchy
+# group's CAN_MANAGE (databricks.yml) are Victor's line to add, for example CAN_USE for `users`.
+# The app's principal also writes the agents' traces to its bank's experiment (the `experiment`
+# resource, CAN_EDIT; resources/experiments.yml, CAU-2186), whose spans are rows of the four Unity
+# Catalog tables `book_desk_<bank>.traces.agents_otel_*`: one `uc_securable` resource each, MODIFY,
+# which also grants SELECT, USE SCHEMA and USE CATALOG ("Store MLflow traces in Unity Catalog" in the
+# Apps docs, CAU-2190). The experiment creates the tables, and the app is updated after it (the
+# experiment's id is referenced above), so the tables exist when the platform grants on them.
+resources:
+  apps:
+    book_desk_cauchy:
+      name: book-desk-cauchy
+      description: "Book Desk, Cauchy Bank: the agents' findings, the OKRs and the Ask surface over synthetic data"
+      source_code_path: ../src/apps/cauchy
+      lifecycle:
+        started: true
+      config:
+        command: ["uv", "run", "--no-project", "--active", "-m", "bookdesk"]
+        env:
+          - name: BANK_PROFILE
+            value: "cauchy"
+          - name: AGENT_SCHEDULER
+            value: "off"
+          # Claude through Unity Gateway as the app's service principal (bookdesk/model/gateway.py, CAU-2386)
+          - name: MODEL_PROVIDER
+            value: "databricks"
+          - name: DATABRICKS_WAREHOUSE_ID
+            value_from: sql-warehouse
+          # the Lakebase endpoint path the app mints its OAuth token for (bookdesk/state/postgres.py)
+          - name: LAKEBASE_ENDPOINT
+            value_from: postgres
+          # the dashboard refresh job's principal, whose role the app grants its tables at startup (CAU-2164);
+          # the bundle resolves the variable here (`bundle validate -o json`), the platform never sees it
+          - name: STATE_JOB_PRINCIPAL
+            value: "${var.mail_run_as_application_id}"
+          # the agents' traces go to the bank's experiment, whose spans are Unity Catalog tables
+          # (resources/experiments.yml; bookdesk/tracing.py); the warehouse is the one MLflow reads them with
+          - name: MLFLOW_TRACKING_URI
+            value: "databricks"
+          - name: MLFLOW_EXPERIMENT_ID
+            value_from: experiment
+          - name: MLFLOW_TRACING_SQL_WAREHOUSE_ID
+            value_from: sql-warehouse
+          # the bank's Genie space (resources/aibi.yml), kept for a later switch to the Genie Agent MCP; the
+          # Genie One comparison of CAU-2218 does not read it
+          - name: GENIE_SPACE_ID
+            value_from: genie-space
+          # the Ask comparison with Genie One, on for the demo (CAU-2219; Victor, 2026-10-21: "Turn on the comparison"):
+          # each question shows the Book Desk's answer beside Genie One's, with a vote; the folder's default stays off
+          - name: GENIE_ONE_COMPARE
+            value: "on"
+      user_api_scopes:
+        - sql
+        - genie
+        - postgres
+        - ai-gateway
+      resources:
+        - name: sql-warehouse
+          description: The serverless warehouse the queries run on
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: genie-space
+          description: The bank's Genie space, Ask the book (resources/aibi.yml)
+          genie_space:
+            name: ${resources.genie_spaces.genie_cauchy.title}
+            space_id: ${resources.genie_spaces.genie_cauchy.id}
+            permission: CAN_RUN
+        - name: postgres
+          description: The app's own state (findings, dashboards, schedules, chat) in Lakebase
+          postgres:
+            branch: ${resources.postgres_projects.book_desk.id}/branches/production
+            database: ${resources.postgres_databases.db_cauchy.id}
+            permission: CAN_CONNECT_AND_CREATE
+        - name: experiment
+          description: The bank's MLflow experiment the agents' traces are written to
+          experiment:
+            experiment_id: ${resources.experiments.agents_cauchy.id}
+            permission: CAN_EDIT
+        - name: trace-annotations
+          description: The bank's trace table agents_otel_annotations (MODIFY grants MODIFY and SELECT)
+          uc_securable:
+            securable_full_name: book_desk_cauchy.traces.agents_otel_annotations
+            securable_type: TABLE
+            permission: MODIFY
+        - name: trace-logs
+          description: The bank's trace table agents_otel_logs (MODIFY grants MODIFY and SELECT)
+          uc_securable:
+            securable_full_name: book_desk_cauchy.traces.agents_otel_logs
+            securable_type: TABLE
+            permission: MODIFY
+        - name: trace-metrics
+          description: The bank's trace table agents_otel_metrics (MODIFY grants MODIFY and SELECT)
+          uc_securable:
+            securable_full_name: book_desk_cauchy.traces.agents_otel_metrics
+            securable_type: TABLE
+            permission: MODIFY
+        - name: trace-spans
+          description: The bank's trace table agents_otel_spans (MODIFY grants MODIFY and SELECT)
+          uc_securable:
+            securable_full_name: book_desk_cauchy.traces.agents_otel_spans
+            securable_type: TABLE
+            permission: MODIFY

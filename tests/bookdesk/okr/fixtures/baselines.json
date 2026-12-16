@@ -1,0 +1,447 @@
+{
+ "meta": {
+  "commit": "2167673",
+  "as_of": "2026-09",
+  "captured": "2026-10-19",
+  "refreshed": {
+   "by": "CAU-2197",
+   "date": "2026-10-20",
+   "reason": "the 2026 ECB and Fed moves, story events, counterparties and the agents' wording (over CAU-2196)"
+  }
+ },
+ "baselines": [
+  {
+   "bank": "cauchy",
+   "domain": "deposits",
+   "key": "kr1",
+   "baseline": {
+    "value": -233753,
+    "as_of": "2026-06"
+   },
+   "value": -233753.0,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "deposits",
+   "key": "kr2",
+   "baseline": {
+    "value": 0.55,
+    "as_of": "2026-06"
+   },
+   "value": 0.55,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "deposits",
+   "key": "kr3",
+   "baseline": {
+    "value": 1.433,
+    "as_of": "2026-06"
+   },
+   "value": 1.4334754259921973,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "deposits",
+   "key": "kr4",
+   "baseline": {
+    "value": 0.138,
+    "as_of": "2026-06"
+   },
+   "value": 0.138,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 0.139,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "deposits",
+   "key": "kr5",
+   "baseline": {
+    "value": 17965070,
+    "as_of": "2026-06"
+   },
+   "value": 17948857.0,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "loans",
+   "key": "kr1",
+   "baseline": {
+    "value": 0.002933,
+    "as_of": "2026-06"
+   },
+   "value": 0.002947068488495206,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "loans",
+   "key": "kr2",
+   "baseline": {
+    "value": 19.277,
+    "as_of": "2026-06"
+   },
+   "value": 19.27907349469987,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "loans",
+   "key": "kr3",
+   "baseline": {
+    "value": 12296700,
+    "as_of": "2026-06"
+   },
+   "value": 12296700.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 12653500.0,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "loans",
+   "key": "kr4",
+   "baseline": {
+    "value": 0.02027,
+    "as_of": "2026-06"
+   },
+   "value": 0.02027585982085833,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "primary-bank",
+   "key": "kr1",
+   "baseline": {
+    "value": 1291,
+    "as_of": "2026-06"
+   },
+   "value": 1291.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 1335.0,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "primary-bank",
+   "key": "kr2",
+   "baseline": {
+    "value": 50,
+    "as_of": "2026-06"
+   },
+   "value": 50.0,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "primary-bank",
+   "key": "kr3",
+   "baseline": {
+    "value": 2468,
+    "as_of": "2026-06"
+   },
+   "value": 2468.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 2631.0,
+    "status": "breached"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "primary-bank",
+   "key": "kr4",
+   "baseline": {
+    "value": 0.197,
+    "as_of": "2026-09"
+   },
+   "value": 0.197,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-10",
+    "value": 0.197,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "primary-bank",
+   "key": "kr5",
+   "baseline": {
+    "value": 2.17,
+    "as_of": "2026-09"
+   },
+   "value": 2.17,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-10",
+    "value": 2.17,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "mortgages",
+   "key": "kr1",
+   "baseline": {
+    "value": 17,
+    "as_of": "2026-06"
+   },
+   "value": 17.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 18.0,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "mortgages",
+   "key": "kr2",
+   "baseline": {
+    "value": 49,
+    "as_of": "2026-06"
+   },
+   "value": 49.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 50.0,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "mortgages",
+   "key": "kr3",
+   "baseline": {
+    "value": 0.2612,
+    "as_of": "2026-06"
+   },
+   "value": 0.26119698771304,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 0.26036549420318333,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "mortgages",
+   "key": "kr4",
+   "baseline": {
+    "value": 973,
+    "as_of": "2026-06"
+   },
+   "value": 973.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 982.0,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "mortgages",
+   "key": "kr5",
+   "baseline": {
+    "value": 0.05405,
+    "as_of": "2026-06"
+   },
+   "value": 0.05405405405405406,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "fraud",
+   "key": "kr1",
+   "baseline": {
+    "value": 10.78,
+    "as_of": "2026-06"
+   },
+   "value": 10.783200908059024,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "fraud",
+   "key": "kr2",
+   "baseline": {
+    "value": 31209,
+    "as_of": "2026-06"
+   },
+   "value": 31209.0,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "fraud",
+   "key": "kr3",
+   "baseline": {
+    "value": 0.5281,
+    "as_of": "2026-06"
+   },
+   "value": 0.5280898876404494,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 0.5217391304347826,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "fraud",
+   "key": "kr4",
+   "baseline": {
+    "value": 0.283,
+    "as_of": "2026-06"
+   },
+   "value": 0.2829522384360971,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 0.2836257447218062,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "fraud",
+   "key": "kr5",
+   "baseline": {
+    "value": 0.4703,
+    "as_of": "2026-06"
+   },
+   "value": 0.47031456656542225,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 0.46376165728404123,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "customers",
+   "key": "kr1",
+   "baseline": {
+    "value": 9153,
+    "as_of": "2026-06"
+   },
+   "value": 9153.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 9160.0,
+    "status": "on_track"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "customers",
+   "key": "kr2",
+   "baseline": {
+    "value": 447,
+    "as_of": "2026-06"
+   },
+   "value": 447.0,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-07",
+    "value": 443.0,
+    "status": "on_track"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "customers",
+   "key": "kr3",
+   "baseline": {
+    "value": 0.08493,
+    "as_of": "2026-06"
+   },
+   "value": 0.08493375339864485,
+   "status": "at_baseline",
+   "error": null
+  },
+  {
+   "bank": "cauchy",
+   "domain": "customers",
+   "key": "kr4",
+   "baseline": {
+    "value": 0.7968,
+    "as_of": "2026-09"
+   },
+   "value": 0.7968,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-10",
+    "value": 0.7968,
+    "status": "behind"
+   }
+  },
+  {
+   "bank": "cauchy",
+   "domain": "customers",
+   "key": "kr5",
+   "baseline": {
+    "value": 0.1881,
+    "as_of": "2026-09"
+   },
+   "value": 0.18813247470101196,
+   "status": "at_baseline",
+   "error": null,
+   "next": {
+    "as_of": "2026-10",
+    "value": 0.18813247470101196,
+    "status": "breached"
+   }
+  }
+ ]
+}

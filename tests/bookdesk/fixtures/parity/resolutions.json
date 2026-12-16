@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "refreshed": {
+   "by": "CAU-2197",
+   "date": "2026-10-20",
+   "reason": "the 2026 ECB and Fed moves, story events, counterparties and the agents' wording (over CAU-2196)"
+  }
+ },
+ "resolved": [
+  {
+   "profile": "cauchy",
+   "agentKey": "deposit_outflow_watch",
+   "threadKey": "savings",
+   "raised": "2026-01",
+   "sinceMonth": "2026-06",
+   "asOfMonth": "2026-06",
+   "figure": {
+    "label": "Net flow per month, Apr 2026 to Jun 2026",
+    "value": "€ -233.753"
+   },
+   "evidence": [
+    {
+     "label": "Baseline it was raised against, May 2025 to Oct 2025; the watch raises at € 910.681 (0,40% of the book) more outflow",
+     "value": "€ -599.226"
+    }
+   ],
+   "sentence": "Savings net flow runs at € -233.753 a month over Apr 2026 to Jun 2026, within € 910.681 (0,40% of the book) of the € -599.226 a month of May 2025 to Oct 2025, the baseline the watch raised it against"
+  },
+  {
+   "profile": "cauchy",
+   "agentKey": "deposit_outflow_watch",
+   "threadKey": "savings",
+   "raised": "2026-01",
+   "sinceMonth": "2026-06",
+   "asOfMonth": "2026-09",
+   "figure": {
+    "label": "Net flow per month, Jul 2026 to Sep 2026",
+    "value": "€ -666.466"
+   },
+   "evidence": [
+    {
+     "label": "Baseline it was raised against, May 2025 to Oct 2025; the watch raises at € 912.764 (0,40% of the book) more outflow",
+     "value": "€ -599.226"
+    }
+   ],
+   "sentence": "Savings net flow runs at € -666.466 a month over Jul 2026 to Sep 2026, within € 912.764 (0,40% of the book) of the € -599.226 a month of May 2025 to Oct 2025, the baseline the watch raised it against"
+  },
+  {
+   "profile": "cauchy",
+   "agentKey": "fraud_wave_watch",
+   "threadKey": "scam:payment account 6 months or older",
+   "raised": "2026-06",
+   "sinceMonth": "2026-09",
+   "asOfMonth": "2026-09",
+   "figure": {
+    "label": "Cases in Sep 2026 (the watch raises at 5)",
+    "value": "3"
+   },
+   "evidence": [
+    {
+     "label": "Cases in Aug 2026",
+     "value": "3"
+    },
+    {
+     "label": "Cases per 1.000 open accounts, Sep 2026",
+     "value": "2,0"
+    },
+    {
+     "label": "Attempted / lost / recovered, Sep 2026",
+     "value": "€ 4.891 / € 3.743 / € 1.149"
+    }
+   ],
+   "sentence": "Scam fraud on payment account 6 months or older ran 3 cases in Aug 2026 and 3 in Sep 2026 (2,0 per 1.000 accounts, € 3.743 lost in Sep 2026), under the watch's floor of 5 cases a month; Sep 2026 is still filling"
+  }
+ ],
+ "open": {
+  "cauchy": [
+   [
+    "rate_gap_watch",
+    "rate_gap_watch",
+    "2026-09",
+    "info"
+   ],
+   [
+    "primary_bank_watch",
+    "primary_bank_watch",
+    "2026-09",
+    "info"
+   ],
+   [
+    "interest_only_affordability_watch",
+    "interest_only_affordability_watch",
+    "2026-09",
+    "act"
+   ]
+  ]
+ }
+}

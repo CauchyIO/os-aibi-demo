@@ -1,0 +1,118 @@
+<div class="dg dg-data-flow">
+<style>.dg-data-flow{margin:0}.dg-data-flow svg.data-flow-svg{display:block;width:100%;max-width:1040px;height:auto}.dg-data-flow .data-flow-label{paint-order:stroke}.dg-data-flow .data-flow-mono{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}</style>
+<svg class="diagram data-flow-svg" viewBox="0 0 1040 869" role="img" aria-label="One generator writes each bank&#x27;s Parquet once; the laptop reads it through DuckDB, and one command publishes it to the bank&#x27;s catalog, where the same SQL files run on the warehouse." font-family="Nunito, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="data-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="data-flow-group">
+<rect x="716" y="313" width="300" height="442" rx="12" fill="#f6f5f3" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<use href="#icon-databricks" x="728" y="321" width="20" height="20"/>
+<text class="data-flow-heading" x="754" y="336" font-size="12" font-weight="600" fill="#1a1a1a">Databricks acc</text>
+</g>
+<g class="data-flow-group">
+<rect x="24" y="226" width="300" height="529" rx="12" fill="#f6f5f3" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<text class="data-flow-heading" x="36" y="249" font-size="12" font-weight="600" fill="#1a1a1a">Laptop: dev</text>
+</g>
+<path class="data-flow-edge" d="M520 87 L520 127" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M640 152.5 L866 152.5 L866 226" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M640 251.5 L732 251.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 277 L866 348" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 399 L866 431" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 496 L866 528" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 593 L866 625" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 676 L866 708" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M400 152.5 L174 152.5 L174 261" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M174 312 L174 708" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M400 725.5 L308 725.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M640 725.5 L732 725.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M174 743 L174 815.5 L400 815.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<path class="data-flow-edge" d="M866 743 L866 815.5 L640 815.5" fill="none" stroke="#6b6b6b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-arrow)"/>
+<g class="data-flow-card data-flow-auto">
+<rect x="400" y="8" width="240" height="79" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<use href="#icon-python" x="410" y="56" width="18" height="18"/>
+<text class="data-flow-text" x="410" y="30" font-size="12" font-weight="600" fill="#1a1a1a">bankgen generator</text>
+<text class="data-flow-text" x="410" y="47" font-size="11" font-weight="400" fill="#6b6b6b">in src/bankgen/, one profile per bank</text>
+<text class="data-flow-text" x="434" y="69" font-size="11" font-weight="500" fill="#6b6b6b">Python</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="400" y="127" width="240" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="410" y="149" font-size="12" font-weight="600" fill="#1a1a1a">Parquet, one file per table</text>
+<text class="data-flow-text data-flow-mono" x="410" y="166" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">data/out/&lt;bank&gt;/</text>
+</g>
+<g class="data-flow-card data-flow-manual">
+<rect x="732" y="226" width="268" height="51" rx="8" fill="#faf6f0" stroke="#8a7556" stroke-width="2" stroke-dasharray="0.1 4" stroke-linecap="round"/>
+<text class="data-flow-text data-flow-mono" x="742" y="248" font-size="12" font-weight="500" fill="#1a1a1a" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">scripts/publish_data.py --apply</text>
+<text class="data-flow-text" x="742" y="265" font-size="11" font-weight="400" fill="#6b6b6b">run by hand</text>
+</g>
+<g class="data-flow-card data-flow-proposed">
+<rect x="400" y="226" width="240" height="51" rx="8" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="data-flow-text" x="410" y="248" font-size="12" font-weight="600" fill="#1a1a1a">Publish job in the bundle</text>
+<text class="data-flow-text" x="410" y="265" font-size="11" font-weight="400" fill="#6b6b6b">OA-036</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="732" y="348" width="268" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="742" y="370" font-size="12" font-weight="600" fill="#1a1a1a">Volume</text>
+<text class="data-flow-text data-flow-mono" x="742" y="387" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">book_desk_&lt;bank&gt;.&lt;bank&gt;.raw</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="732" y="431" width="268" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="742" y="453" font-size="12" font-weight="600" fill="#1a1a1a">Serverless warehouse</text>
+<text class="data-flow-text data-flow-mono" x="742" y="470" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">CREATE OR REPLACE TABLE ... AS</text>
+<text class="data-flow-text data-flow-mono" x="742" y="484" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">SELECT * FROM read_files(...)</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="732" y="528" width="268" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="742" y="550" font-size="12" font-weight="600" fill="#1a1a1a">13 Delta tables + 3 views</text>
+<text class="data-flow-text data-flow-mono" x="742" y="567" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">book_desk_&lt;bank&gt;.&lt;bank&gt;</text>
+<text class="data-flow-text" x="742" y="581" font-size="11" font-weight="400" fill="#6b6b6b">comments and keys from the dictionary</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="732" y="625" width="268" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="742" y="647" font-size="12" font-weight="600" fill="#1a1a1a">Row counts</text>
+<text class="data-flow-text" x="742" y="664" font-size="11" font-weight="400" fill="#6b6b6b">checked against the DuckDB file</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="732" y="708" width="268" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="742" y="730" font-size="12" font-weight="600" fill="#1a1a1a">WarehouseQueryService</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="40" y="261" width="268" height="51" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="50" y="283" font-size="12" font-weight="600" fill="#1a1a1a">DuckDB file</text>
+<text class="data-flow-text data-flow-mono" x="50" y="300" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">data/out/&lt;bank&gt;.duckdb</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="40" y="708" width="268" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="50" y="730" font-size="12" font-weight="600" fill="#1a1a1a">DuckDbQueryService</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="400" y="693" width="240" height="65" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="410" y="715" font-size="12" font-weight="600" fill="#1a1a1a">Saved queries</text>
+<text class="data-flow-text data-flow-mono" x="410" y="732" font-size="11" font-weight="400" fill="#6b6b6b" font-family="Fira Code, ui-monospace, Menlo, Consolas, monospace">config/queries/*.sql</text>
+<text class="data-flow-text" x="410" y="746" font-size="11" font-weight="400" fill="#6b6b6b">29 shared; 20 and 13 per bank</text>
+</g>
+<g class="data-flow-card data-flow-auto">
+<rect x="400" y="798" width="240" height="35" rx="8" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-text" x="410" y="820" font-size="12" font-weight="600" fill="#1a1a1a">Pages, agents, OKRs</text>
+</g>
+<text class="data-flow-label" x="527" y="111" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">writes once per bank</text>
+<text class="data-flow-label" x="749.8" y="146.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">read by</text>
+<text class="data-flow-label" x="682.56" y="245.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">replaces</text>
+<text class="data-flow-label" x="873" y="299" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">uploads</text>
+<text class="data-flow-label" x="873" y="419" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">read_files</text>
+<text class="data-flow-label" x="873" y="516" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">creates</text>
+<text class="data-flow-label" x="873" y="613" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">counted</text>
+<text class="data-flow-label" x="873" y="696" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">queried by</text>
+<text class="data-flow-label" x="291.53" y="146.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">loaded into</text>
+<text class="data-flow-label" x="181" y="514" font-size="11" font-weight="400" fill="#6b6b6b" stroke="#f6f5f3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">queried by</text>
+<text class="data-flow-label" x="358.53" y="719.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">run by</text>
+<text class="data-flow-label" x="682.53" y="719.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">run by</text>
+<text class="data-flow-label" x="282" y="809.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">serves, dev</text>
+<text class="data-flow-label" x="757.45" y="809.5" font-size="11" font-weight="400" fill="#6b6b6b" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">serves, acc</text>
+<g class="data-flow-legend">
+<rect x="8" y="847" width="24" height="13" rx="4" fill="#f0f5f2" stroke="#4e7566" stroke-width="1"/>
+<text class="data-flow-legend-text" x="39" y="857" font-size="11" font-weight="400" fill="#6b6b6b">Automated: built and running on main</text>
+<rect x="264.48" y="847" width="24" height="13" rx="4" fill="#f0f4fb" stroke="#506fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="data-flow-legend-text" x="295.48" y="857" font-size="11" font-weight="400" fill="#6b6b6b">Proposed: planned, Linear key named</text>
+<rect x="520.74" y="847" width="24" height="13" rx="4" fill="#faf6f0" stroke="#8a7556" stroke-width="2" stroke-dasharray="0.1 4" stroke-linecap="round"/>
+<text class="data-flow-legend-text" x="551.74" y="857" font-size="11" font-weight="400" fill="#6b6b6b">Manual: done by a person</text>
+</g>
+</svg>
+</div>

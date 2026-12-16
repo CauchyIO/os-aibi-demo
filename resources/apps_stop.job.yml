@@ -1,0 +1,52 @@
+# The night and weekend app stop (CAU-2254): every hour outside working hours, Europe/Amsterdam, each run stops
+# running apps other than book-desk-cauchy (a starting one waits for the next run), whoever made it, and deletes none
+# (src/jobs/stop_apps.py). Victor, 2026-10-23: "at course-assistant repo we have a job running that is stopping
+# the students apps. We need to have the same for cauchy-dev1 workspace as well"; his go in the session for this
+# design: in this bundle, only outside working hours, every app with no keep-list, no run_as.
+#
+# Two jobs over one definition, because a job takes one schedule and one Quartz expression cannot hold both day
+# sets with their hours: nights Mon–Fri 00:00–06:00 and 19:00–23:00, weekends every hour of Saturday and Sunday.
+# No run starts between 07:00 and 18:59 Monday to Friday (tests/bookdesk/test_apps_stop_job.py reads the grid).
+#
+# No run_as: the jobs run as the target's, the deploy principal sp-deploy-aibi-demo-app-acc (databricks.yml,
+# CAU-2179), which must be allowed to stop another user's app: a workspace admin through grp-aibi-demo-app-acc.
+# Never the managed mail sender, which may not.
+resources:
+  jobs:
+    apps_stop_nights:
+      name: book-desk apps stop nights
+      description: Every hour Mon–Fri 00:00–06:00 and 19:00–23:00 Europe/Amsterdam, stops running apps other than book-desk-cauchy (a starting one is left to the next run); deletes none.
+      max_concurrent_runs: 1
+      timeout_seconds: 900
+      email_notifications: &stop_notifications
+        on_failure:
+          - victor@cauchy.io
+      schedule:
+        quartz_cron_expression: "0 0 0-6,19-23 ? * MON-FRI"
+        timezone_id: Europe/Amsterdam
+        pause_status: UNPAUSED
+      # Serverless only, environment 6 with nothing installed: the task imports the environment's own databricks-sdk.
+      environments: &stop_environments
+        - environment_key: stop
+          spec:
+            environment_version: "6"
+      tasks: &stop_tasks
+        - task_key: stop_apps
+          environment_key: stop
+          # no retry: the next hour's run is the retry, and a failure mails at once
+          max_retries: 0
+          spark_python_task:
+            python_file: ../src/jobs/stop_apps.py
+
+    apps_stop_weekends:
+      name: book-desk apps stop weekends
+      description: Every hour of Saturday and Sunday Europe/Amsterdam, stops running apps other than book-desk-cauchy (a starting one is left to the next run); deletes none.
+      max_concurrent_runs: 1
+      timeout_seconds: 900
+      email_notifications: *stop_notifications
+      schedule:
+        quartz_cron_expression: "0 0 * ? * SAT,SUN"
+        timezone_id: Europe/Amsterdam
+        pause_status: UNPAUSED
+      environments: *stop_environments
+      tasks: *stop_tasks

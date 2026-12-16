@@ -1,0 +1,184 @@
+# .claudeignore — Exclude files from Claude Code analysis to save tokens
+# Copy this file to your component repo root
+# The more exclusions, the better — saves tokens and speeds up Claude skills
+
+# Compiled / build artifacts (Python)
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.so
+*.dylib
+
+# Python package / distribution
+dist/
+*.egg-info/
+.eggs/
+build/
+*.egg
+
+# Python cache
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Test coverage
+.coverage
+htmlcov/
+coverage.xml
+coverage/
+
+# Playwright MCP — Recording artifacts from browser automation
+.playwright-mcp/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Databricks runtime
+.databricks/
+
+# Node.js dependencies (for UI components)
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm/
+.yarn/
+
+# Java / Maven / Gradle
+target/
+.gradle/
+.m2/
+*.class
+*.jar
+*.war
+*.ear
+out/
+
+# Compiled objects & libraries (C/C++)
+*.a
+*.lib
+*.o
+*.obj
+
+# Large media files
+*.mp4
+*.avi
+*.mov
+*.pdf
+*.iso
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+temp/
+.tmp/
+
+# IDE & editor config
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# OS-specific
+desktop.ini
+$RECYCLE.BIN/
+
+# Git-related (large and not needed)
+.git/
+.github/
+.gitignore
+.gitattributes
+
+# Generated documentation (we check source, not build)
+docs/_build/
+docs/build/
+docs/dist/
+site/
+
+# IDEs & Editors
+.vs/
+*.sublime-project
+*.sublime-workspace
+.atom/
+
+# Build & deployment artifacts
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.eslintcache
+.bundle/
+
+# Container & deployment
+docker/
+.docker/
+Dockerfile
+docker-compose*.yml
+.dockerignore
+helm/
+.helm/
+
+# Database files (large local DBs)
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+
+# Compiled/Minified assets
+*.min.js
+*.min.css
+bundle.js
+bundle.css
+
+# Lock files (can be large)
+package-lock.json
+yarn.lock
+poetry.lock
+Pipfile.lock
+
+# SAP/ABAP specific
+gen/
+.gen/
+.sapui5/
+
+# Azure specific
+.azure/
+.env.local
+.env.*.local
+
+# Terraform provider binaries (HUGE token cost ~60KB each, 100s exist)
+# These are auto-generated and unnecessary for code review
+.terraform/providers/
+.terraform/modules/
+*.tfstate*
+.tfvars
+
+# Environment files (secrets)
+.env
+secrets/
+credentials/
+
+# aibi-demo-app additions (AppKit / Playwright output not in the plugin's copy)
+.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Generated datasets
+data/out/
+# what scripts/build_apps.py writes into each app folder
+src/apps/*/wheels/
+src/apps/*/requirements.txt
+*.duckdb

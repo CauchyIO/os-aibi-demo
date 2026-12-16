@@ -1,0 +1,101 @@
+# The Book Desk bundle (CAU-2159): both bank apps and their Lakebase state from one tree, the
+# repository root as the bundle root. One target, `acc`, the Azure workspace, deployed by Victor by
+# hand first and by .github/workflows/deploy.yml from `main` afterwards. Dev is the developer's
+# laptop (DuckDB, `npm run dev`, `databricks apps run-local`), never a Databricks target, so there
+# is no `dev` target to deploy by mistake. Every command takes `--profile <name>`; no profile is named here (CLAUDE.md).
+# The runbook is docs/RUNBOOK.md § Deploy.
+bundle:
+  name: aibi-demo-app
+  # Genie spaces (resources/aibi.yml) need the direct engine; the acc deployment already runs on it
+  # (its state is state/resources.json), so naming it changes nothing deployed (CAU-2183).
+  engine: direct
+
+include:
+  - resources/apps.yml
+  - resources/lakebase.yml
+  - resources/aibi.yml
+  - resources/experiments.yml
+  # The mail jobs (CAU-2211), run by hand only, as the managed mail sender (`mail_run_as_application_id`)
+  - resources/mail_smoke.job.yml
+  - resources/okr_report.job.yml
+  # The hourly dashboard refresh (CAU-2164), as the same managed sender
+  - resources/dashboard_refresh.job.yml
+  # The night and weekend stop of every running app in the workspace (CAU-2254), as the deploy principal
+  - resources/apps_stop.job.yml
+  # The fraud-ring demo's overlay schema in book_desk_cauchy (CAU-2332)
+  - resources/fraud_overlay.yml
+
+# The two app folders reach the workspace, each the source of its app (resources/apps.yml):
+# the bank's declaration (profile.json, okr.yaml, agents.py, ask.py, queries/) and app.yaml in git,
+# and what scripts/build_apps.py builds into the folder, gitignored and hence named under include:
+# the bank's client (dist/), the engine's wheel (wheels/) and requirements.txt, so the platform runs
+# `pip install -r requirements.txt` and no Node step. The bank's client sources (ui/) stay behind.
+# The mail jobs run from the synced checkout (CAU-2211): their tasks in src/jobs import the engine
+# from src/bookdesk, which reads the shared queries from config/queries and each bank's okr.yaml from
+# its app folder (src/bookdesk/config.py). An app still deploys only its own folder.
+# node_modules, data/out, .env, .claude and src/ui never reach the workspace
+# (tests/bookdesk/test_bundle.py holds it).
+sync:
+  paths:
+    - src/apps/cauchy
+    - src/bookdesk
+    - src/jobs
+    - config/queries
+  include:
+    - src/apps/*/dist/**
+    - src/apps/*/wheels/**
+    - src/apps/*/requirements.txt
+  exclude:
+    - src/apps/*/ui/**
+    # the bank's dashboard and Genie space files: read by resources/aibi.yml at deploy, not app source
+    - src/apps/*/aibi/**
+
+variables:
+  warehouse_id:
+    description: The serverless SQL warehouse the apps query, resolved by display name so no id is copied by hand
+    lookup:
+      warehouse: _XXS_SQL_WAREHOUSE
+  mail_run_as_application_id:
+    description: >-
+      Application ID of the managed mail sender the mail jobs run as (CauchyIO/databricks,
+      `mail_service_credentials.eastus.managed_senders.aibi_demo_acc`); set per target, never a human identity.
+  # The deploy principal (CauchyIO/databricks deployment-identities, `aibi-demo-app-acc`, CAU-2179),
+  # by display name: a service principal's lookup resolves to its application id, which is also its
+  # user name, so no id is copied by hand.
+  deploy_application_id:
+    description: The application id of sp-deploy-aibi-demo-app-acc, the identity deploy.yml signs in as
+    lookup:
+      service_principal: sp-deploy-aibi-demo-app-acc
+  # The OntoBricks playground app's principal, which reads the fraud-ring overlay (resources/fraud_overlay.yml,
+  # CAU-2332). The app is deployed outside this bundle (../ontobricks); the platform names its principal
+  # `app-<id> <app name>` when the app is created, so a recreated app needs this name updated.
+  ontobricks_playground_application_id:
+    description: The application id of the ontobricks-playground app's service principal
+    lookup:
+      service_principal: app-1jwcmn ontobricks-playground
+
+targets:
+  # The acc workspace. Production mode, one copy under the deploy principal's home, whoever deploys
+  # (CAU-2179): deploy.yml signs in as the principal, and a laptop deploy by a member of
+  # grp-aibi-demo-app-acc (a workspace admin) writes the same state there, so the two never hold
+  # separate states and never create a second copy of a resource. The jobs without their own run_as
+  # (the app stop of CAU-2254, the dashboard refresh) run as the principal, also whoever deploys.
+  acc:
+    mode: production
+    workspace:
+      host: https://adb-971256932836835.15.azuredatabricks.net
+      root_path: /Workspace/Users/${var.deploy_application_id}/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      service_principal_name: ${var.deploy_application_id}
+    variables:
+      # aibi-demo-mail-sender-acc, the only principal granted ACCESS on `mailsender` in this workspace;
+      # its grants are scripts/setup_acc.py --job-principal's (docs/RUNBOOK.md § Email)
+      mail_run_as_application_id: f6f69c79-3235-4360-a7dc-1401c1e1b4be
+    # The deployer must be in the list for CAN_MANAGE to hold across deployers (validate's
+    # recommendation): Victor and the deploy principal through `admins` (the principal and the people
+    # who deploy by hand are members of grp-aibi-demo-app-acc, an ADMIN of the workspace).
+    permissions:
+      - level: CAN_MANAGE
+        group_name: CauchyAdmin
+      - level: CAN_MANAGE
+        group_name: admins

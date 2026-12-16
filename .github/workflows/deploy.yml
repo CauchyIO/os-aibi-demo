@@ -1,0 +1,105 @@
+# Deploy the bundle to acc on every push to main that touches it, as sp-deploy-aibi-demo-app-acc
+# through GitHub OIDC (docs/RUNBOOK.md § Deploy). The principal and its federation policy are
+# declared in CauchyIO/databricks (deployment-identities, CAU-2179); the policy accepts this
+# repository's `acc` environment only. DATABRICKS_HOST and DATABRICKS_CLIENT_ID are repository
+# variables, not secrets, and nothing here is a credential. The acc target's run_as is the
+# principal, so validate refuses any other deployer: this workflow is the only deploy. Actions are
+# pinned by commit SHA; the tag is kept in the comment. `workflow_dispatch` runs it by hand.
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      # A plan that deletes or recreates a resource (a dashboard, a schema) stops the deploy: the CLI
+      # will not do it unattended. A push never approves one; a person who has read the plan step of
+      # the failed run approves it by running this by hand with the box ticked (CAU-2179, run
+      # 40423618024: the two AI/BI dashboards recreated by the move of root_path).
+      approve_destructive:
+        description: Approve the deletions and recreations in this run's plan (read the plan first)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - databricks.yml
+      - resources/**
+      - src/bookdesk/**
+      - src/ui/**
+      - src/apps/**
+      - src/jobs/** # the jobs' task files, synced with the bundle (databricks.yml `sync`)
+      - src/package.json
+      - src/package-lock.json
+      - src/*.ts
+      - src/tsconfig.json
+      - src/.nvmrc
+      - config/queries/**
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - scripts/build_apps.py
+      - .github/workflows/deploy.yml
+
+permissions:
+  contents: read
+  id-token: write # the OIDC token the CLI exchanges for a workspace token
+
+concurrency:
+  group: deploy-acc
+  cancel-in-progress: false
+
+env:
+  DATABRICKS_AUTH_TYPE: github-oidc
+  DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+  DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40 # a deploy and three app starts take minutes; GitHub's default is six hours
+    environment: acc
+    defaults:
+      run:
+        shell: bash # bash -eo pipefail: a failed sign-in fails the `| jq` step
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: src/.nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: databricks/setup-cli@2bf4520fd10723ed5a22eca62a8c8a63714a7ba9 # v1.21.0
+        with:
+          version: 1.21.0
+      # Each app folder is built here, not by the platform: src/apps/<bank>/ gets its bank's client in
+      # dist/, the engine's wheel and a requirements.txt naming it, and holds no package.json
+      # (scripts/build_apps.py, which runs `npm run build` in src/).
+      - run: npm ci
+        working-directory: src
+      - run: uv run scripts/build_apps.py
+      # The OIDC exchange: who the CLI signed in as, in the log.
+      - run: databricks current-user me --output json | jq '{userName, displayName}'
+      - run: databricks bundle validate -t acc
+      # what the deploy will create, change or delete, in the log before it does
+      - run: databricks bundle plan -t acc
+      # --auto-approve only from a dispatch with approve_destructive ticked; on a push the input is empty
+      - run: databricks bundle deploy -t acc ${{ inputs.approve_destructive == true && '--auto-approve' || '' }}
+      # deploy uploads and updates; run starts (or restarts) the app on the new code
+      - run: databricks bundle run book_desk_cauchy -t acc
+      - name: wait for the app to be RUNNING
+        run: |
+          for app in book-desk-cauchy; do
+            for i in $(seq 1 60); do
+              state=$(databricks apps get "$app" --output json | jq -r '.app_status.state // "UNKNOWN"')
+              echo "$app: $state"
+              if [ "$state" = "RUNNING" ]; then break; fi
+              if [ "$state" = "CRASHED" ] || [ "$state" = "UNAVAILABLE" ]; then
+                databricks apps get "$app" --output json | jq '.app_status'
+                exit 1
+              fi
+              sleep 10
+            done
+            [ "$state" = "RUNNING" ] || { echo "$app did not reach RUNNING in 10 minutes"; exit 1; }
+            databricks apps get "$app" --output json | jq '{name, url, state: .app_status.state}'
+          done
+      # Keep Cauchy running for the demo.

@@ -1,0 +1,55 @@
+# Lakebase for the app state (the project description, Storage): one Autoscaling project, the
+# auto-created `production` branch, one database per bank owned by one role, and each database
+# registered as a Unity Catalog catalog so a serverless warehouse can read the state. After
+# docs/research/lakebase.md § 2 and the official `app_with_database` example. The store driver
+# that writes here is CAU-2161. Validated by this story, never deployed by it: a deploy creates a
+# billed project (Victor, by hand; docs/RUNBOOK.md § Deploy), 0.5 CU at rest with scale to zero.
+resources:
+  postgres_projects:
+    book_desk:
+      project_id: book-desk
+      display_name: Book Desk app state
+      pg_version: 17
+      history_retention_duration: "604800s"
+      default_endpoint_settings:
+        autoscaling_limit_min_cu: 0.5
+        autoscaling_limit_max_cu: 2
+        # Scale to zero: compute suspends after five idle minutes and resumes on the next connection,
+        # so an idle demo costs storage only.
+        suspend_timeout_duration: "300s"
+      # The target's permissions (the Cauchy group) would otherwise override the grant the app
+      # resource makes to each app's service principal (validate's own recommendation).
+      permissions:
+        - level: CAN_USE
+          service_principal_name: ${resources.apps.book_desk_cauchy.service_principal_client_id}
+        # the dashboard refresh job's run-as principal connects to both databases (CAU-2164)
+        - level: CAN_USE
+          service_principal_name: ${var.mail_run_as_application_id}
+
+  postgres_roles:
+    app_owner:
+      parent: ${resources.postgres_projects.book_desk.id}/branches/production
+      role_id: book-desk-owner
+      postgres_role: book_desk_owner
+    # The dashboard refresh job's role (CAU-2164): the managed mail sender logs in with its OAuth token as its
+    # application id. Declared here because an app's role has no CREATEROLE (`databricks postgres list-roles`,
+    # 2026-10-20) and `databricks_create_role` needs it; each app grants this role its tables at startup
+    # (STATE_JOB_PRINCIPAL, bookdesk/state/job_access.py), which only the schema's owner, the app, can.
+    mail_sender:
+      parent: ${resources.postgres_projects.book_desk.id}/branches/production
+      role_id: mail-sender
+      postgres_role: ${var.mail_run_as_application_id}
+      identity_type: SERVICE_PRINCIPAL
+      auth_method: LAKEBASE_OAUTH_V1
+
+  postgres_databases:
+    db_cauchy:
+      parent: ${resources.postgres_projects.book_desk.id}/branches/production
+      database_id: book-desk-cauchy
+      postgres_database: book_desk_cauchy
+      role: ${resources.postgres_roles.app_owner.id}
+  postgres_catalogs:
+    catalog_cauchy:
+      catalog_id: book_desk_cauchy_state
+      branch: ${resources.postgres_projects.book_desk.id}/branches/production
+      postgres_database: ${resources.postgres_databases.db_cauchy.postgres_database}

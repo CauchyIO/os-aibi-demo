@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "cauchy": {
+      "source": {
+        "source": "github",
+        "repo": "CauchyIO/claude_base"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "cauchy@cauchy": true
+  }
+}

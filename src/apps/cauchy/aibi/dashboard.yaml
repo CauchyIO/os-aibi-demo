@@ -1,0 +1,220 @@
+# Cauchy Bank's AI/BI dashboard (CAU-2183): the app's two strongest stories, the savings outflow and the
+# interest-only cohort, over book_desk_cauchy.cauchy. scripts/build_aibi.py builds dashboard.lvdash.json from
+# this file; resources/aibi.yml names and deploys it. Every dataset is a saved query with the parameters
+# the app passes ({window.from} and {window.to} are profile.json's window, {window.to-2} two months
+# before its end); each widget's `app` says how the app computes the same figure from the same query,
+# which scripts/aibi_figures.py checks. Colours follow the chart rules: `highlight` is Cauchy's own series,
+# `bad` the money at risk, `others` the ink and greys.
+
+datasets:
+  deposits_book:
+    title: Deposit book by product and month
+    query: deposits_by_product_month
+    params: {month_from: "{window.from}", month_to: "{window.to}"}
+    month: true
+    measures:
+      cost_rate:
+        description: Interest paid over month-end balance, annualised, in percent
+        expression: "SUM(`interest_paid`) * 1200 / SUM(`balance`)"
+  deposit_flows:
+    title: Net flow by product and month
+    query: deposit_net_flow_by_product_month
+    month: true
+    labels:
+      product: {savings: Savings, payment: Payment account, bank_annuity: Bank annuity, investment: Investment}
+  savings_gap:
+    title: Savings net flow against the two rates
+    query: savings_flow_vs_rate_gap
+    month: true
+  rates:
+    title: Rates by month
+    query: interest_rates
+    month: true
+    labels:
+      rate_key: {savings: Cauchy savings, market_savings: Competitor savings rate, ecb_dfr: ECB deposit facility, annuity: Cauchy bank annuity, mortgage_10y: 10-year mortgage}
+  io_cohort:
+    title: Interest-only lending by maturity and age at maturity
+    query: interest_only_cohort
+    params: {as_of: "{window.to}"}
+  io_tiers:
+    title: The interest-only affordability tiers
+    query: interest_only_affordability_summary
+    params: {as_of: "{window.to}"}
+  io_affordability:
+    title: Interest-only borrowers past pension age at maturity, the affordability test
+    query: interest_only_affordability
+    params: {as_of: "{window.to}", limit: 500}
+
+pages:
+  - name: savings
+    title: Savings outflow
+    text: |
+      ## Did the savings rate cut earn its margin, or did it cost the relationships?
+
+      Net flow against Cauchy's savings rate, the competitor's and the ECB's, and what savings cost Cauchy, {window.from:month} to {window.to:month}: the same saved queries as the Book Desk app's deposits page. The ECB deposit facility follows the published 2026 path (2.25% from June 2026, 2.50% from 16 September 2026); Cauchy's and the competitor's savings rates are synthetic and hold at 1.20% and 1.75% through the 2026 rises.
+    widgets:
+      - type: counter
+        dataset: deposits_book
+        title: Funding on deposit
+        description: "Month-end balance, {window.to:month}; investment balances left out (securities, not funding)"
+        value: {agg: sum, column: balance}
+        filter: "`month` = '{window.to}' AND `product` <> 'investment'"
+        format: money
+        width: 3
+        app: {where: {month: "{window.to}", product: {ne: investment}}, agg: sum, column: balance}
+      - type: counter
+        dataset: deposit_flows
+        title: Savings net flow, monthly mean
+        description: "{window.to-2:month} to {window.to:month}, interest excluded"
+        value: {agg: avg, column: net_flow}
+        filter: "`product` = 'savings' AND `month` >= '{window.to-2}'"
+        format: money
+        width: 3
+        app: {where: {product: savings, month: {gte: "{window.to-2}"}}, agg: avg, column: net_flow}
+      - type: counter
+        dataset: deposits_book
+        title: What savings cost Cauchy
+        description: "Interest paid over balance, annualised, {window.to:month}"
+        value: {measure: cost_rate}
+        filter: "`month` = '{window.to}' AND `product` = 'savings'"
+        format: rate
+        width: 3
+        app: {where: {month: "{window.to}", product: savings}, agg: ratio, columns: [interest_paid, balance], factor: 1200}
+      - type: counter
+        dataset: savings_gap
+        title: Widest gap to the market
+        description: "Competitor savings rate minus Cauchy's, the widest month"
+        value: {agg: max, column: rate_gap}
+        format: pp
+        width: 3
+        app: {agg: max, column: rate_gap}
+      - type: line
+        dataset: savings_gap
+        title: Savings net flow per month
+        description: "Money in minus money out of savings, interest excluded"
+        y: {agg: sum, column: net_flow, label: Net flow}
+        format: money
+        app: {x: month, agg: sum, columns: [net_flow]}
+      - type: line
+        dataset: rates
+        title: Cauchy's savings rate against the competitor's and the ECB's
+        description: "Percent per year, month by month; the ECB rate on the published 2026 path, the savings rates synthetic"
+        filter: "`rate_key` IN ('savings', 'market_savings', 'ecb_dfr')"
+        y: {agg: max, column: rate_pct, label: Rate}
+        color:
+          column: rate_key_label
+          label: Rate
+          highlight: Cauchy savings
+          others: [Competitor savings rate, ECB deposit facility]
+        format: rate
+        app: {x: month, where: {rate_key: {in: [savings, market_savings, ecb_dfr]}}, series: rate_key, agg: max, columns: [rate_pct]}
+      - type: line
+        dataset: deposits_book
+        title: What savings cost Cauchy per month
+        description: "Interest paid over month-end balance, annualised, in percent"
+        filter: "`product` = 'savings'"
+        y: {measure: cost_rate, label: Cost of savings}
+        format: rate
+        app: {x: month, where: {product: savings}, agg: ratio, columns: [interest_paid, balance], factor: 1200}
+      - type: line
+        dataset: deposit_flows
+        title: Net flow per month by product
+        description: "Interest excluded, investment left out; savings carries Cauchy's colour"
+        filter: "`product` <> 'investment'"
+        y: {agg: sum, column: net_flow, label: Net flow}
+        color:
+          column: product_label
+          label: Product
+          highlight: Savings
+          others: [Payment account, Bank annuity]
+        format: money
+        app: {x: month, where: {product: {ne: investment}}, series: product, agg: sum, columns: [net_flow]}
+
+  - name: interest_only
+    title: Interest-only cohort
+    text: |
+      ## Which mortgage borrowers need a conversation before the loan does, and which can stay interest-only?
+
+      Interest-only (aflossingsvrij) loans on the book at {window.to:month} whose borrower is past pension age at maturity, maturing by 2040, in three tiers at the 10-year mortgage rate of {window.to:month} and a flat 30% payment-to-income proxy: cannot carry the interest alone, cannot carry a 30-year annuity, cannot carry a 15-year annuity (the outreach list). Income at maturity is modelled (70% of current income, 60% for business customers, at least a state-pension floor), so the list is a prioritisation, not a file-level test.
+    widgets:
+      - type: counter
+        dataset: io_tiers
+        title: On the book, past pension age at maturity
+        description: "Interest-only, maturing by 2040, {window.to:month}"
+        value: {agg: max, column: tested}
+        format: count
+        width: 3
+        app: {agg: max, column: tested}
+      - type: counter
+        dataset: io_tiers
+        title: Cannot carry the interest alone
+        description: "Interest above 30% of income at maturity"
+        value: {agg: max, column: failing_interest_only}
+        format: count
+        width: 3
+        app: {agg: max, column: failing_interest_only}
+      - type: counter
+        dataset: io_tiers
+        title: Cannot carry a 30-year annuity
+        description: "Above 30% of income at maturity"
+        value: {agg: max, column: failing_annuity_30y}
+        format: count
+        width: 3
+        app: {agg: max, column: failing_annuity_30y}
+      - type: counter
+        dataset: io_tiers
+        title: Outreach list
+        description: "A 15-year annuity above 30% of income at maturity"
+        value: {agg: max, column: failing}
+        format: count
+        width: 3
+        app: {agg: max, column: failing}
+      - type: table
+        dataset: io_tiers
+        title: The tiers and their balance
+        description: "Outstanding balance at {window.to:month}; the last two columns count the outreach list"
+        columns:
+          - {column: tested_balance, label: On the book, format: money}
+          - {column: failing_interest_only_balance, label: Interest alone fails, format: money}
+          - {column: failing_annuity_30y_balance, label: 30-year annuity fails, format: money}
+          - {column: failing_balance, label: Outreach list, format: money}
+          - {column: failing_above_50, label: Outreach list above 50%}
+          - {column: failing_reset_24m, label: Outreach list with a rate reset within 24 months}
+        height: 3
+        app: {rows: true}
+      - type: bar
+        dataset: io_cohort
+        title: Interest-only lending by maturity period
+        description: "Original amount of every interest-only loan in the data, repaid ones included, by the borrower's age at maturity"
+        horizontal: true
+        group: true
+        x: maturity_period
+        x_label: Maturity
+        x_order: [by 2032, 2033 to 2038, 2039 to 2045, after 2045]
+        y: {agg: sum, column: exposure, label: Original amount}
+        color:
+          column: cohort
+          label: Age at maturity
+          bad: past pension age at maturity
+          others: [working age at maturity]
+        format: money
+        app: {x: maturity_period, series: cohort, agg: sum, columns: [exposure]}
+      - type: table
+        dataset: io_affordability
+        title: Outreach list, highest payment-to-income first
+        description: "A 15-year annuity above 30% of modelled income at maturity; 'direct' means no adviser on file in the data; synthetic customers"
+        filter: "`payment_to_income` > 0.3"
+        columns:
+          - {column: customer_id, label: Customer}
+          - {column: last_name, label: Name}
+          - {column: payment_to_income, label: Payment to income, format: percent}
+          - {column: income_at_maturity, label: Income at maturity, format: money_full}
+          - {column: outstanding, label: Outstanding, format: money}
+          - {column: current_ltv, label: Current LTV, format: percent}
+          - {column: maturity_date, label: Matures}
+          - {column: age_at_maturity, label: Age at maturity}
+          - {column: fixed_rate_period_end, label: Fixed until}
+          - {column: energy_label, label: Energy label}
+          - {column: intermediary, label: Intermediary}
+        height: 8
+        app: {rows: true, where: {payment_to_income: {gt: 0.3}}}

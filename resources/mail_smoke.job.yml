@@ -1,0 +1,58 @@
+# The mail smoke job (CAU-2154, in the bundle since CAU-2211): one run by hand proves the `mailsender`
+# service credential on acc. Graph answers 202 and the mail arrives at the recipient, from
+# noreply@cauchy.io, with the synthetic HTML of src/jobs/mail_smoke.html.
+#
+# No secret anywhere: the task's token comes from the Unity Catalog service credential, as the
+# run-as principal, the managed sender `mail_run_as_application_id` (databricks.yml). Its ACCESS on
+# `mailsender` is CauchyIO/databricks' Terraform, never a manual GRANT. Its read on the synced code is
+# scripts/setup_acc.py --job-principal's. docs/RUNBOOK.md § Email has the run command.
+resources:
+  jobs:
+    mail_smoke:
+      name: book-desk mail smoke
+      description: Sends one mail as noreply@cauchy.io through the mailsender service credential; run by hand only.
+      max_concurrent_runs: 1
+      timeout_seconds: 900
+      run_as:
+        service_principal_name: ${var.mail_run_as_application_id}
+      # A manual job: the schedule exists only paused, so a deploy never makes it run on its own.
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Europe/Amsterdam
+        pause_status: PAUSED
+      # Serverless only. Service credentials need environment version 3 or later; the package rule
+      # (CLAUDE.md "Package versions") takes the latest, 6. The task imports the synced bookdesk sources,
+      # the standard library and, for the credential's fallback route, the environment's own databricks-sdk,
+      # so the environment installs nothing.
+      environments:
+        - environment_key: mail
+          spec:
+            environment_version: "6"
+      parameters:
+        - name: subject
+          default: "Book Desk: mail smoke"
+        - name: to
+          default: victor@cauchy.io
+        - name: body_path
+          default: ${workspace.file_path}/src/jobs/mail_smoke.html
+        - name: attachment_path
+          default: ""
+      tasks:
+        - task_key: send_mail
+          environment_key: mail
+          # A mail is sent at most once per run: no task retry, and no serverless auto-optimization,
+          # which would retry a failed task on its own (PR #2's handoff, CAU-2211)
+          max_retries: 0
+          retry_on_timeout: false
+          disable_auto_optimization: true
+          spark_python_task:
+            python_file: ../src/jobs/send_mail.py
+            parameters:
+              - "--subject"
+              - "{{job.parameters.subject}}"
+              - "--to"
+              - "{{job.parameters.to}}"
+              - "--body-path"
+              - "{{job.parameters.body_path}}"
+              - "--attachment-path"
+              - "{{job.parameters.attachment_path}}"

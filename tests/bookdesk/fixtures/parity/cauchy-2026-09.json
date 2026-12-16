@@ -1,0 +1,911 @@
+[
+ {
+  "agentKey": "deposit_outflow_watch",
+  "error": null,
+  "findings": []
+ },
+ {
+  "agentKey": "rate_gap_watch",
+  "error": null,
+  "findings": [
+   {
+    "title": "The 0,55-point savings gap is no longer moving money; the shock after Nov 2025 lasted three months",
+    "severity": "info",
+    "threadKey": "rate_gap_watch",
+    "asOfMonth": "2026-09",
+    "evidence": [
+     {
+      "label": "Bank savings rate",
+      "value": "1,20%"
+     },
+     {
+      "label": "Competitor savings rate",
+      "value": "1,75%"
+     },
+     {
+      "label": "Policy rate",
+      "value": "2,50%"
+     },
+     {
+      "label": "Gap change this month",
+      "value": "+0,00 pts"
+     },
+     {
+      "label": "Net flow, last three months per month",
+      "value": "€ -666.466"
+     },
+     {
+      "label": "Interest saved by the cut, per year",
+      "value": "€ 912.764"
+     },
+     {
+      "label": "Loyalty tier cost per year (mortgage or 3+ products)",
+      "value": "€ 898.432"
+     },
+     {
+      "label": "Share of savings held by that tier",
+      "value": "71,6%"
+     },
+     {
+      "label": "Retention offer cost, payment-account holders",
+      "value": "€ 176.002"
+     }
+    ],
+    "proposal": "No action on price. Keep the gap, record that the outflow stopped after three months, and keep the retention offer for payment-account holders in reserve for the next step down.",
+    "explanation": "The bank pays 1,20% on savings against a competitor savings rate of 1,75%, with the policy rate at 2,50%. The gap opened to 0.4 points or more in 2025-11. Net savings flow over the last three months averages € -666.466 a month, back at the pre-cut run rate. The bank was 20 to 35 basis points below the market for a year before the cut with little outflow: the trigger was the size of the step, not being below the market.",
+    "queryKeys": [
+     "savings_flow_vs_rate_gap",
+     "savings_tier_cost",
+     "interest_rates"
+    ],
+    "rowCount": 9,
+    "rows": [
+     {
+      "month": "2026-01",
+      "net_flow": -9176404,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-02",
+      "net_flow": -773983,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-03",
+      "net_flow": -334986,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-04",
+      "net_flow": -106129,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-05",
+      "net_flow": -256596,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-06",
+      "net_flow": -338534,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-07",
+      "net_flow": -705691,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-08",
+      "net_flow": -733210,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     },
+     {
+      "month": "2026-09",
+      "net_flow": -560497,
+      "savings_rate": 1.2,
+      "market_rate": 1.75,
+      "rate_gap": 0.55
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "agentKey": "maturity_wall_watch",
+  "error": null,
+  "findings": []
+ },
+ {
+  "agentKey": "fraud_wave_watch",
+  "error": null,
+  "findings": []
+ },
+ {
+  "agentKey": "primary_bank_watch",
+  "error": null,
+  "findings": [
+   {
+    "title": "1.863 customers hold a payment account; 1.410 route their income into it",
+    "severity": "info",
+    "threadKey": "primary_bank_watch",
+    "asOfMonth": "2026-09",
+    "evidence": [
+     {
+      "label": "Holders",
+      "value": "1863"
+     },
+     {
+      "label": "Use it as their income account",
+      "value": "1410 (75,7%)"
+     },
+     {
+      "label": "Opened this month",
+      "value": "35"
+     },
+     {
+      "label": "Other products, adopters vs rest",
+      "value": "2,17 vs 2,27"
+     },
+     {
+      "label": "Candidates (3+ products, no account, no outflow)",
+      "value": "2631"
+     },
+     {
+      "label": "Listed for the first wave",
+      "value": "200"
+     },
+     {
+      "label": "Expected conversions at 3% response",
+      "value": "6"
+     },
+     {
+      "label": "Cost per conversion",
+      "value": "EUR 162"
+     }
+    ],
+    "proposal": "Offer the first 200 listed customers the payment account on the live terms, the first year free and up to EUR 125 welcome money, with help to move their salary payment (the customer changes it with the employer); 779 of the 2631 candidates have no intermediary on record and are reached through Cauchy Bank's own app and email; the other 1852 through their intermediary. At a 3% response that is about 6 conversions at roughly EUR 162 each (welcome money plus the fees forgone). Measure, at three and six months, how many route their income into it and the products they hold besides it.",
+    "explanation": "35 payment accounts opened in Sep 2026 (46 the month before), 1964 since the launch. 1410 of the 1863 holders had salary, pension or business income land on it in three of the last six months; 39 holders have never used it for income. Counting products other than the account itself, adopters hold 2,17 against 2,27 for everyone else; churn after opening is 5,1% against 9,2%, which is not comparable because the adopters' window is shorter. The list below holds customers with three or more other products, no payment account and no money moved to a competitor in six months, ranked by how far their segment has adopted.",
+    "queryKeys": [
+     "payment_adoption_by_month",
+     "primary_bank_behaviour",
+     "adoption_vs_products",
+     "primary_bank_candidates",
+     "primary_bank_candidate_count",
+     "candidates_by_partner"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "intermediary": "no intermediary on record",
+      "region_name": null,
+      "customers": 2707,
+      "adopters": 539,
+      "adoption_rate": 0.199,
+      "candidates": 779,
+      "partners": 121
+     },
+     {
+      "intermediary": "van Salm Assurantiën",
+      "region_name": "Overijssel",
+      "customers": 106,
+      "adopters": 15,
+      "adoption_rate": 0.142,
+      "candidates": 38,
+      "partners": 121
+     },
+     {
+      "intermediary": "Versluijs Financieel Advies",
+      "region_name": "Overijssel",
+      "customers": 76,
+      "adopters": 13,
+      "adoption_rate": 0.171,
+      "candidates": 32,
+      "partners": 121
+     },
+     {
+      "intermediary": "Smit Advies",
+      "region_name": "Overijssel",
+      "customers": 99,
+      "adopters": 27,
+      "adoption_rate": 0.273,
+      "candidates": 27,
+      "partners": 121
+     },
+     {
+      "intermediary": "Jansdr Hypotheken",
+      "region_name": "Overijssel",
+      "customers": 84,
+      "adopters": 20,
+      "adoption_rate": 0.238,
+      "candidates": 25,
+      "partners": 121
+     },
+     {
+      "intermediary": "van Berkum Hypotheken",
+      "region_name": "Limburg",
+      "customers": 55,
+      "adopters": 11,
+      "adoption_rate": 0.2,
+      "candidates": 24,
+      "partners": 121
+     },
+     {
+      "intermediary": "de Smit Financieel Advies",
+      "region_name": "Noord-Holland",
+      "customers": 60,
+      "adopters": 7,
+      "adoption_rate": 0.117,
+      "candidates": 24,
+      "partners": 121
+     },
+     {
+      "intermediary": "Backer Hypotheken",
+      "region_name": "Noord-Brabant",
+      "customers": 59,
+      "adopters": 8,
+      "adoption_rate": 0.136,
+      "candidates": 23,
+      "partners": 121
+     },
+     {
+      "intermediary": "Dorsman Hypotheken",
+      "region_name": "Noord-Holland",
+      "customers": 54,
+      "adopters": 8,
+      "adoption_rate": 0.148,
+      "candidates": 23,
+      "partners": 121
+     },
+     {
+      "intermediary": "van de Ven Financieel Advies",
+      "region_name": "Zuid-Holland",
+      "customers": 63,
+      "adopters": 11,
+      "adoption_rate": 0.175,
+      "candidates": 23,
+      "partners": 121
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "agentKey": "interest_only_affordability_watch",
+  "error": null,
+  "findings": [
+   {
+    "title": "131 interest-only borrowers reach pension age before maturity and fail a 30% test on pension income; 15 of them reset within two years",
+    "severity": "act",
+    "threadKey": "interest_only_affordability_watch",
+    "asOfMonth": "2026-09",
+    "evidence": [
+     {
+      "label": "Interest-only mortgages",
+      "value": "1523"
+     },
+     {
+      "label": "Maturing after pension age, by 2040",
+      "value": "250"
+     },
+     {
+      "label": "Failing the 30% test",
+      "value": "131"
+     },
+     {
+      "label": "Balance with failing borrowers",
+      "value": "€ 21.412.700"
+     },
+     {
+      "label": "Fixed-rate resets within two years",
+      "value": "384 (110 interest-only)"
+     },
+     {
+      "label": "Failing and resetting within two years",
+      "value": "15"
+     },
+     {
+      "label": "No intermediary on record",
+      "value": "47"
+     }
+    ],
+    "proposal": "Offer each listed borrower, through the originating intermediary (47 have no intermediary on record: resolve the partner record before contact), a partial conversion to annuity, bundled with the label-tiered rate on an energy upgrade where the label is D or worse. Start with the 15 who reset within two years, then sequence by maturity year and payment-to-income. Record the advice; this cohort is what the AFM scan asks about.",
+    "explanation": "Of 1523 interest-only mortgages still live at Sep 2026, 250 mature after the borrower's state pension age and by 2040. Converting the outstanding balance to a fifteen-year annuity at today's ten-year rate would cost 131 of them more than 30% of their estimated income at maturity (state pension floor plus a 70% replacement of today's income); € 21.412.700 of balance sits with them. 384 mortgages leave their fixed-rate period within two years, 110 of them interest-only, moving from an average 3,24% coupon to the current market rate; 15 of the failing borrowers are among them, and for them that reset, not the maturity date, is the first shock. Loan-to-value is marked to an indexed value with a label discount, not an appraisal.",
+    "queryKeys": [
+     "interest_only_affordability",
+     "interest_only_cohort",
+     "rate_resets_ahead"
+    ],
+    "rowCount": 30,
+    "rows": [
+     {
+      "loan_id": "L-004605",
+      "customer_id": "C-008832",
+      "first_name": "Jim",
+      "last_name": "Feenstra",
+      "age": 68,
+      "age_at_maturity": 80,
+      "region_name": "Noord-Brabant",
+      "intermediary": "Rijn Hypotheken",
+      "outstanding": 396600,
+      "maturity_date": "2038-10-27",
+      "energy_label": "G",
+      "current_ltv": 0.523,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2018-10-25",
+      "income_at_maturity": 24600,
+      "annual_payment_after_conversion": 34728,
+      "payment_to_income": 1.412
+     },
+     {
+      "loan_id": "L-000676",
+      "customer_id": "C-001315",
+      "first_name": "Arie",
+      "last_name": "van Rijnsbergen",
+      "age": 69,
+      "age_at_maturity": 81,
+      "region_name": "Zeeland",
+      "intermediary": "Carnotte Hypotheken",
+      "outstanding": 630000,
+      "maturity_date": "2038-11-23",
+      "energy_label": "C",
+      "current_ltv": 0.456,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2018-11-21",
+      "income_at_maturity": 43500,
+      "annual_payment_after_conversion": 55166,
+      "payment_to_income": 1.268
+     },
+     {
+      "loan_id": "L-005111",
+      "customer_id": "C-009793",
+      "first_name": "Samuel",
+      "last_name": "Coret",
+      "age": 77,
+      "age_at_maturity": 87,
+      "region_name": "Zuid-Holland",
+      "intermediary": "van Metz Advies",
+      "outstanding": 255700,
+      "maturity_date": "2036-10-21",
+      "energy_label": "D",
+      "current_ltv": 0.259,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2016-10-19",
+      "income_at_maturity": 20000,
+      "annual_payment_after_conversion": 22390,
+      "payment_to_income": 1.12
+     },
+     {
+      "loan_id": "L-002501",
+      "customer_id": "C-004727",
+      "first_name": "Lieve",
+      "last_name": "Blonk",
+      "age": 70,
+      "age_at_maturity": 82,
+      "region_name": "Limburg",
+      "intermediary": "Rijntjes Hypotheken",
+      "outstanding": 356800,
+      "maturity_date": "2039-02-20",
+      "energy_label": "D",
+      "current_ltv": 0.488,
+      "current_coupon_pct": 2.85,
+      "fixed_rate_period_end": "2029-02-15",
+      "income_at_maturity": 29100,
+      "annual_payment_after_conversion": 31243,
+      "payment_to_income": 1.074
+     },
+     {
+      "loan_id": "L-003584",
+      "customer_id": "C-006831",
+      "first_name": "Xavi",
+      "last_name": "van de Noordmark",
+      "age": 68,
+      "age_at_maturity": 80,
+      "region_name": "Gelderland",
+      "intermediary": "Mathieu Hypotheken",
+      "outstanding": 233700,
+      "maturity_date": "2039-04-11",
+      "energy_label": "A",
+      "current_ltv": 0.407,
+      "current_coupon_pct": 2.13,
+      "fixed_rate_period_end": "2029-04-06",
+      "income_at_maturity": 19100,
+      "annual_payment_after_conversion": 20464,
+      "payment_to_income": 1.071
+     },
+     {
+      "loan_id": "L-000973",
+      "customer_id": "C-001880",
+      "first_name": "David",
+      "last_name": "Rackham",
+      "age": 61,
+      "age_at_maturity": 73,
+      "region_name": "Zuid-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 428400,
+      "maturity_date": "2038-12-03",
+      "energy_label": "C",
+      "current_ltv": 0.448,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2018-12-01",
+      "income_at_maturity": 35300,
+      "annual_payment_after_conversion": 37513,
+      "payment_to_income": 1.063
+     },
+     {
+      "loan_id": "L-000588",
+      "customer_id": "C-001140",
+      "first_name": "Niek",
+      "last_name": "van der Laarse",
+      "age": 63,
+      "age_at_maturity": 77,
+      "region_name": "Noord-Brabant",
+      "intermediary": "Rek Assurantiën",
+      "outstanding": 205300,
+      "maturity_date": "2040-11-26",
+      "energy_label": "B",
+      "current_ltv": 0.346,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2020-11-24",
+      "income_at_maturity": 18300,
+      "annual_payment_after_conversion": 17977,
+      "payment_to_income": 0.982
+     },
+     {
+      "loan_id": "L-003617",
+      "customer_id": "C-006901",
+      "first_name": "Joëlle",
+      "last_name": "van Westfalen",
+      "age": 67,
+      "age_at_maturity": 78,
+      "region_name": "Noord-Holland",
+      "intermediary": "Sanders Assurantiën",
+      "outstanding": 185000,
+      "maturity_date": "2038-02-06",
+      "energy_label": "C",
+      "current_ltv": 0.305,
+      "current_coupon_pct": 4.93,
+      "fixed_rate_period_end": "2028-02-02",
+      "income_at_maturity": 16800,
+      "annual_payment_after_conversion": 16199,
+      "payment_to_income": 0.964
+     },
+     {
+      "loan_id": "L-004621",
+      "customer_id": "C-008856",
+      "first_name": "Silke",
+      "last_name": "Schotte",
+      "age": 62,
+      "age_at_maturity": 71,
+      "region_name": "Zuid-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 225100,
+      "maturity_date": "2035-07-01",
+      "energy_label": "B",
+      "current_ltv": 0.336,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2015-06-29",
+      "income_at_maturity": 21600,
+      "annual_payment_after_conversion": 19711,
+      "payment_to_income": 0.913
+     },
+     {
+      "loan_id": "L-000303",
+      "customer_id": "C-000586",
+      "first_name": "Sienna",
+      "last_name": "Ariens Ansems",
+      "age": 64,
+      "age_at_maturity": 77,
+      "region_name": "Drenthe",
+      "intermediary": "Michielsen Hypotheken",
+      "outstanding": 410900,
+      "maturity_date": "2039-08-26",
+      "energy_label": "E",
+      "current_ltv": 0.499,
+      "current_coupon_pct": 2.24,
+      "fixed_rate_period_end": "2029-08-21",
+      "income_at_maturity": 41200,
+      "annual_payment_after_conversion": 35980,
+      "payment_to_income": 0.873
+     },
+     {
+      "loan_id": "L-005136",
+      "customer_id": "C-009839",
+      "first_name": "Tom",
+      "last_name": "Ariens Ansems",
+      "age": 75,
+      "age_at_maturity": 88,
+      "region_name": "Noord-Holland",
+      "intermediary": "le Gulcher Advies",
+      "outstanding": 213800,
+      "maturity_date": "2039-11-06",
+      "energy_label": "B",
+      "current_ltv": 0.312,
+      "current_coupon_pct": 2.89,
+      "fixed_rate_period_end": "2029-11-01",
+      "income_at_maturity": 23700,
+      "annual_payment_after_conversion": 18721,
+      "payment_to_income": 0.79
+     },
+     {
+      "loan_id": "L-001542",
+      "customer_id": "C-002919",
+      "first_name": "Mare",
+      "last_name": "van Hulten",
+      "age": 68,
+      "age_at_maturity": 78,
+      "region_name": "Noord-Holland",
+      "intermediary": "Gepa van Bourgondië Hypotheken",
+      "outstanding": 222000,
+      "maturity_date": "2037-01-16",
+      "energy_label": "G",
+      "current_ltv": 0.412,
+      "current_coupon_pct": 5.53,
+      "fixed_rate_period_end": "2027-01-12",
+      "income_at_maturity": 25100,
+      "annual_payment_after_conversion": 19439,
+      "payment_to_income": 0.774
+     },
+     {
+      "loan_id": "L-003390",
+      "customer_id": "C-006476",
+      "first_name": "Cas",
+      "last_name": "Jacobs",
+      "age": 64,
+      "age_at_maturity": 75,
+      "region_name": "Zuid-Holland",
+      "intermediary": "Smits Hypotheken",
+      "outstanding": 175300,
+      "maturity_date": "2037-10-08",
+      "energy_label": "A",
+      "current_ltv": 0.356,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2017-10-06",
+      "income_at_maturity": 20400,
+      "annual_payment_after_conversion": 15350,
+      "payment_to_income": 0.752
+     },
+     {
+      "loan_id": "L-002764",
+      "customer_id": "C-005241",
+      "first_name": "Ayden",
+      "last_name": "van Straaten",
+      "age": 70,
+      "age_at_maturity": 84,
+      "region_name": "Overijssel",
+      "intermediary": "no intermediary on record",
+      "outstanding": 131300,
+      "maturity_date": "2040-03-02",
+      "energy_label": "A",
+      "current_ltv": 0.265,
+      "current_coupon_pct": 2.59,
+      "fixed_rate_period_end": "2030-02-26",
+      "income_at_maturity": 16000,
+      "annual_payment_after_conversion": 11497,
+      "payment_to_income": 0.719
+     },
+     {
+      "loan_id": "L-004921",
+      "customer_id": "C-009416",
+      "first_name": "Joey",
+      "last_name": "Janssen",
+      "age": 72,
+      "age_at_maturity": 85,
+      "region_name": "Zuid-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 261400,
+      "maturity_date": "2039-04-06",
+      "energy_label": "C",
+      "current_ltv": 0.428,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2019-04-04",
+      "income_at_maturity": 31900,
+      "annual_payment_after_conversion": 22889,
+      "payment_to_income": 0.718
+     },
+     {
+      "loan_id": "L-000157",
+      "customer_id": "C-000288",
+      "first_name": "Sep",
+      "last_name": "Schenk",
+      "age": 65,
+      "age_at_maturity": 68,
+      "region_name": "Utrecht",
+      "intermediary": "no intermediary on record",
+      "outstanding": 162200,
+      "maturity_date": "2030-03-28",
+      "energy_label": "E",
+      "current_ltv": 0.194,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2010-03-26",
+      "income_at_maturity": 20500,
+      "annual_payment_after_conversion": 14203,
+      "payment_to_income": 0.693
+     },
+     {
+      "loan_id": "L-000877",
+      "customer_id": "C-001672",
+      "first_name": "Lucy",
+      "last_name": "Ansems",
+      "age": 67,
+      "age_at_maturity": 74,
+      "region_name": "Zuid-Holland",
+      "intermediary": "Luboch Financieel Advies",
+      "outstanding": 215000,
+      "maturity_date": "2033-01-13",
+      "energy_label": "C",
+      "current_ltv": 0.26,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2023-01-09",
+      "income_at_maturity": 27200,
+      "annual_payment_after_conversion": 18826,
+      "payment_to_income": 0.692
+     },
+     {
+      "loan_id": "L-003748",
+      "customer_id": "C-007174",
+      "first_name": "Joost",
+      "last_name": "Berendse",
+      "age": 68,
+      "age_at_maturity": 82,
+      "region_name": "Zeeland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 368200,
+      "maturity_date": "2040-11-02",
+      "energy_label": "C",
+      "current_ltv": 0.443,
+      "current_coupon_pct": 2.56,
+      "fixed_rate_period_end": "2030-10-29",
+      "income_at_maturity": 46600,
+      "annual_payment_after_conversion": 32241,
+      "payment_to_income": 0.692
+     },
+     {
+      "loan_id": "L-003701",
+      "customer_id": "C-007086",
+      "first_name": "Janna",
+      "last_name": "Brisee",
+      "age": 79,
+      "age_at_maturity": 88,
+      "region_name": "Zuid-Holland",
+      "intermediary": "Martens Assurantiën",
+      "outstanding": 122300,
+      "maturity_date": "2035-02-17",
+      "energy_label": "A",
+      "current_ltv": 0.295,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2025-02-12",
+      "income_at_maturity": 16000,
+      "annual_payment_after_conversion": 10709,
+      "payment_to_income": 0.669
+     },
+     {
+      "loan_id": "L-004615",
+      "customer_id": "C-008849",
+      "first_name": "Yusuf",
+      "last_name": "Klerks",
+      "age": 69,
+      "age_at_maturity": 76,
+      "region_name": "Zuid-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 152600,
+      "maturity_date": "2033-06-23",
+      "energy_label": "C",
+      "current_ltv": 0.274,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2023-06-19",
+      "income_at_maturity": 20200,
+      "annual_payment_after_conversion": 13362,
+      "payment_to_income": 0.662
+     },
+     {
+      "loan_id": "L-003338",
+      "customer_id": "C-006357",
+      "first_name": "Emma",
+      "last_name": "Miner",
+      "age": 76,
+      "age_at_maturity": 89,
+      "region_name": "Gelderland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 204900,
+      "maturity_date": "2039-10-24",
+      "energy_label": "A",
+      "current_ltv": 0.351,
+      "current_coupon_pct": 2.96,
+      "fixed_rate_period_end": "2029-10-19",
+      "income_at_maturity": 27200,
+      "annual_payment_after_conversion": 17942,
+      "payment_to_income": 0.66
+     },
+     {
+      "loan_id": "L-000772",
+      "customer_id": "C-001489",
+      "first_name": "Sanne",
+      "last_name": "van den Eijssel",
+      "age": 65,
+      "age_at_maturity": 78,
+      "region_name": "Overijssel",
+      "intermediary": "no intermediary on record",
+      "outstanding": 136800,
+      "maturity_date": "2039-07-15",
+      "energy_label": "C",
+      "current_ltv": 0.321,
+      "current_coupon_pct": 2.49,
+      "fixed_rate_period_end": "2029-07-10",
+      "income_at_maturity": 18200,
+      "annual_payment_after_conversion": 11979,
+      "payment_to_income": 0.658
+     },
+     {
+      "loan_id": "L-004508",
+      "customer_id": "C-008637",
+      "first_name": "Vajèn",
+      "last_name": "de Vries",
+      "age": 64,
+      "age_at_maturity": 73,
+      "region_name": "Gelderland",
+      "intermediary": "Stange Hypotheken",
+      "outstanding": 159800,
+      "maturity_date": "2036-07-23",
+      "energy_label": "A",
+      "current_ltv": 0.382,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2026-07-19",
+      "income_at_maturity": 21300,
+      "annual_payment_after_conversion": 13993,
+      "payment_to_income": 0.657
+     },
+     {
+      "loan_id": "L-000340",
+      "customer_id": "C-000662",
+      "first_name": "Lisanne",
+      "last_name": "van Hamaland",
+      "age": 68,
+      "age_at_maturity": 79,
+      "region_name": "Noord-Holland",
+      "intermediary": "de Reede Hypotheken",
+      "outstanding": 320400,
+      "maturity_date": "2038-03-18",
+      "energy_label": "E",
+      "current_ltv": 0.269,
+      "current_coupon_pct": 5.25,
+      "fixed_rate_period_end": "2028-03-13",
+      "income_at_maturity": 42800,
+      "annual_payment_after_conversion": 28056,
+      "payment_to_income": 0.656
+     },
+     {
+      "loan_id": "L-001557",
+      "customer_id": "C-002948",
+      "first_name": "Selena",
+      "last_name": "van Gastel",
+      "age": 65,
+      "age_at_maturity": 70,
+      "region_name": "Limburg",
+      "intermediary": "no intermediary on record",
+      "outstanding": 160600,
+      "maturity_date": "2031-08-04",
+      "energy_label": "C",
+      "current_ltv": 0.256,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2021-07-30",
+      "income_at_maturity": 21500,
+      "annual_payment_after_conversion": 14063,
+      "payment_to_income": 0.654
+     },
+     {
+      "loan_id": "L-003812",
+      "customer_id": "C-007314",
+      "first_name": "Micha",
+      "last_name": "Fiere",
+      "age": 64,
+      "age_at_maturity": 69,
+      "region_name": "Zuid-Holland",
+      "intermediary": "Molegraaf Advies",
+      "outstanding": 139100,
+      "maturity_date": "2031-09-01",
+      "energy_label": "G",
+      "current_ltv": 0.317,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2011-08-30",
+      "income_at_maturity": 18900,
+      "annual_payment_after_conversion": 12180,
+      "payment_to_income": 0.644
+     },
+     {
+      "loan_id": "L-002748",
+      "customer_id": "C-005212",
+      "first_name": "Thijn",
+      "last_name": "Duivenvoorden",
+      "age": 69,
+      "age_at_maturity": 81,
+      "region_name": "Noord-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 235100,
+      "maturity_date": "2039-05-23",
+      "energy_label": "A",
+      "current_ltv": 0.411,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2019-05-21",
+      "income_at_maturity": 32000,
+      "annual_payment_after_conversion": 20586,
+      "payment_to_income": 0.643
+     },
+     {
+      "loan_id": "L-000707",
+      "customer_id": "C-001377",
+      "first_name": "Guusje",
+      "last_name": "Moet",
+      "age": 76,
+      "age_at_maturity": 88,
+      "region_name": "Gelderland",
+      "intermediary": "Pons Hypotheken",
+      "outstanding": 379100,
+      "maturity_date": "2039-03-19",
+      "energy_label": "C",
+      "current_ltv": 0.347,
+      "current_coupon_pct": 3.08,
+      "fixed_rate_period_end": null,
+      "income_at_maturity": 52800,
+      "annual_payment_after_conversion": 33196,
+      "payment_to_income": 0.629
+     },
+     {
+      "loan_id": "L-003082",
+      "customer_id": "C-005882",
+      "first_name": "Feline",
+      "last_name": "van Haspengouw Hesbaye",
+      "age": 67,
+      "age_at_maturity": 79,
+      "region_name": "Noord-Holland",
+      "intermediary": "no intermediary on record",
+      "outstanding": 183400,
+      "maturity_date": "2038-12-06",
+      "energy_label": "C",
+      "current_ltv": 0.434,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2018-12-04",
+      "income_at_maturity": 25600,
+      "annual_payment_after_conversion": 16059,
+      "payment_to_income": 0.627
+     },
+     {
+      "loan_id": "L-003519",
+      "customer_id": "C-006714",
+      "first_name": "Milou",
+      "last_name": "Stoffel",
+      "age": 73,
+      "age_at_maturity": 80,
+      "region_name": "Gelderland",
+      "intermediary": "Miltenburg Financieel Advies",
+      "outstanding": 108900,
+      "maturity_date": "2033-07-18",
+      "energy_label": "A",
+      "current_ltv": 0.222,
+      "current_coupon_pct": 3.8,
+      "fixed_rate_period_end": "2023-07-14",
+      "income_at_maturity": 16000,
+      "annual_payment_after_conversion": 9536,
+      "payment_to_income": 0.596
+     }
+    ]
+   }
+  ]
+ }
+]

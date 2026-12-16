@@ -1,0 +1,67 @@
+[project]
+name = "bankgen"
+version = "0.1.0"
+description = "Synthetic banking dataset generator for the aibi-demo-app sales demo: one schema, one profile per bank."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.5.4",
+  "pyarrow==26.0.0",
+  "duckdb==1.5.6",
+  "faker==40.43.0",
+]
+
+[project.scripts]
+bankgen = "bankgen.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1,<10",
+  "ruff>=0.17,<1",
+  "mypy>=2.4,<3",
+  "pre-commit>=4.7,<5",
+  "pyarrow-stubs>=20,<21",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Flat layout: this folder is both the project and the package `bankgen`. The wheel prefixes every file
+# with bankgen/; the editable install `uv sync` makes puts src/ on the path, where src/bankgen is the package.
+[tool.hatch.build.targets.wheel]
+sources = { "" = "bankgen" }
+include = ["/*.py", "/profiles/*.py", "/tables/*.py"]
+dev-mode-dirs = [".."]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["../../tests/bankgen"]
+markers = [
+  "unit: fast, deterministic, no network, no files outside tmp_path",
+  "integration: full-scale generation; not run by the PR gate",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = [".."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N", "W", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+# SQL strings and profile parameter tables are more readable on one line than wrapped
+"validate.py" = ["E501"]
+"fixtures.py" = ["E501"]
+"load.py" = ["E501"]
+"profiles/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+mypy_path = "$MYPY_CONFIG_FILE_DIR/.."
+# src/apps/<bank>/agents.py are apps.<bank>.agents, not two modules named agents (the pre-commit hook)
+explicit_package_bases = true
+packages = ["bankgen"]

@@ -1,0 +1,33 @@
+html[data-bank="cauchy"] {
+  --font-sans: "Nunito", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-ui: var(--font-sans);
+  --background: #f6f5f3;
+  --foreground: #1a1a1a;
+  --border: #e0dfdd;
+  --input: #cac7c7;
+  --muted: #f1edeb;
+  --muted-foreground: #6d6d6d;
+  --bank-accent: #f24b37;
+  --bank-accent-2: #1a1a1a;
+  --bank-chart-accent: #f24b37;
+  --primary-foreground: #1a1a1a;
+  --bank-band: #fff0e9;
+  --bank-band-foreground: #1a1a1a;
+  --bank-band-muted: #6d6d6d;
+  --sidebar: #ffffff;
+  --sidebar-accent: #fff0e9;
+  --sidebar-muted: #6d6d6d;
+  --sidebar-rail: #f24b37;
+  --chart-ink: #1a1a1a;
+  --chart-muted: #8d8d8d;
+  --chart-faint: #cac7c7;
+  --chart-cat-4: #4881be;
+  --chart-cat-5: #538b4c;
+  --chart-cat-6: #7caad6;
+  --chart-cat-7: #e0dfdd;
+  --chart-cat-8: #404040;
+  --chart-axis-label: #6d6d6d;
+  --chart-axis-title: #1a1a1a;
+  --chart-grid: #ebe6e2;
+}

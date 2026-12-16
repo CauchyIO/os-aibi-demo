@@ -1,0 +1,330 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "045d05d4dbe4c6d4fb0f4a50d12d9024",
+        "question": [
+          "How much of the mortgage book has energy label D or worse, and how much headroom is there?"
+        ]
+      },
+      {
+        "id": "23694d35c9c443012354274b35d201d8",
+        "question": [
+          "Which affluent customers moved savings out after the rate cut and still hold a mortgage?"
+        ]
+      },
+      {
+        "id": "66d232596e5385d24918fa477a8d65df",
+        "question": [
+          "What did fraud cost per month, and how much of it hit the new payment accounts?"
+        ]
+      },
+      {
+        "id": "b220031cb3f7ba96bb06afd5314fd97f",
+        "question": [
+          "Which interest-only mortgage borrowers aged 55 or over mature by the end of 2032?"
+        ]
+      },
+      {
+        "id": "b3bd7ed77e6c97cce1c919ce47ea13af",
+        "question": [
+          "How many customers opened a payment account since the launch, by month?"
+        ]
+      },
+      {
+        "id": "b8470f226f318cf78804b8eea7b5c8e2",
+        "question": [
+          "Which customers hold three or more products but no payment account?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "book_desk_cauchy.cauchy.account_balances_monthly"
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.accounts",
+        "column_configs": [
+          {
+            "column_name": "origin",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.customers",
+        "column_configs": [
+          {
+            "column_name": "origin",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "segment",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.fraud_cases",
+        "column_configs": [
+          {
+            "column_name": "channel",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "detected_by",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "fraud_type",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "status",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.insurance_policies",
+        "column_configs": [
+          {
+            "column_name": "product",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.interest_rates",
+        "column_configs": [
+          {
+            "column_name": "rate_key",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.loan_balances_monthly"
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.loans",
+        "column_configs": [
+          {
+            "column_name": "collateral_type",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "energy_label",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "rate_type",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "status_at_window_end",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "underwritten_by",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.merchants"
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.partners",
+        "column_configs": [
+          {
+            "column_name": "partner_kind",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.regions",
+        "column_configs": [
+          {
+            "column_name": "region_name",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.transactions",
+        "column_configs": [
+          {
+            "column_name": "category",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "rail",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.v_customer_products"
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.v_monthly_deposits"
+      },
+      {
+        "identifier": "book_desk_cauchy.cauchy.v_monthly_loans"
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "5218cd147dee31c1e9d51a582112466d",
+        "content": [
+          "This is Cauchy Bank's book (NL, amounts in EUR). The data is synthetic and covers 2024-10 to 2026-09.\n",
+          "Month columns are strings like '2026-09'; the month of a DATE or TIMESTAMP d is substr(CAST(d AS STRING), 1, 7).\n",
+          "Balances are month-end: account_balances_monthly.end_balance for deposits and loan_balances_monthly.outstanding_balance for loans; 'the book' at a month is the sum over that month.\n",
+          "A loan is delinquent when loan_balances_monthly.days_past_due >= 30. An account is open in a month when opened_date is on or before the month end and closed_date is null or after it.\n",
+          "transactions.amount is signed from the customer's view: negative leaves the account; transactions.category 'outflow_to_competitor' is money moved to another bank.\n",
+          "customers.churned_date is set when the customer left; customers.origin and loans.origin say which acquired bank a customer or loan came from ('acquired:<bank>'), 'legacy' or 'new'.\n",
+          "v_monthly_deposits and v_monthly_loans are pre-aggregated by month; prefer them for series by product, region, segment or origin.\n",
+          "Round money to whole units, name output columns in snake_case and order series by month.\n",
+          "Interest-only mortgages (aflossingsvrij) are loans with product 'mortgage' and is_interest_only true; loans.age_at_maturity and matures_after_pension_age tell whether the borrower reaches the state pension age before maturity. The data uses 67 throughout; the real AOW age is 67 to 2027 and 67 years and 3 months from 2028.\n",
+          "The affordability test the Book Desk uses: interest-only loans past pension age at maturity, maturing by 2040, on the book at the month asked; income is loans.income_at_maturity (modelled: 70% of current income, 60% for business customers, at least a state-pension floor); the rate is interest_rates 'mortgage_10y' that month; a borrower fails when the payment is above 30% of that income. Three tiers: the interest alone, a 30-year annuity, a 15-year annuity (the outreach list). It is a prioritisation, not a file-level test.\n",
+          "The payment account launched in May 2025 (accounts.product 'payment'); the competitor savings rate is interest_rates.rate_key 'market_savings', Cauchy's own 'savings', the ECB deposit facility 'ecb_dfr' (the policy rate, is_policy_rate true).\n",
+          "Energy labels run from A (best) to G on loans.energy_label; headroom is 80% of the indexed value minus the outstanding balance.\n"
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "36fbd0b12b8b9ecba9bbd8aebd9b26ef",
+        "question": [
+          "Which interest-only mortgage borrowers aged 55 or over mature by the end of 2032?"
+        ],
+        "sql": [
+          "SELECT c.customer_id, c.last_name, c.age, l.maturity_date, ROUND(l.original_amount) AS amount, l.energy_label,\n",
+          "       COUNT(*) OVER () AS loans, ROUND(SUM(l.original_amount) OVER ()) AS amount_total\n",
+          "FROM book_desk_cauchy.cauchy.loans l JOIN book_desk_cauchy.cauchy.customers c ON c.customer_id = l.customer_id\n",
+          "WHERE l.product = 'mortgage' AND l.is_interest_only AND c.age >= 55 AND l.maturity_date <= DATE '2032-12-31'\n",
+          "  AND l.status_at_window_end IN ('current', 'delinquent')\n",
+          "ORDER BY l.maturity_date, c.customer_id LIMIT 50\n"
+        ]
+      },
+      {
+        "id": "486780a5443f4e7e9ff2520e19e79cba",
+        "question": [
+          "How much of the mortgage book has energy label D or worse, and how much headroom is there?"
+        ],
+        "sql": [
+          "SELECT energy_label, loans, ROUND(raw_outstanding) AS outstanding, with_headroom, ROUND(raw_headroom) AS headroom,\n",
+          "       month, SUM(loans) OVER () AS loans_d_to_g, ROUND(SUM(raw_outstanding) OVER ()) AS outstanding_d_to_g,\n",
+          "       SUM(with_headroom) OVER () AS with_headroom_d_to_g, ROUND(SUM(raw_headroom) OVER ()) AS headroom_d_to_g,\n",
+          "       SUM(raw_outstanding) OVER () / raw_book AS share_of_book, ROUND(raw_book) AS book_outstanding\n",
+          "FROM (SELECT l.energy_label, COUNT(*) AS loans, SUM(m.outstanding_balance) AS raw_outstanding,\n",
+          "             SUM(CASE WHEN 0.8 * l.current_property_value - m.outstanding_balance >= 20000 THEN 1 ELSE 0 END) AS with_headroom,\n",
+          "             SUM(GREATEST(0.8 * l.current_property_value - m.outstanding_balance, 0)) AS raw_headroom,\n",
+          "             MAX(m.month) AS month, SUM(SUM(m.outstanding_balance)) OVER () AS raw_book\n",
+          "      FROM book_desk_cauchy.cauchy.loans l JOIN book_desk_cauchy.cauchy.loan_balances_monthly m ON m.loan_id = l.loan_id\n",
+          "      WHERE l.product = 'mortgage' AND l.status_at_window_end IN ('current', 'delinquent')\n",
+          "        AND m.month = (SELECT MAX(month) FROM book_desk_cauchy.cauchy.loan_balances_monthly)\n",
+          "      GROUP BY l.energy_label) b\n",
+          "WHERE energy_label >= 'D' ORDER BY energy_label\n"
+        ]
+      },
+      {
+        "id": "72d1cb133cc375ad20ec3a69df029898",
+        "question": [
+          "Which customers hold three or more products but no payment account?"
+        ],
+        "sql": [
+          "SELECT c.customer_id, c.first_name, c.last_name, c.segment, h.products_held, COUNT(*) OVER () AS customers\n",
+          "FROM book_desk_cauchy.cauchy.customers c\n",
+          "JOIN (SELECT customer_id, COUNT(*) AS products_held\n",
+          "      FROM (SELECT customer_id, product FROM book_desk_cauchy.cauchy.accounts WHERE closed_date IS NULL\n",
+          "            UNION SELECT customer_id, product FROM book_desk_cauchy.cauchy.loans WHERE status_at_window_end IN ('current', 'delinquent')\n",
+          "            UNION SELECT customer_id, product FROM book_desk_cauchy.cauchy.insurance_policies WHERE status = 'active') p\n",
+          "      GROUP BY customer_id) h ON h.customer_id = c.customer_id\n",
+          "WHERE h.products_held >= 3 AND c.churned_date IS NULL\n",
+          "  AND NOT EXISTS (SELECT 1 FROM book_desk_cauchy.cauchy.accounts a WHERE a.customer_id = c.customer_id AND a.product = 'payment'\n",
+          "                  AND a.closed_date IS NULL)\n",
+          "ORDER BY h.products_held DESC, c.customer_id LIMIT 50\n"
+        ]
+      },
+      {
+        "id": "9602d9c629742f0b82b1b96b28329602",
+        "question": [
+          "What did fraud cost per month, and how much of it hit the new payment accounts?"
+        ],
+        "sql": [
+          "SELECT f.month, COUNT(*) AS cases, ROUND(SUM(f.loss_amount)) AS loss,\n",
+          "       SUM(CASE WHEN a.product = 'payment' THEN 1 ELSE 0 END) AS on_payment_accounts,\n",
+          "       ROUND(SUM(CASE WHEN a.product = 'payment' THEN f.loss_amount ELSE 0 END)) AS loss_on_payment_accounts,\n",
+          "       ROUND(SUM(SUM(f.loss_amount)) OVER ()) AS loss_total,\n",
+          "       ROUND(SUM(SUM(CASE WHEN a.product = 'payment' THEN f.loss_amount ELSE 0 END)) OVER ()) AS loss_on_payment_total\n",
+          "FROM book_desk_cauchy.cauchy.fraud_cases f JOIN book_desk_cauchy.cauchy.accounts a ON a.account_id = f.account_id GROUP BY f.month ORDER BY f.month\n"
+        ]
+      },
+      {
+        "id": "d659972a7e859091b3d2e9283d25a2cc",
+        "question": [
+          "How many customers opened a payment account since the launch, by month?"
+        ],
+        "sql": [
+          "SELECT substr(CAST(opened_date AS STRING), 1, 7) AS month, COUNT(DISTINCT customer_id) AS customers\n",
+          "FROM book_desk_cauchy.cauchy.accounts WHERE product = 'payment' GROUP BY 1 ORDER BY 1\n"
+        ]
+      },
+      {
+        "id": "dc303b638edc39e147c451db85b793b0",
+        "question": [
+          "Which affluent customers moved savings out after the rate cut and still hold a mortgage?"
+        ],
+        "sql": [
+          "SELECT customer_id, first_name, last_name, city, ROUND(moved) AS moved_out,\n",
+          "       COUNT(*) OVER () AS customers, ROUND(SUM(moved) OVER ()) AS moved_out_total\n",
+          "FROM (SELECT c.customer_id, c.first_name, c.last_name, c.city, -SUM(t.amount) AS moved\n",
+          "      FROM book_desk_cauchy.cauchy.transactions t\n",
+          "      JOIN book_desk_cauchy.cauchy.accounts a ON a.account_id = t.account_id\n",
+          "      JOIN book_desk_cauchy.cauchy.customers c ON c.customer_id = a.customer_id\n",
+          "      WHERE t.category = 'outflow_to_competitor' AND t.month >= '2025-11' AND c.segment = 'affluent'\n",
+          "        AND EXISTS (SELECT 1 FROM book_desk_cauchy.cauchy.loans l WHERE l.customer_id = c.customer_id AND l.product = 'mortgage'\n",
+          "                    AND l.status_at_window_end IN ('current', 'delinquent'))\n",
+          "      GROUP BY c.customer_id, c.first_name, c.last_name, c.city) m\n",
+          "ORDER BY moved_out DESC, customer_id LIMIT 20\n"
+        ]
+      }
+    ]
+  }
+}

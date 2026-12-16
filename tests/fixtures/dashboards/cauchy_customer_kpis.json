@@ -1,0 +1,85 @@
+{
+  "spec_version": 1,
+  "profile": "cauchy",
+  "title": "Cauchy Bank's customer base and the savings flow key result at a glance",
+  "question": "How many customers do we have, how many left, and is the savings flow on track?",
+  "tiles": [
+    {
+      "tile_id": "customers",
+      "title": "Customers in the book",
+      "chart": "kpi",
+      "query_key": "kpi_customers",
+      "encoding": { "value": "customers" },
+      "format": { "unit": "count" },
+      "provenance": {
+        "written_by": "agent",
+        "author": "customers",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["kpi_customers"],
+        "built_as_of": "2026-09"
+      },
+      "context": {
+        "computed": "The number of customers in the customer table, churned or not.",
+        "columns": ["customers"],
+        "window": "Everyone ever in the book over the data window.",
+        "unit": "Customers.",
+        "direction": "higher",
+        "how_to_read": "The size of the base the other figures are a share of."
+      }
+    },
+    {
+      "tile_id": "churned",
+      "title": "Customers who left",
+      "chart": "kpi",
+      "query_key": "kpi_customers",
+      "encoding": { "value": "churned" },
+      "format": { "unit": "count" },
+      "provenance": {
+        "written_by": "agent",
+        "author": "customers",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["kpi_customers"],
+        "built_as_of": "2026-09"
+      },
+      "context": {
+        "computed": "The number of customers with a churn date.",
+        "columns": ["churned"],
+        "window": "Over the whole data window.",
+        "unit": "Customers.",
+        "direction": "lower",
+        "how_to_read": "Compare with the customers tile; a churn date means every product was closed.",
+        "targets": [{ "label": "Ceiling the user set", "value": 900, "given_by": "user" }],
+        "thresholds": { "on_track_at": 800, "breached_at": 1000, "given_by": "user" }
+      }
+    },
+    {
+      "tile_id": "savings_flow_kr",
+      "title": "Savings net flow, average of the last three months",
+      "chart": "kpi",
+      "sql": "SELECT ROUND(AVG(net_flow)) AS net_flow FROM (SELECT b.month, SUM(b.net_flow) AS net_flow FROM account_balances_monthly b JOIN accounts a ON a.account_id = b.account_id WHERE a.product = 'savings' AND b.month BETWEEN :month_from AND :month_to GROUP BY b.month) AS m LIMIT 1",
+      "parameters": { "month_from": "{as_of-2}", "month_to": "{as_of}" },
+      "encoding": { "value": "net_flow" },
+      "format": { "unit": "money" },
+      "provenance": {
+        "written_by": "agent",
+        "author": "deposits",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["deposit_net_flow_by_product_month"],
+        "built_as_of": "2026-09"
+      },
+      "context": { "okr": { "domain": "deposits", "key_result": "kr1" } }
+    }
+  ],
+  "layout": [{ "tiles": ["customers", "churned", "savings_flow_kr"] }],
+  "context": {
+    "purpose": "For the retail director's Monday look: the base, the losses and the one key result that moves fastest.",
+    "how_to_read": "The first two tiles are counts over the whole window; the third is Cauchy deposits key result 1, read with its own rule from the OKR configuration.",
+    "caveats": []
+  },
+  "provenance": {
+    "written_by": "agent",
+    "author": "senior_analyst",
+    "built_at": "2026-10-19T20:00:00.000Z",
+    "model": "claude-sonnet-5-5"
+  }
+}

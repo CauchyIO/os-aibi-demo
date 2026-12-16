@@ -1,0 +1,72 @@
+# The dashboard refresh (CAU-2164): every hour, each bank's task picks up the dashboard schedules that are
+# due (`dashboard_schedules.next_run_at`, in UTC, so a schedule in any time zone is met within the hour),
+# refreshes the dashboard on the warehouse, has the interpretation agent read it under the number guard and
+# mails it, from noreply@cauchy.io through the `mailsender` service credential, with the link to the
+# dashboard page; `sent_at` on the run keeps an interrupted run from mailing twice (src/jobs/dashboard_refresh.py).
+#
+# Runs as the managed mail sender, `mail_run_as_application_id` (databricks.yml), as the OKR mail jobs do:
+# its catalog, warehouse and code grants are scripts/setup_acc.py --job-principal's, its EXECUTE on the model
+# service `system.ai.claude-sonnet-5-5` (the interpretation, through Unity Gateway as this principal, CAU-2386)
+# comes with `account users`; its Postgres role
+# and its CAN_USE on the project are resources/lakebase.yml's, and its table grants the app's at startup
+# (bookdesk/state/job_access.py). The task's sources reach the workspace through the bundle's sync
+# (src/bookdesk, src/jobs, config/queries).
+resources:
+  jobs:
+    dashboard_refresh:
+      name: book-desk dashboard refresh
+      description: Every hour, each bank's due dashboard schedules refreshed, interpreted under the number guard and mailed as noreply@cauchy.io.
+      # one run at a time: a run still going at the next hour makes that hour's trigger skip
+      max_concurrent_runs: 1
+      timeout_seconds: 3000
+      run_as:
+        service_principal_name: ${var.mail_run_as_application_id}
+      email_notifications:
+        on_failure:
+          - victor@cauchy.io
+      # hourly on the hour; the schedules carry their own zones, the trigger's is the bank's job zone of okr.yaml.
+      # Paused to avoid cost (Victor, 2026-10-22, CAU-2238): a deploy leaves it paused and no dashboard mail goes
+      # out on its own; "Run now" still works. Set UNPAUSED and deploy to resume the scheduled mails.
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?"
+        timezone_id: Europe/Amsterdam
+        pause_status: PAUSED
+      # Serverless only: environment 6 (service credentials need 3 or later) with the package's own runtime
+      # pins from pyproject.toml, the same list as resources/okr_report.job.yml (tests hold both to it).
+      environments:
+        - environment_key: refresh
+          spec:
+            environment_version: "6"
+            dependencies:
+              - fastapi==0.136.3
+              - pydantic==2.13.3
+              - mlflow-skinny==3.17.1
+              - databricks-sdk==0.122.0
+              - anthropic==1.15.0
+              - uvicorn==0.54.0
+              - duckdb==1.5.6
+              - numpy==2.3.4
+              - pandas==2.3.3
+              - azure-identity==1.26.0
+              - pyyaml==6.0.3
+              - psycopg==3.3.6
+              - psycopg-binary==3.3.6
+              - mcp==1.30.0
+      tasks:
+        - task_key: refresh_cauchy
+          environment_key: refresh
+          max_retries: 0
+          retry_on_timeout: false
+          disable_auto_optimization: true
+          spark_python_task:
+            python_file: ../src/jobs/dashboard_refresh.py
+            parameters:
+              - "--bank"
+              - "cauchy"
+              - "--due-now"
+              - "--warehouse-id"
+              - "${var.warehouse_id}"
+              - "--lakebase-endpoint"
+              - "${resources.postgres_projects.book_desk.id}/branches/production/endpoints/primary"
+              - "--database"
+              - "${resources.postgres_databases.db_cauchy.postgres_database}"

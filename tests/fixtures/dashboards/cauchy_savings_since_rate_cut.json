@@ -1,0 +1,71 @@
+{
+  "spec_version": 1,
+  "profile": "cauchy",
+  "title": "The savings outflow spiked after the rate cut and is back to its earlier pace",
+  "question": "Where is Cauchy Bank's savings book going since the rate cut?",
+  "tiles": [
+    {
+      "tile_id": "balance_by_product",
+      "title": "Savings is the largest product and is still below its balance of a year earlier",
+      "chart": "month_area",
+      "query_key": "deposits_by_product_month",
+      "parameters": { "month_from": "{as_of-11}", "month_to": "{as_of}" },
+      "encoding": { "x": "month", "y": ["balance"], "series": "product" },
+      "format": { "unit": "money" },
+      "provenance": {
+        "written_by": "agent",
+        "author": "senior_analyst",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["deposits_by_product_month"],
+        "built_as_of": "2026-09"
+      },
+      "context": {
+        "computed": "The sum of end-of-month balances per deposit product, one point per month.",
+        "columns": ["month", "product", "balance"],
+        "window": "The twelve months ending at the run's month.",
+        "unit": "The bank's currency, end-of-month balance.",
+        "direction": "higher",
+        "how_to_read": "The stacked height is the whole deposit book; the savings band is the part the rate cut was expected to move.",
+        "caveats": ["Investment balances are customer money in funds, not funding at a deposit rate."]
+      }
+    },
+    {
+      "tile_id": "savings_net_flow",
+      "title": "Savings lost money every month, most of it from November to January",
+      "chart": "month_bars",
+      "sql": "SELECT b.month, ROUND(SUM(b.net_flow)) AS net_flow FROM account_balances_monthly b JOIN accounts a ON a.account_id = b.account_id WHERE a.product = 'savings' AND b.month BETWEEN :month_from AND :month_to GROUP BY b.month ORDER BY b.month LIMIT 24",
+      "parameters": { "month_from": "{as_of-11}", "month_to": "{as_of}" },
+      "encoding": { "x": "month", "y": ["net_flow"] },
+      "format": { "unit": "money" },
+      "provenance": {
+        "written_by": "agent",
+        "author": "deposits",
+        "written_at": "2026-10-19T20:00:00.000Z",
+        "query_keys": ["deposit_net_flow_by_product_month"],
+        "built_as_of": "2026-09"
+      },
+      "context": {
+        "computed": "The sum of net_flow over savings accounts per month: money in minus money out, before interest.",
+        "columns": ["month", "net_flow"],
+        "window": "The twelve months ending at the run's month.",
+        "unit": "The bank's currency per month.",
+        "direction": "higher",
+        "how_to_read": "Below zero is money leaving savings; read three months together, never one.",
+        "caveats": ["net_flow excludes interest and the opening balances of accounts opened in the month."]
+      }
+    }
+  ],
+  "layout": [{ "tiles": ["balance_by_product"] }, { "tiles": ["savings_net_flow"] }],
+  "context": {
+    "purpose": "For the treasurer: whether the savings outflow after the rate cut has eased and how far the book is from where it was.",
+    "how_to_read": "Read the flow first (is money still leaving), then the balance (how far the book is from where it was).",
+    "caveats": ["The synthetic data stops at September 2026."]
+  },
+  "provenance": {
+    "written_by": "agent",
+    "author": "senior_analyst",
+    "built_at": "2026-10-19T20:00:00.000Z",
+    "model": "claude-sonnet-5-5",
+    "question_reading": "Read 'since the rate cut' as the last twelve months, which include the November 2025 cut."
+  }
+}

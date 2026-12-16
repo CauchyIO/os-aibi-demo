@@ -1,0 +1,13 @@
+{
+  "tiles": [
+    {
+      "tile_id": "balance_by_product",
+      "reading": "Savings is still the largest product of the deposit book at € 1,2 mld. in Sep 2026, with current accounts at € 810 mln.; the savings band is the part the rate cut was expected to move."
+    },
+    {
+      "tile_id": "savings_net_flow",
+      "reading": "Money left savings in each month shown, € -450.000 in Jul 2026, € -520.000 in Aug 2026 and € -610.000 in Sep 2026; read the three months together, never one."
+    }
+  ],
+  "first": "Look at the savings net flow first: money is still leaving savings, € -610.000 in Sep 2026, so the outflow after the rate cut has not stopped; then read the € 1,2 mld. savings balance for how far the book is from where it was."
+}
